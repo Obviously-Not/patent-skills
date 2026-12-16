@@ -185,6 +185,7 @@ Most AI coding agents (Claude Code, Cursor, Copilot) include their own model acc
 ## Links
 
 - **Skills page:** [obviouslynot.ai/skills](https://obviouslynot.ai/skills)
+- **Concept Scanner, the free app that scans a whole codebase:** [patent-scanner.com](https://patent-scanner.com)
 - **GitHub:** [github.com/Obviously-Not/patent-skills](https://github.com/Obviously-Not/patent-skills)
 - **ClawHub:** [clawhub.ai](https://clawhub.ai) (search "leegitw")
 - **Agent Skills standard:** [agentskills.io](https://agentskills.io)
