@@ -155,7 +155,9 @@
   function looksLikeHeading(t) {
     t = bareHeading(t);
     var ws = words(t);
-    if (ws.length < 1 || ws.length > 9) { return false; }
+    /* Most headings are short, but a few 37 CFR 1.77(b) headings run past nine words
+       ("Statement Regarding Prior Disclosures by the Inventor or a Joint Inventor"). */
+    if (ws.length < 1 || ws.length > 30 || (ws.length > 9 && sectionOf(t) === null)) { return false; }
     if (/[.;:,]\s*$|[.;]\s/.test(t) || /^[\[\]\d\s]+$/.test(t)) { return false; }
     var letters = chars(t).filter(isAlpha);
     if (letters.length < 4) { return false; }
@@ -262,7 +264,10 @@
       if (idx.join(",") !== sorted.join(",")) {
         find("M1", "R29", "sections out of the 1.77(b) order: " + sk.join(" > "), null, { skeleton: sk });
       }
+      /* A draft with no drawings needs no section describing them. */
+      var hasDrawings = Object.keys(figures(desc)).length > 0;
       ["drawings-description", "detailed-description"].forEach(function (s) {
+        if (s === "drawings-description" && !hasDrawings) { return; }
         if (sk.indexOf(s) < 0) { find("M1", "R29", "no " + s.replace(/-/g, " ") + " section", null, { section: s }); }
       });
       var titleLen = chars(title).length;

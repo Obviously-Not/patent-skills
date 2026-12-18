@@ -74,13 +74,17 @@ inference, and proposals. The [report template](assets/report.md) organizes the
 concept, three levels, ordinary alternatives, differences, benefits, questions,
 and set-aside items. When source documents exist, retain exact passages and
 check them with the bundled quotation helper, sending the ledger on standard input
-(`verify -`) so no file is written. Never claim a check was run if it
+(`verify -`, run from the folder the sources are in) so no file is written. Never claim a check was run if it
 was not. Human conception, assignment, eligibility, novelty, and search coverage
 are separate questions; this task does not settle them.
 
 For a structured handoff use `schema_version: "2.0"`, `scan_metadata`,
 `patterns`, `set_aside`, and source IDs. Preserve stable `pattern_id` values.
-Record `user_claims` separately from supported `technical_details`. Use null for
+Each pattern carries `pattern_id`, `title`, `description` (a sentence or two),
+`problem`, `benefit`, the three levels as `implementation`, `mechanism` and
+`invariant_insight`, `closest_technique`, `remaining_difference`, and
+`questions_for_inventor` (each an object with `topic` and `question`). Record
+`user_claims` separately from supported `technical_details`. Use null for
 unknown business facts. Compute summary counts from the actual records.
 The old mandatory score and consultation boolean are retired.
 

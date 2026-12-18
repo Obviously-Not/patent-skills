@@ -12,15 +12,25 @@ def normalize(text):
     return " ".join(text.split())
 
 
+def lines_of(text):
+    # Count lines the way an editor does: only CR, LF and CRLF end a line. str.splitlines
+    # also splits on form feeds and other separators, which shifts every later line number.
+    lines = re.split(r"\r\n|\r|\n", text)
+    return lines[:-1] if lines and lines[-1] == "" else lines
+
+
 def contains_quote(text, quote):
     value = normalize(quote)
     # A truncated final digit must not match a longer reference character.
     # A quote ending in "8." or "1,000" must not match "8.5" or "1,000,000" either.
-    # Nor may a quote drop a sign or a leading decimal point: "5 °C" is not in
-    # "-5 °C", "5 mm" is not in ".5 mm", and ".5 ms" is not in "4.5 ms".
+    # A quote that starts with a digit must start a token: only the start of the text,
+    # a space or an opening bracket or quote mark may precede it. Anything else (a sign,
+    # a tolerance, a range, a currency mark, a decimal point) would be dropped from the
+    # number: "5 °C" is not in "-5 °C" or "±5 °C", and "5 mm" is not in "3-5 mm".
+    # And ".5 ms" is not in "4.5 ms".
     left = r"(?<!\w)" if value[0].isalnum() or value[0] == "_" else ""
     if value[0].isdigit():
-        left += "(?<!\\d[.,])(?<![.+\\-\u2212])"
+        left = "(?<![^\\s(\\[{\"'\u201c\u2018])"
     elif value[0] in ".," and value[1:2].isdigit():
         left += r"(?<!\d)"
     right = r"(?!\w)" if value[-1].isalnum() or value[-1] == "_" else ""
@@ -37,7 +47,7 @@ def manifest(paths):
         text = data.decode("utf-8")
         result.append({"id": f"S{i}", "path": name,
                        "sha256": hashlib.sha256(data).hexdigest(),
-                       "lines": len(text.splitlines()), "bytes": len(data)})
+                       "lines": len(lines_of(text)), "bytes": len(data)})
     return {"schema_version": "1.0", "sources": result, "evidence": [],
             "findings": [], "questions": [], "not_checked": []}
 
@@ -76,7 +86,7 @@ def verify(ledger, base):
             source_results[sid] = {"status": "source_changed", "sha256": digest}
             continue
         source_results[sid] = {"status": "read", "sha256": digest,
-                               "lines": len(text.splitlines())}
+                               "lines": len(lines_of(text))}
         texts[sid] = text
     checked = []
     for eid, item in evidence.items():
@@ -90,15 +100,21 @@ def verify(ledger, base):
         if sid not in texts:
             row.update(status="not_checked", reason=source_results[sid]["status"])
         elif (any(k in item for k in ("page", "pdf_page", "printed_page", "paragraph"))
-              and not ("start_line" in item and "end_line" in item)):
+              and (item.get("start_line") is None or item.get("end_line") is None)):
             row.update(status="not_checked", reason="Use an extracted text unit with line bounds; page/paragraph locators are not implemented")
-        elif not texts[sid].splitlines():
+        elif not lines_of(texts[sid]):
             row.update(status="not_found", reason="Source text is empty")
         else:
-            lines = texts[sid].splitlines()
-            start, end = item.get("start_line", 1), item.get("end_line", len(lines))
+            lines = lines_of(texts[sid])
+            # A null bound is an absent bound.
+            start = 1 if item.get("start_line") is None else item["start_line"]
+            end = len(lines) if item.get("end_line") is None else item["end_line"]
             if type(start) is not int or type(end) is not int or start < 1 or end < start or end > len(lines):
-                raise ValueError(f"Invalid line bounds on {eid}")
+                # One bad locator is a finding about that row, not a reason to stop
+                # checking every other row.
+                row.update(status="not_checked", reason=f"Invalid line bounds: {start}-{end} in a {len(lines)}-line source")
+                checked.append(row)
+                continue
             matched = contains_quote("\n".join(lines[start - 1:end]), quote)
             row.update(status="matched" if matched else "not_found", start_line=start, end_line=end)
         checked.append(row)
@@ -121,10 +137,10 @@ def main():
             if args.ledger == "-":
                 # A ledger on standard input lets a read-only task verify without
                 # writing a file; its paths resolve from the current folder.
-                output = verify(json.loads(sys.stdin.read()), Path.cwd())
+                output = verify(json.loads(sys.stdin.read().lstrip("\ufeff")), Path.cwd())
             else:
                 path = Path(args.ledger).resolve()
-                output = verify(json.loads(path.read_text(encoding="utf-8")), path.parent)
+                output = verify(json.loads(path.read_text(encoding="utf-8-sig")), path.parent)
             status = 0 if output["all_matched"] else 1
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

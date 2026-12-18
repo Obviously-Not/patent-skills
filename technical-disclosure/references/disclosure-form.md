@@ -16,24 +16,25 @@ Map the input's fields to sections by meaning, not by name. Put each prefilled l
 
     [Suggested] [the text] (from [input], field `[field]`)
 
-Keep the mark until the inventor accepts the line. A Concept Scanner field that `person_written` marks as the person's own words is already theirs: put it in unmarked, and cite its field.
+Keep the mark and source until the inventor accepts the line, then drop both. A Concept Scanner field that `person_written` marks as the person's own words is already theirs: put it in unmarked, and cite its field.
 
 | Section | Scanner report fields | Concept Scanner export fields |
 |---------|----------------------|-------------------------------|
 | Idea Name | `title` | `name` |
 | In a Sentence or Two | `description` | `summary` |
-| The Problem It Solves | `problem` (or `problem_solution_benefit.problem`) | `problem` |
-| How It Works | `technical_detail`, `problem_solution_benefit.solution` | `technical_approach`, `components`, `component_interaction` |
-| The Broader Idea | `abstract_mechanism` | `key_insight` |
-| What's Better Because of It | `problem_solution_benefit.benefit` | (none) |
-| Related Approaches You Know Of | `comparable_techniques`, `remaining_difference` | `comparable_techniques` |
+| The Problem It Solves | `problem` | `problem` |
+| How It Works | `implementation`, `mechanism`, `technical_details` | `technical_approach`, `components`, `component_interaction` |
+| The Broader Idea | `invariant_insight` | `key_insight` |
+| What's Better Because of It | `benefit` | (none) |
+| Related Approaches You Know Of | `closest_technique`, `remaining_difference` | `comparable_techniques` |
 | The Code It Cites | `source_files` | `location`, `cited_lines` |
 | Who Helped | (none) | `contributors`, with `authorship_caveat` stated beside it |
 | Evidence, Examples, or Results | `history` (each entry cited as the input gives it) | (none) |
 | Open Questions | `questions_for_inventor` left unanswered at the end | (none) |
 
 How to use the rest of a scanner report:
-- **`questions_for_inventor`:** ask each one when you reach the section it names. Carry any left unanswered into Open Questions.
+- **`questions_for_inventor`:** ask each one when you reach the section its `topic` belongs to. Carry any left unanswered into Open Questions.
+- **`user_claims`** (from `patent-scanner`): these are the inventor's own statements. Put each in the section it concerns without a mark, and keep it apart from what the sources support.
 - **`set_aside`:** prefill nothing from it. If the inventor disagrees with a pattern being set aside, offer to start a disclosure from that pattern instead.
 - **A benefit with a number:** keep the number only if the input shows the measurement. Otherwise write "not measured" and ask.
 
@@ -45,6 +46,10 @@ Before the first question, tell the inventor which input field fed which section
 
 ## Method
 
+### Step 1: Prefill
+
+If there is an input, prefill as described above. Otherwise start with every section empty.
+
 ### Step 2: Walk the Sections
 
 Go through the sections below in order. For each section:
@@ -53,7 +58,7 @@ Go through the sections below in order. For each section:
 2. Ask the section's questions **one at a time**, and wait for the answer before the next. The inventor may answer several at once, say "skip", or come back later.
 3. Record the answer in the inventor's words. Never answer a question for them, and never fill a section they skipped.
 4. For a long-text section, offer: "Want me to expand your notes for this section?" If they say yes, follow **Expanding Notes** below.
-5. Ask whether each `[Suggested]` line in the section is accepted, changed or removed. Drop the mark from an accepted line.
+5. Ask whether each `[Suggested]` line in the section is accepted, changed or removed. Drop the mark and its source from an accepted line.
 
 Show a section only when its condition holds (the condition is given beside it). Keep each section's heading exactly as written, so the completeness check can name it.
 
@@ -195,7 +200,7 @@ Then ask the findings' questions one at a time, as in Step 2, and record the ans
 
 ## Output Document
 
-Write the document in this shape. Leave out a section whose condition does not hold. Keep a section the inventor skipped, with "Not written yet." under it.
+When you walk this form, write the document in this shape; it takes the place of the skill's general disclosure template. Leave out a section whose condition does not hold. Keep a section the inventor skipped, with "Not written yet." under it.
 
 ```markdown
 # [Document Title]
@@ -205,10 +210,6 @@ Write the document in this shape. Leave out a section whose condition does not h
 - **What produced it:** [model, if known]; inputs read: [the input file or "the inventor's answers"]
 - **What it did not do:** [as the notice above says]
 - [The one notice, once]
-
-## Input Fields Used
-
-- [input field] -> [section]
 
 ## Scan Review
 

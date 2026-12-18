@@ -19,8 +19,9 @@ def entries(data, field):
         value, locator = item.get("value"), item.get("locator")
         if not isinstance(value, str) or not value.strip() or not isinstance(locator, str) or not locator.strip():
             raise ValueError(f"{field} entries need nonempty string value and locator")
-        if "name" in item and not isinstance(item["name"], str):
-            raise ValueError("name must be a string")
+        # An unknown name is null, as in every other ledger these skills write.
+        if item.get("name") is not None and not isinstance(item["name"], str):
+            raise ValueError("name must be a string or null")
         result.setdefault(value.strip(), []).append(item)
     return result
 
@@ -45,7 +46,7 @@ def reconcile(data):
         for value, occurrences in groups[field].items():
             all_characters.setdefault(value, []).extend(occurrences)
     for value, occurrences in sorted(all_characters.items()):
-        names = sorted({" ".join(x.get("name", "").lower().split()) for x in occurrences if x.get("name", "").strip()})
+        names = sorted({" ".join(x["name"].lower().split()) for x in occurrences if (x.get("name") or "").strip()})
         if len(names) > 1:
             result["name_questions"].append({"value": value, "names": names,
                                             "occurrences": occurrences,
@@ -60,7 +61,7 @@ def main():
     parser.add_argument("inventory")
     args = parser.parse_args()
     try:
-        result = reconcile(json.loads(Path(args.inventory).read_text()))
+        result = reconcile(json.loads(Path(args.inventory).read_text(encoding="utf-8-sig")))
     except (ValueError, OSError, UnicodeError, TypeError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2

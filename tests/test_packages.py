@@ -41,9 +41,9 @@ class Packages(unittest.TestCase):
         text = (ROOT / "patent-scanner/SKILL.md").read_text()
         drifted = text.replace("One notice, once", "One notice, twice", 1)
         self.assertNotEqual(drifted, text)
-        self.assertEqual(sync.with_blocks(drifted), text)
-        with self.assertRaises(ValueError):
-            sync.with_blocks(text.replace("<!-- /shared:notice -->", ""))
+        self.assertEqual(sync.with_blocks(drifted, "patent-scanner"), text)
+        with self.assertRaisesRegex(ValueError, "patent-scanner/SKILL.md lacks the notice"):
+            sync.with_blocks(text.replace("<!-- /shared:notice -->", ""), "patent-scanner")
 
     def test_bad_name_not_excused_by_never_use_heading(self):
         text = (ROOT / "patent-scanner/SKILL.md").read_text()
@@ -62,6 +62,30 @@ class Packages(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validator.frontmatter(text.replace(key, key + "  OR proprietary\n", 1), "patent-scanner")
         validator.frontmatter(text, "patent-scanner")
+
+    def test_resource_urls_and_catalog_titles(self):
+        def run(edit):
+            with tempfile.TemporaryDirectory() as td:
+                copy = Path(td) / "repo"
+                shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+                edit(copy)
+                return subprocess.run([sys.executable, "-I", str(copy / "scripts/validate.py")], capture_output=True, text=True)
+        def url(new):
+            def edit(copy):
+                path = copy / "docs/resource-map.csv"
+                text = path.read_text()
+                path.write_text(text.replace("https://obviouslynot.ai/protecting-creativity-ai", new, 1))
+            return edit
+        for bad in ("https://obviouslynot.ai.example/x", "https://obviouslynot.ai/a b", "https://obviouslynot.ai/a)b", "http://obviouslynot.ai/x"):
+            self.assertEqual(run(url(bad)).returncode, 1, bad)
+        def title(copy):
+            path = copy / "catalog.json"
+            data = json.loads(path.read_text())
+            data[0]["title"] = " "
+            path.write_text(json.dumps(data))
+        proc = run(title)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("Empty catalog title", proc.stderr)
 
     def test_symlinked_bundled_file_rejected(self):
         with tempfile.TemporaryDirectory() as td:
@@ -123,6 +147,39 @@ class Evidence(unittest.TestCase):
         self.assertTrue(evidence.contains_quote("Delay 4.5 ms.", "4.5 ms"))
         self.assertTrue(evidence.contains_quote("pages 3 and 5 mm", "5 mm"))
 
+    def test_quote_cannot_drop_a_tolerance_or_range_start(self):
+        for text in ("x \u00b15 mm", "between 3\u20135 mm", "between 3-5 mm", "cost $5 mm"):
+            self.assertFalse(evidence.contains_quote(text, "5 mm"), text)
+        for text in ("(5 mm)", "\"5 mm\"", "\u201c5 mm\u201d", "5 mm"):
+            self.assertTrue(evidence.contains_quote(text, "5 mm"), text)
+
+    def test_bad_bounds_on_one_row_leave_the_others_checked(self):
+        self.ledger["evidence"].append({"id": "E2", "source_id": "S1", "quote": "cache", "start_line": 2, "end_line": 9})
+        result = self.check()
+        self.assertEqual([r["status"] for r in result["evidence"]], ["matched", "not_checked"])
+        self.assertIn("Invalid line bounds", result["evidence"][1]["reason"])
+
+    def test_null_bounds_are_absent_bounds(self):
+        self.ledger["evidence"][0].update(start_line=None, end_line=None)
+        self.assertEqual(self.check()["evidence"][0]["status"], "matched")
+
+    def test_line_numbers_count_only_line_breaks(self):
+        self.source.write_text("form\ffeed and\u2028separator\nThe threshold is 8.\n")
+        self.assertEqual(self.check()["evidence"][0]["status"], "matched")
+        self.assertEqual(evidence.manifest([str(self.source)])["sources"][0]["lines"], 2)
+
+    def test_ledger_with_a_byte_order_mark_is_read(self):
+        path = self.base / "ledger.json"
+        path.write_text("\ufeff" + json.dumps(self.ledger), encoding="utf-8")
+        proc = subprocess.run([sys.executable, "-I", str(ROOT / "shared/evidence.py"), "verify", str(path)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_empty_evidence_exits_one(self):
+        path = self.base / "ledger.json"
+        path.write_text(json.dumps({"sources": self.ledger["sources"], "evidence": []}))
+        proc = subprocess.run([sys.executable, "-I", str(ROOT / "shared/evidence.py"), "verify", str(path)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+
     def test_wrong_locator_does_not_match_elsewhere(self):
         self.ledger["evidence"][0].update(start_line=1, end_line=1)
         self.assertEqual(self.check()["evidence"][0]["status"], "not_found")
@@ -157,8 +214,9 @@ class Evidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check()
         self.ledger["evidence"][0].update(source_id="S1", end_line=999)
-        with self.assertRaises(ValueError):
-            self.check()
+        self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
+        self.ledger["evidence"][0].update(end_line="2")
+        self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
 
     def test_missing_source_not_checked(self):
         self.source.unlink()
@@ -245,6 +303,11 @@ class Figures(unittest.TestCase):
         data = self.inventory()
         data["text_figures"].append(self.entry("3"))
         self.assertEqual(figures.reconcile(data)["unmatched"]["text_figures"][0]["value"], "3")
+
+    def test_null_name_is_an_unknown_name(self):
+        data = self.inventory()
+        data["text_characters"][0]["name"] = None
+        self.assertEqual(figures.reconcile(data)["name_questions"], [])
 
     def test_missing_locator_invalid(self):
         data = self.inventory()
@@ -365,6 +428,20 @@ class Application(unittest.TestCase):
     def test_figure_range_with_repeated_prefix(self):
         found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1-3 are views.\nDETAILED DESCRIPTION\nFIG. 1 through FIG. 3 show the device 100. In FIG. 1, 200 denotes a part.")
         self.assertEqual(found, [])
+
+    def test_long_1_77_heading_is_read(self):
+        text = ("BACKGROUND\nx\nBRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget.\n"
+                "STATEMENT REGARDING PRIOR DISCLOSURES BY THE INVENTOR OR A JOINT INVENTOR\nNone.")
+        result = self.run_checker(overrides={"description": text})
+        self.assertIn("sections out of the 1.77(b) order", " ".join(f["finding"] for f in result["findings"] if f["check"] == "M1"))
+
+    def test_no_drawings_section_needed_without_figures(self):
+        text = "TECHNICAL FIELD\nWidgets.\nSUMMARY\nA widget.\nDETAILED DESCRIPTION\nThe widget turns."
+        result = self.run_checker(overrides={"description": text})
+        self.assertNotIn("no drawings description section", {f["finding"] for f in result["findings"]})
+        text = text.replace("The widget turns.", "FIG. 1 shows the widget.")
+        result = self.run_checker(overrides={"description": text})
+        self.assertIn("no drawings description section", {f["finding"] for f in result["findings"]})
 
     def test_capitalized_claim_reference_is_dependent(self):
         result = self.run_checker(overrides={"claims": "1. A device. 2. The device of Claim 1, wherein a gear. 3. The device of Claim 4."})

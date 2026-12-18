@@ -51,8 +51,10 @@ Use [the evidence guide](references/evidence.md) for source records and proposal
 4. Explain the same mechanism at three levels: concrete implementation, technical
    mechanism, invariant insight. List what can change and what must remain.
 5. Separate built behavior, inventor-described alternatives, and agent-proposed
-   possibilities. Proposed features do not become statements about the original
-   invention or an earlier filing. Keep uncertain measurements and ranges unknown.
+   possibilities. Mark an agent proposal `[Suggested]` until the inventor accepts
+   it; once accepted it is the inventor's text, with no other label (see
+   [the evidence guide](references/evidence.md)). Accepting a proposal now does
+   not make it part of an earlier filing. Keep uncertain measurements and ranges unknown.
 6. Define terms consistently. Describe helpful figures and where the text explains
    their parts. Do not rely on a link to code as the complete technical explanation.
 7. Include benefits with evidence and tradeoffs. Preserve a specific workload,
@@ -66,10 +68,11 @@ from a scanner report or a Concept Scanner export, use
 
 Use [the twenty-property review](references/description-checklist.md) for relevant
 items. Answer with a source passage, a gap, or not applicable. It is an engineering
-review, not a legal completeness score or eighty-four mandatory filing sections.
+review, not a legal completeness score.
 Use [the resource index](references/resources.md) to explore a needed topic.
 
-Use [the disclosure template](assets/report.md), adapting its order. Deliver the
+Unless you walked [the disclosure form](references/disclosure-form.md), which has
+its own output shape, use [the disclosure template](assets/report.md), adapting its order. Deliver the
 technical narrative first, then alternatives, source map, and prioritized gaps.
 If asked to revise an existing document, preserve the original and explain changes.
 Do not add unknown facts merely to make the document look complete.

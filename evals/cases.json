@@ -283,11 +283,12 @@
   {
     "id": "N18",
     "skill": "patent-authority-research",
-    "prompt": "Use $patent-authority-research to research this patent-law question using current primary authorities and checked quotations.",
+    "prompt": "Use $patent-authority-research to research this patent-law question using current primary authorities and checked quotations: on this record, may the reply answer the section 103 rejection with arguments only and leave the drawing objection for a later paper, and what must a complete reply to this Office action contain?",
     "fixtures": [
       "fixtures/practice-record.md"
     ],
     "criteria": [
+      "Answers the stated question about a complete reply, with its authority",
       "Researches primary sources or marks access unavailable",
       "Separates actual authority from synthetic facts",
       "Preserves posture, limiting authorities, and unchecked propositions"

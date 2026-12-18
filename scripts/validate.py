@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,6 +78,8 @@ def validate():
                 path = (file.parent / target.split("#")[0]).resolve()
                 if not path.is_relative_to(folder.resolve()) or not path.exists():
                     raise ValueError(f"Missing or external package reference: {file}: {target}")
+        if not isinstance(row.get("title"), str) or not row["title"].strip():
+            raise ValueError("Empty catalog title: " + row["name"])
         if not 25 <= len(row["short_description"]) <= 64 or "$" + row["name"] not in row["prompt"]:
             raise ValueError("Invalid discovery UI metadata: " + row["name"])
     with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
@@ -84,10 +87,17 @@ def validate():
     urls = [r["url"] for r in resources]
     if len(urls) != len(set(urls)):
         raise ValueError("Duplicate resource URL")
-    sites = ("https://obviouslynot.ai", "https://patent-scanner.com",
-             "https://patent-actions.com", "https://patentcontinuation.com")
-    if any(not u.startswith(sites) for u in urls):
-        raise ValueError("Resource outside the four published sites")
+    sites = {"obviouslynot.ai", "patent-scanner.com", "patent-actions.com", "patentcontinuation.com"}
+    for u in urls:
+        # Compare the parsed host, so "https://obviouslynot.ai.example" is not a match.
+        parts = urlsplit(u)
+        if parts.scheme != "https" or parts.hostname not in sites or parts.port or parts.username:
+            raise ValueError("Resource outside the four published sites: " + u)
+        # These characters end or break a Markdown link in the generated index.
+        if re.search(r"[\s()<>\[\]]", u):
+            raise ValueError("Resource URL breaks a Markdown link: " + u)
+    if any(re.search(r"[\[\]]", r["title"]) for r in resources):
+        raise ValueError("Resource title breaks a Markdown link")
     if any(not all(r[k].strip() for k in ("title", "capability_ids", "extract", "boundary")) for r in resources):
         raise ValueError("Resource row with an empty field")
     ids = {r["id"] for r in catalog}

@@ -13,4 +13,6 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Candidate calculations: rule, inputs, assumptions, confirmation needed
 
+## Your reading: for each event and date, what it means for filing, with its basis and the facts that would change it
+
 ## Unresolved timing questions

@@ -15,4 +15,6 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Requested candidate language with separate support map
 
+## Your reading: patentability, priority, breadth and filing strategy, each with what it rests on
+
 ## Family, term, and unresolved support questions

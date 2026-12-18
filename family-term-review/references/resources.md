@@ -95,4 +95,4 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
 - [Continuing-application fee: the USPTO's FY2025 final rule](https://patentcontinuation.com/practice/uspto-continuing-application-fee): Extra fee when actual filing is over 6 or 9 years after the earliest benefit date.
   Preserve: Final rule 89 FR 91898, effective Jan 19, 2025; amounts subject to later fee rules.
 - [Unintentional-delay petitions: the USPTO's 2026 final rule](https://patentcontinuation.com/practice/uspto-unintentional-delay-petitions): Delay over 1 year now needs an added explanation for revival and late priority or benefit petitions.
-  Preserve: Final rule 91 FR 37826, effective Aug 13, 2026, for petitions filed after that date.
+  Preserve: Final rule 91 FR 37826, effective Aug 13, 2026, for petitions filed on or after that date.

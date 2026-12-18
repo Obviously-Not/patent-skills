@@ -36,7 +36,11 @@ Your agent's model provider sees what the agent reads, as with any agent task. F
 
 Identify the mechanism or claim version, task, jurisdiction where material, and
 known dates. Ask only for missing details that materially affect scope. Do not
-require a scanner first or accept its scores as verified. Record what was searched.
+require a scanner first or accept its scores as verified. If the user brings a
+search plan from `code-patent-validator` or `patent-validator` (its patterns and
+unexecuted queries, `search_status: "not_run"`), start from it: run its queries
+where tools allow, keep its pattern IDs, and record each query's actual status.
+Record what was searched.
 Read [the evidence guide](references/evidence.md) before source-linked reporting.
 
 Respect the host's approved data flow. For confidential inventions use public or

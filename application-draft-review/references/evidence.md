@@ -16,8 +16,8 @@ made: write "not measured" and ask for it.
 
 Mark anything you add that the inputs do not show (a benefit, a use, an
 alternative, a broader wording, claim language) `[Suggested]` until the person
-accepts it. Once they accept it, it is their text: drop the mark and add no other
-label. Candidate wording is a proposal for review, not a change to the original
+accepts it. Once they accept it, it is their text: drop the mark and any note of
+where it came from, and add no other label. Candidate wording is a proposal for review, not a change to the original
 record.
 
 ## Sources and locators
@@ -48,27 +48,33 @@ Finding fields: stable `id`, type, statement, evidence IDs, practical consequenc
 proposed action, and reviewer resolution. Use null or an explicit unknown when a
 date or factual answer is missing. A URL is not evidence that a page was read.
 
-The bundled helper makes no network calls and writes only JSON to stdout:
+The bundled helper is `scripts/evidence.py` in this skill's folder. It makes no
+network calls and writes only JSON to stdout. Call it by its full path, from
+whichever folder suits the paths you give it:
 
 ```sh
-python3 scripts/evidence.py manifest path/to/source.txt
-python3 scripts/evidence.py verify ledger.json
+python3 <skill folder>/scripts/evidence.py manifest path/to/source.txt
+python3 <skill folder>/scripts/evidence.py verify ledger.json
 ```
 
-Paths in a ledger resolve relative to that ledger; `manifest` records each path
-as you gave it, so give paths as the ledger will see them. To verify without
-writing any file, pass `-` in place of the ledger and send the ledger on standard
-input (`python3 scripts/evidence.py verify - <<'EOF'` ... `EOF`); its paths then
-resolve from the current folder. A ledger can name any file
-the user can read, so check a ledger you did not write before verifying it. Quotes are matched with only
+Paths in a ledger file resolve relative to that ledger's folder; `manifest`
+records each path as you gave it, so give paths as the ledger will see them. To
+verify without writing any file, pass `-` in place of the ledger and send the
+ledger on standard input (`python3 <skill folder>/scripts/evidence.py verify - <<'EOF'`
+... `EOF`); its paths then resolve from the folder you run it in, so run it from
+the folder the sources are under. A ledger can name any file the user can read,
+so check a ledger you did not write before verifying it. Quotes are matched with only
 whitespace normalized, preserving words, numbers, case, and punctuation. Supply
 line bounds to check the cited region, and a hash to detect changed source text.
 Extract a PDF to a documented text representation before using this helper.
 Page numbers alone cannot be checked by a text-file helper; with both line
 bounds, a page or paragraph key is kept as a note and the lines are checked. An ellipsis is not
 silently treated as omitted text; quote separate exact passages instead.
-Helper exits: 0 if all supplied quotations match, 1 for findings needing review,
-2 for invalid input. This is text verification, not a semantic evaluator.
+Line numbers count only line feeds and carriage returns, as an editor does. A row
+whose line bounds fall outside its source is reported `not_checked` with the
+reason, and the other rows are still checked. Helper exits: 0 if all supplied
+quotations match, 1 for findings needing review (including a ledger with no
+evidence rows, since nothing was checked), 2 for invalid input. This is text verification, not a semantic evaluator.
 
 ## Authority and time
 

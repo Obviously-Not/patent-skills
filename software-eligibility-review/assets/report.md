@@ -13,4 +13,6 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Strongest supporting and opposing characterizations
 
+## Your reading: whether each claim is eligible under the applicable framework, with what it rests on
+
 ## Candidate language and unresolved questions

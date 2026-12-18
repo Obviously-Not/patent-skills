@@ -67,5 +67,5 @@ inventor from participation statistics, identity, seniority, or code volume.
 
 Use [the resource index](references/resources.md) to locate the current guidance,
 Thaler, and relevant joint-inventorship authorities. Keep legal qualification
-separate from the supplied record and do not generate a signed oath. Give your reading of who qualifies as an inventor for each claim, with the evidence and the conception test it applies. A clear unanswered question is more useful than a fabricated
+separate from the supplied record and do not generate a signed oath. Give your reading of who qualifies as an inventor for each claim (or for each part of the subject matter when there are no claims), with the evidence and the conception test it applies. A clear unanswered question is more useful than a fabricated
 contribution intended to make the application look complete.

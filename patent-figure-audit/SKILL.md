@@ -75,7 +75,7 @@ python3 scripts/reconcile_figures.py inventory.json
 
 It compares `drawing_figures` with `text_figures` and `drawing_characters` with
 `text_characters`, plus `unreadable`. Each list contains entries with `value`,
-`locator`, and optional `name`. It preserves suffixes and reports unique counts
+`locator`, and optional `name` (a string, or null when unknown). It preserves suffixes and reports unique counts
 and unmatched values. It does not read PDFs, recognize images, or determine
 whether two names mean the same part. Review candidate name differences yourself.
 Use a consistent value representation on both sides, such as `2A`, retaining the

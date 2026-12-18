@@ -1,6 +1,6 @@
 ---
 name: ai-data-flow-review
-description: "Map an AI workflow actual processing, providers, logs, and transfers against supplied client terms or protective orders. Use for factual tool review without assuming local processing establishes compliance."
+description: "Map an AI workflow's actual processing, providers, logs, and transfers against supplied client terms or protective orders. Use for factual tool review without assuming local processing establishes compliance."
 license: MIT-0
 metadata:
   version: "1.0.0"

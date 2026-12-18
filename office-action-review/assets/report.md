@@ -11,6 +11,8 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Claim-to-cited-passage map
 
+## Your reading: for each ground, whether the rejection is right and the response you recommend, with its basis
+
 ## Chosen response approach for each item
 
 ## Outline or requested candidate response sections

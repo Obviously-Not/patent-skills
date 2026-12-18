@@ -5,8 +5,25 @@ non-browser core of Obviously Not's publicly served application self-check.
 Source website commit: `01336c92518a572cd576c2a55393656cbdd96f67`.
 Upstream file SHA-256:
 `902d1f8a7fc5fbbb4c3eed7931b21e84a8972a52c7e25114a300e8b93c96570f`.
-The browser interface was omitted; the dependency-finding message now says
-existing earlier claim. No website checkout is needed to run the bundled helper.
+It is adapted, not copied: it no longer matches that file's hash. The browser
+interface was omitted, and the parsing was changed:
+
+- A heading may carry a leading enumerator ("I.", "2.", "A.") or a trailing colon,
+  and a 37 CFR 1.77(b) heading may run past nine words. A section name must match
+  the whole heading, so a subheading such as "Description of Figure 2" does not
+  change the section, and only a whole Claims or Abstract heading ends the
+  description.
+- Title case ignores short joining words ("of", "the").
+- Figure labels keep suffix letters (1A); a comma list counts only after "FIGS.";
+  "-", "to" and "through" are ranges, including "FIG. 1 through FIG. 3"; a number
+  after "In FIG. 1," is a part, not a figure.
+- A claim may start with an amendment status ("(Currently amended)"), which is not
+  claim text; a canceled claim or range ("2. (Canceled)", "3-5. (Canceled)") is
+  not a claim; "Claim 1" and "claims 1" are both references.
+- M1 asks for a drawings section only when the description refers to a figure,
+  and the dependency message says existing earlier claim.
+
+No website checkout is needed to run the bundled helper.
 
 ```sh
 node application-draft-review/scripts/application_check.cjs input.json

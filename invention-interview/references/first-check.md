@@ -20,7 +20,7 @@ When starting from a scan, prefill these answers from what the scan says:
 | Solution | The solution or mechanism the finding states |
 | Comparable techniques | Any existing work or comparable approach the finding names. Leave it empty if the scan names none. |
 
-Mark every prefilled answer `[Suggested]` and cite where it came from (file and field, or file and line range). When you reach that question in Step 2, show the suggestion and ask the inventor to accept it, change it or replace it. Drop the mark only when they accept it. Never prefill why it is better, the path, the disclosure status or any date: those come only from the inventor.
+Mark every prefilled answer `[Suggested]` and cite where it came from (file and field, or file and line range). When you reach that question in Step 2, show the suggestion and ask the inventor to accept it, change it or replace it. When they accept it, drop the mark and its source together. Never prefill why it is better, the path, the disclosure status or any date: those come only from the inventor.
 
 ### Step 2: Ask the questions, one at a time
 
@@ -51,7 +51,7 @@ The inventor may answer in any form their agent accepts, such as typed text or a
    - Planned: it will be public soon
    - Unsure
 
-8. **Disclosure month.** Ask only if the answer to question 7 was "Yes" or "Planned". "Roughly when, who shared it, and what did it show? An approximate time is enough, in any format." If more than one disclosure happened, ask for the earliest. This answer is optional.
+8. **Disclosure month.** Ask only if the answer to question 7 was "Yes" or "Planned". "Roughly when was it (or will it be) made public, by whom, and what did (or will) it show? An approximate time is enough, in any format." If more than one disclosure happened, ask for the earliest. This answer is optional.
 
 9. **Conception month.** "Roughly when did you first conceive of this idea? An approximate time is enough, in any format. Useful context for later inventorship discussions." This answer is optional.
 
@@ -86,7 +86,7 @@ Write the summary from the answers alone. Follow these rules:
 - **Faithful.** Keep the inventor's meaning. Mirror their wording. If an answer is vague, the summary stays vague; do not fill a thin answer with content of your own.
 - **Quote what you cite.** When the summary leans on a specific phrase, quote it.
 - **Reflect the answers back.** Third person, plain prose, organized so the inventor can re-read it and decide.
-- **Add nothing unmarked.** No invented numbers, uses, comparisons or scope. Anything you add follows Your Words and Suggestions.
+- **Add nothing unmarked.** No invented numbers, uses, comparisons or scope. Mark anything you add `[Suggested]` until the inventor accepts it, as [the evidence guide](evidence.md#readable-result-first) says; once accepted it is their text, with no mark and no note of where it came from.
 - **One question where something is missing.** For each missing or unclear answer, ask one clear question in the Open Questions section.
 
 Write three paragraphs, each as long as the answers make it:
@@ -110,7 +110,7 @@ Keep the reading in its own section of the document, apart from the summary of t
 ## Output Document
 
 ```markdown
-# Idea Strength Check: [Title]
+# First Check: [Title]
 
 ## About This Output
 
@@ -153,7 +153,7 @@ Date: [YYYY-MM-DD]
     Earliest disclosure: [date given] (read as [YYYY-MM-DD])
     Plus one year:       [YYYY-MM-DD] (earliest possible, if only the month is known)
     Today:               [YYYY-MM-DD]
-    Remaining:           [N months, N days]
+    Remaining:           [N months, N days] / passed [N months, N days] ago
 
 [The rule for offices with no general grace period.]
 

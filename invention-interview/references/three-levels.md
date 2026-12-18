@@ -25,12 +25,12 @@ When starting from a finding, prefill each level from its fields. Common fields 
 
 | Field | Feeds |
 |-------|-------|
-| `name` | Title |
-| `components`, file and line references | Specific implementation |
-| `summary`, `technical_approach` | What it does |
-| `key_insight` | The general principle |
+| `title` (scanner skills), `name` (Concept Scanner) | Title |
+| `implementation`, `source_files` (scanner skills); `components`, file and line references (Concept Scanner) | Specific implementation |
+| `mechanism`, `description` (scanner skills); `summary`, `technical_approach` (Concept Scanner) | What it does |
+| `invariant_insight` (scanner skills), `key_insight` (Concept Scanner) | The general principle |
 
-Use the fields the finding actually has. Mark every prefilled line `[Suggested]` and name its source, for example `[Suggested] (from technical_approach in [file name])`. Do not treat a prefilled line as the user's answer. In Step 2, show it with its question and ask whether it is right, what to change, or what to replace it with. When the user accepts a line, it is theirs: drop the mark.
+Use the fields the finding actually has. Mark every prefilled line `[Suggested]` and name its source, for example `[Suggested] (from technical_approach in [file name])`. Do not treat a prefilled line as the user's answer. In Step 2, show it with its question and ask whether it is right, what to change, or what to replace it with. When the user accepts a line, it is theirs: drop the mark and its source.
 
 A field may describe more than one level, or none well. Say so rather than forcing it into a level.
 

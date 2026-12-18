@@ -13,4 +13,6 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Current authority and configuration-specific questions
 
+## Your reading: remaining term and double-patenting exposure, with every input and authority it rests on
+
 ## Calculations with assumptions and confirmation gaps

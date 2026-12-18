@@ -113,4 +113,4 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
 - [35 U.S.C. 120, 121 and 154: the statutes behind a continuation](https://patentcontinuation.com/practice/usc-statutory-spine): Four conditions for a 120 benefit claim, the 121 divisional rule, and 154 term.
   Preserve: US statute text as checked in 2026.
 - [Unintentional-delay petitions: the USPTO's 2026 final rule](https://patentcontinuation.com/practice/uspto-unintentional-delay-petitions): Delay over 1 year now needs an added explanation for revival and late priority or benefit petitions.
-  Preserve: Final rule 91 FR 37826, effective Aug 13, 2026, for petitions filed after that date.
+  Preserve: Final rule 91 FR 37826, effective Aug 13, 2026, for petitions filed on or after that date.

@@ -125,6 +125,12 @@ Inventorship is decided against the claims. If the draft has claims, record cont
 
 - Ask whether the user wants to flag anything else before the draft is reviewed. This is optional.
 
+### Step 3: Write the report
+
+1. Propose a path for the report: the title from Step 1 as a file name, in the draft's folder if the draft is a file.
+2. Ask the user to confirm that path or give another, and wait for a yes.
+3. Write the report there in the shape below, then tell the user where it is.
+
 ## Report Template
 
 ```markdown

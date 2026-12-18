@@ -13,4 +13,6 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Unknown, disputed, or unavailable contributors
 
+## Your reading: who qualifies as an inventor for each claim, with the evidence and the conception test applied
+
 ## Questions for practitioner review

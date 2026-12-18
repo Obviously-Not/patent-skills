@@ -13,4 +13,6 @@ do not invent facts to fill a field. Keep proposed language separate from the re
 
 ## Stage budget: assumption, source, range, optional branch
 
+## Your reading: the protection path you recommend and the facts it depends on
+
 ## Evidence needed before the next investment decision

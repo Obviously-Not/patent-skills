@@ -93,14 +93,18 @@ heuristic, explain its inputs, and do not use it to hide findings. If useful, sa
 Use [the report template](assets/report.md): strongest supported mechanisms,
 source evidence, ordinary alternatives, remaining differences, questions,
 set-aside findings, and coverage. Re-read source claims and check quotations with
-`python3 scripts/evidence.py verify -`, sending the ledger on standard input so
-no file is written (see [the evidence guide](references/evidence.md)).
+`python3 <skill folder>/scripts/evidence.py verify -`, run from the repository
+root and sending the ledger on standard input so no file is written (see [the evidence guide](references/evidence.md)).
 The helper prints JSON without writing files. Report its actual results only.
 
 For a structured handoff retain `scan_metadata`, `patterns`, and `set_aside`.
-Add `schema_version: "2.0"`, source IDs and versions, and the three description
-levels. Within a pattern preserve `pattern_id`, `source_files`,
-`closest_technique`, `remaining_difference`, and `history`. Counts come from the
+Add `schema_version: "2.0"`, source IDs and versions. Each pattern carries
+`pattern_id`, `title`, `description` (a sentence or two), `problem`, `benefit`,
+the three levels as `implementation`, `mechanism` and `invariant_insight`,
+`source_files`, `closest_technique`, `remaining_difference`, `history`, and
+`questions_for_inventor` (each an object with `topic` and `question`). Use null
+for a field the source does not support. The `technical-disclosure` and
+`invention-interview` skills read these names. Counts come from the
 actual arrays. The old consultation boolean and mandatory scores are retired.
 
 Offer search preparation or technical disclosure as the next useful task. Do not

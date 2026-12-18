@@ -13,14 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 BLOCKS = ("notice", "confidentiality")
 
 
-def with_blocks(text):
+def with_blocks(text, skill):
     """Return text with each shared block's contents replaced by shared/NAME.md."""
     for name in BLOCKS:
         start, end = f"<!-- shared:{name} -->\n", f"<!-- /shared:{name} -->"
         i = text.find(start)
         j = text.find(end, i + len(start)) if i >= 0 else -1
         if i < 0 or j < 0:
-            raise ValueError(f"SKILL.md lacks the {name} block markers")
+            raise ValueError(f"{skill}/SKILL.md lacks the {name} block markers")
         body = (ROOT / "shared" / f"{name}.md").read_text()
         text = text[:i + len(start)] + body + text[j:]
     return text
@@ -38,7 +38,7 @@ def expected_files():
         files[folder / "LICENSE"] = (ROOT / "LICENSE").read_bytes()
         files[folder / "references/rules.md"] = (ROOT / "shared/rules.md").read_bytes()
         skill_md = folder / "SKILL.md"
-        files[skill_md] = with_blocks(skill_md.read_text()).encode()
+        files[skill_md] = with_blocks(skill_md.read_text(), skill["name"]).encode()
         index = ["# Resources for " + skill["title"], "",
                  "Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.",
                  "Find the topic you need here; do not load every linked page. Read current primary",
@@ -61,7 +61,12 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     different = []
-    for path, data in expected_files().items():
+    try:
+        expected = expected_files()
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Cannot build bundles: {exc}", file=sys.stderr)
+        return 2
+    for path, data in expected.items():
         if not path.exists() or path.read_bytes() != data:
             if args.check:
                 different.append(str(path.relative_to(ROOT)))
