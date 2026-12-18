@@ -1,6 +1,6 @@
 # AI Agent Skills
 
-Open-source skills for patent analysis and principle extraction. Built on the [Agent Skills](https://agentskills.io) standard.
+Open-source skills that help inventors find, check and write up the technical ideas in their code and concepts. Built on the [Agent Skills](https://agentskills.io) standard.
 
 ## Repository Status
 
@@ -76,20 +76,29 @@ Skills install to `./skills/` and OpenClaw loads them automatically.
 
 ## Skills Catalog
 
-### Patent Analysis
-
-These skills help you discover and validate distinctive patterns in code and concepts.
+### Find and Compare
 
 | Skill | What It Does | Start Here? |
 |-------|-------------|-------------|
-| **[Code Patent Scanner](https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-scanner)** | Scans your codebase for distinctive patterns. Returns structured scoring and evidence for patent consultation. | Yes — for code |
-| **[Code Patent Validator](https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-validator)** | Takes scanner findings and generates search queries to research existing implementations. | Use after Code Patent Scanner |
-| **[Patent Scanner](https://github.com/Obviously-Not/patent-skills/tree/main/patent-scanner)** | Describe your concept and discover what makes it distinctive. Structured analysis for patent consultation. | Yes — for concepts |
-| **[Patent Validator](https://github.com/Obviously-Not/patent-skills/tree/main/patent-validator)** | Takes concept analysis and generates search queries to research the landscape. | Use after Patent Scanner |
+| **[Code Patent Scanner](https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-scanner)** | Finds distinctive technical mechanisms in your code, cites each to its lines, argues against each one, and asks you what the code cannot show. | Yes, for code |
+| **[Patent Scanner](https://github.com/Obviously-Not/patent-skills/tree/main/patent-scanner)** | The same for a concept you describe in your own words. | Yes, for concepts |
+| **[Code Patent Validator](https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-validator)** | Builds search queries for code findings, then compares what you find with each pattern, step by step, with quotes. | After Code Patent Scanner |
+| **[Patent Validator](https://github.com/Obviously-Not/patent-skills/tree/main/patent-validator)** | The same for concept findings. | After Patent Scanner |
 
-**Recommended workflow:** Scanner → Validator → Research → Attorney
+### The Inventor's Worksheets
 
-Start with the appropriate Scanner to identify patterns, then use the matching Validator to generate search strategies. Use those strategies for your own research, then bring your findings to a patent attorney.
+Each one asks one question at a time, never answers for you, and writes one Markdown document only after you say yes.
+
+| Skill | What It Does |
+|-------|-------------|
+| **[Idea Strength Check](https://github.com/Obviously-Not/patent-skills/tree/main/idea-strength-check)** | A short first check: the problem, the solution, why it is better, what you know of, the path you lean toward, and any public disclosure, with the dates worked out. |
+| **[Idea Levels](https://github.com/Obviously-Not/patent-skills/tree/main/idea-levels)** | Describes your idea at three levels: what you built, what it does, and the general principle. |
+| **[Idea Disclosure](https://github.com/Obviously-Not/patent-skills/tree/main/idea-disclosure)** | Walks you through a full invention disclosure, section by section. It can start from a scanner's output or a Concept Scanner export, and ends by checking the document is complete. |
+| **[Disclosure Quality Check](https://github.com/Obviously-Not/patent-skills/tree/main/disclosure-quality-check)** | Reads a draft disclosure and checks it against the requirements it has to meet, quoting the draft for each check. |
+
+**Recommended path:** Scanner, then Idea Strength Check and Idea Levels, then Validator (search and compare), then Idea Disclosure, then Disclosure Quality Check, then a patent practitioner.
+
+Every skill says what produced its answer and what it did not do, marks the model's suggestions until you accept them, and states the patent rules it relies on with their sources. Ask it a legal question and it gives its reading, with reasons, as a model's analysis rather than a practitioner's opinion.
 
 ### Principle-Based Extraction
 
@@ -110,31 +119,21 @@ These skills extract and compare the invariant ideas that survive any rephrasing
 | **[Core Refinery](https://github.com/live-neon/skills/tree/main/pbd/core-refinery)** | Finds the core that runs through everything. The ideas that survive across all your sources. | After 3+ extractions |
 | **[Golden Master](https://github.com/live-neon/skills/tree/main/pbd/golden-master)** | Tracks source-of-truth relationships between files. Knows when derived content becomes stale. | After synthesis — track derivations |
 
-## Important Disclaimer
+## What These Skills Are
 
-**These skills are not legal advice.** They identify technical patterns, not patentability.
+They are a model's analysis of what you give it. They are not the opinion of a registered patent practitioner, and using them does not create an attorney-client relationship.
 
-What they DO:
-- Identify distinctive patterns in code and concepts
-- Generate search queries for prior art research
-- Suggest research strategies
-- Document technical evidence
+- They read only what you point them at. They run no searches and make no network calls of their own; you run the searches they suggest.
+- They answer your questions fully, including legal ones, and say when an answer is the model's reading.
+- They never suggest posting your findings. A public disclosure before filing starts the US one-year clock and can end the chance of a patent in many other countries, so keep an unfiled idea confidential until you have decided.
 
-What they DON'T:
-- Search patent databases
-- Assess patentability
-- Provide legal conclusions
-- Replace professional counsel
+## Choosing a Model
 
-Always consult a patent attorney for IP guidance.
-
-## Free Tier Options
-
-These skills work with any LLM. You don't need a paid subscription to use them.
+These skills work with any capable LLM. You don't need a paid subscription to use them.
 
 ### Option 1: Local LLM (Privacy-First)
 
-Run entirely on your machine with [Ollama](https://ollama.ai):
+Run the agent's model on your own machine with [Ollama](https://ollama.ai), and point your agent at it:
 
 ```bash
 # Install Ollama
@@ -152,25 +151,11 @@ ollama pull qwen2.5:32b
 
 **Model recommendations:** For patent analysis, larger models (32B+) produce better results. `qwen2.5:32b` and `llama3.1:70b` work well. See [Ollama's model library](https://ollama.ai/library) for options.
 
-### Option 2: BYOK (Bring Your Own Key)
+### Option 2: Your Agent's Model
 
-Use your own API key with any provider:
+A skill uses whatever model your agent runs. It reads no API key and calls no model itself. Most AI coding agents (Claude Code, Cursor, Copilot) include their own model access, and many can be pointed at a provider of your choice in the agent's own settings. Install the skill and use it; it needs no key of its own.
 
-**OpenRouter** (access to 100+ models):
-```bash
-export OPENROUTER_API_KEY="sk-or-..."
-# Skills automatically use OpenRouter when key is set
-```
-
-**Google AI Studio** (free tier available):
-```bash
-export GEMINI_API_KEY="..."
-# Get free key at https://aistudio.google.com/apikey
-```
-
-### Option 3: Agent's Built-in Model
-
-Most AI coding agents (Claude Code, Cursor, Copilot) include their own model access. Just install the skill and use it — no additional API key needed.
+Your agent's model provider sees what the agent reads. For an unfiled idea, a local model (Option 1) keeps it on your computer.
 
 ## Related Projects
 
