@@ -19,20 +19,23 @@ python3 scripts/sync_packages.py --check
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The Go test file under `tests` was removed; this Python suite replaces it. The previous blanket
+The Go test file under `tests` was removed; this Python suite replaces it. The
+rerun record lists what each earlier Go version reports on this branch. The previous blanket
 vocabulary exemption and unrelated moved-PBD/checksum tests were replaced. A
 Never Use heading cannot make an invalid package name pass; relevant legal
 vocabulary is not prohibited merely because a practitioner task uses it.
 
 ## Independent forward test
 
-**Retracted on 2026-12-18, pending a rerun.** The attempts below and in the
+**Retracted on 2026-12-18 and superseded the same day by
+[the rerun on the current fixtures](../evals/results/2026-12-18-rerun.md)**, which ran
+every task with and without its skill and had a separate agent grade each pair
+blind. The attempts below and in the
 forward-attempt record were run on fixtures that themselves stated several of the
 expected answers (for example "no novelty assertion" in the cache fixture and
 "Do not infer ... expiry" in the engineering notes), and on skill text that has
-since changed. Those sentences have been removed from the fixtures. Until the
-tasks are rerun on the current fixtures and skills, the results below show that
-the packages and helpers ran, not how well the skills perform.
+since changed. Those sentences have been removed from the fixtures. The results
+below show that the packages and helpers ran, not how well the skills perform.
 
 A separate agent attempted three realistic tasks using the raw synthetic fixtures,
 the skill packages, and needed references. It did not read the evaluation
