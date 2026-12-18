@@ -1,6 +1,6 @@
 # Resources for Prior-Art Research
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -36,3 +36,17 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Your own benefit claim and an opponent's reference date are different analyses.
 - [How prior art searching works](https://obviouslynot.ai/how-prior-art-searching-works): Iterative keywords, CPC, citation chains, NPL, and a reproducible search log.
   Preserve: No results is not proof of novelty or completeness.
+- [Concept Scanner vs. Patentable](https://patent-scanner.com/concept-scanner-vs-patentable): Where code and descriptions go in a hosted scan versus a local extractor, and what each tool outputs.
+  Preserve: Patentable facts come from its own pages on December 16, 2026, which disagree on cost and data sent.
+- [Concept Scanner vs. Patlas](https://patent-scanner.com/concept-scanner-vs-patlas): Scan, review, pick few, decide where the search runs, then search in plain words without names or code.
+  Preserve: Vendor terms and prices as of December 16, 2026; applications filed in the last 18 months may be unpublished.
+- [What Is Patent Mining?](https://patent-scanner.com/patent-mining): Three meanings of patent mining, their sources, outputs, and who uses each.
+  Preserve: Tool lists reflect 2026; harvesting practices are summarized from one IPWatchdog source.
+- [37 CFR 1.56 (Rule 56): the duty of candor and materiality](https://patent-actions.com/practice/cfr-1-56-candor): Who owes candor, and that information refuting a position taken in a reply can be material.
+  Preserve: Rule text last amended 2012; inequitable-conduct case law (Therasense) is not covered here.
+- [AIA or pre-AIA: which statute governs a patent family](https://patentcontinuation.com/learn/which-regime-governs): Fix each patent's regime by effective filing date first, then the prior-art test that follows.
+  Preserve: Regime is set per patent, not per family; March 16, 2013 line.
+- [In re Riggs: pre-AIA prior art and the provisional's date](https://patentcontinuation.com/practice/in-re-riggs): Pre-AIA reference gets its provisional date only if the provisional supports a claim and the cited passage.
+  Preserve: Fed. Cir. Mar 24, 2025; pre-AIA references only, AIA rule differs (Penumbra).
+- [Penumbra v. RapidPulse: AIA prior art and the provisional date](https://patentcontinuation.com/practice/penumbra-v-rapidpulse): Under the AIA a reference gets its provisional date for what that provisional describes.
+  Preserve: PTAB, precedential Nov 15, 2023; AIA references only, pre-AIA differs (Riggs).

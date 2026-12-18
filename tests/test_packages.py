@@ -28,7 +28,9 @@ figures = load("figures", ROOT / "patent-figure-audit/scripts/reconcile_figures.
 
 class Packages(unittest.TestCase):
     def test_catalog_and_standalone_references(self):
-        self.assertEqual(validator.validate(), (22, 168))
+        with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
+            rows = sum(1 for _ in stream) - 1
+        self.assertEqual(validator.validate(), (22, rows))
 
     def test_bundles_match_maintained_sources(self):
         proc = subprocess.run([sys.executable, "scripts/sync_packages.py", "--check"], cwd=ROOT, capture_output=True, text=True)

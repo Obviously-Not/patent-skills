@@ -1,6 +1,6 @@
 # Resources for AI Data-Flow Review
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -34,3 +34,43 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: No automated finding of complete candor compliance.
 - [Using AI before the Patent Office](https://obviouslynot.ai/practitioner-duties/ai-tools-in-practice-guidance): Source verification, inquiry, confidential data, and signature responsibilities.
   Preserve: AI use is not universally reportable; task-specific duties still apply.
+- [Concept Scanner vs. Claude Code or Codex](https://patent-scanner.com/concept-scanner-vs-ai-coding-agents): Agent data training and retention by account type; ask an agent for file, lines and the case against.
+  Preserve: Provider terms as read on December 16, 2026; recheck the current terms before relying on them.
+- [Concept Scanner vs. Patentable](https://patent-scanner.com/concept-scanner-vs-patentable): Where code and descriptions go in a hosted scan versus a local extractor, and what each tool outputs.
+  Preserve: Patentable facts come from its own pages on December 16, 2026, which disagree on cost and data sent.
+- [Concept Scanner vs. Patlas](https://patent-scanner.com/concept-scanner-vs-patlas): Scan, review, pick few, decide where the search runs, then search in plain words without names or code.
+  Preserve: Vendor terms and prices as of December 16, 2026; applications filed in the last 18 months may be unpublished.
+- [Why Local-First Matters for Patent Discovery](https://patent-scanner.com/local-first-patent-discovery): Trade secret, foreign filing license, privilege and grace-period risks of pre-filing cloud processing.
+  Preserve: Attorney views are three interviews; Heppner is one district court decision from 2026.
+- [AI Patent Tools That Read Code, Compared](https://patent-scanner.com/patent-tools-that-read-code): Four kinds of code-reading tool, where each sends code, and seven questions to ask before choosing.
+  Preserve: Vendor claims read December 16, 2026 from their own pages; the other makers' tools were not run.
+- [Scanning client code: where your code goes](https://patent-scanner.com/what-concept-scanner-sends): Where code goes per setup, what --local-only refuses, the checking model, and how to stop usage reports.
+  Preserve: Reflects the connection inventory of the current release; recheck after an upgrade.
+- [Patent Practitioner Tools FAQ](https://patent-actions.com/faq): Where the app sends text: local model, chosen provider, search and fetch connections, usage reports.
+  Preserve: Describes the release current when fetched (Dec 2026); recheck against the version in use.
+- [AI tools and Office action responses: what the USPTO says](https://patent-actions.com/guides/ai-tools-and-an-office-action): USPTO 2024 notice: AI drafting allowed; signature, inquiry and confidentiality rules still apply.
+  Preserve: Reflects 89 FR 25609 (April 2024), which made no new rule; check for later USPTO notices.
+- [Local AI model benchmark for patent claim drafting](https://patent-actions.com/models): 51 models scored on ten real parent and continuation pairs by a four-vendor panel, by memory size.
+  Preserve: Panel scores measure claim drafting, not Office action replies; models and rounds as of late 2026.
+- [37 CFR 11.18: signing a response certifies a reasonable inquiry](https://patent-actions.com/practice/cfr-11-18-signature-and-practice): Signing certifies a reasonable inquiry; drafting a reply is practice before the Office under 11.5.
+  Preserve: Rules as amended through 2023; USPTO practitioner rules, not state bar rules.
+- [In re Mitchell (USPTO 2026): reprimand for unchecked AI citations](https://patent-actions.com/practice/in-re-mitchell): Settled reprimand where AI-drafted record citations were filed unchecked; verify every citation.
+  Preserve: Settled disciplinary order of July 2026, quoted from OCR; a settlement, not a contested ruling.
+- [USPTO 2024 guidance on AI tools in practice (89 FR 25609)](https://patent-actions.com/practice/uspto-ai-guidance-2024): No bar on AI drafting; signature, inquiry, candor and confidentiality duties apply to AI-assisted papers.
+  Preserve: Notice of April 11, 2024, not substantive rulemaking; check for later USPTO AI notices.
+- [Use your own Anthropic, OpenAI or OpenRouter API key](https://patent-actions.com/remote): What text each task sends to a configured cloud provider, and that provider terms then govern.
+  Preserve: Describes the app's release as of Dec 2026; provider terms are set by each provider and change.
+- [IT security review: installs, network connections and data](https://patent-actions.com/security): One-page data-flow inventory: processing location, connections, storage, telemetry, provider terms.
+  Preserve: Stated for the current release in Dec 2026; recheck for the version a firm installs.
+- [Which AI model is best for patent drafting?](https://patentcontinuation.com/best-ai-for-patent-drafting): Which hosted and local models tied on continuation drafting, and which send the spec to a provider.
+  Preserve: Benchmark of 10 specs scored by an AI panel, Jul to Sep 2026; comparative only, models change fast.
+- [Patent Practitioner Tools FAQ](https://patentcontinuation.com/faq): Where documents go with a local model versus a cloud key, usage reports, and every outbound connection.
+  Preserve: Describes the app's release current in Dec 2026; recheck for later versions.
+- [Where your specification goes: local AI and network calls](https://patentcontinuation.com/learn/where-the-specification-goes): How to verify on the network what a drafting tool sends, and what still leaves the machine.
+  Preserve: Describes one app's behavior in late 2026; confidentiality duties depend on the engagement.
+- [How the AI models were measured](https://patentcontinuation.com/models): 51 models on 10 parent and continuation pairs, panel scoring method, coverage beside score.
+  Preserve: Jul to Sep 2026 runs; panel scores comparative within a batch, single-spec scores unstable.
+- [Use your own Anthropic, OpenAI or OpenRouter key](https://patentcontinuation.com/remote): What goes to a cloud provider on a provider key path, and account and retention questions to check.
+  Preserve: Describes the app in late 2026; provider terms change, recheck the account's own.
+- [Security review for your firm's IT](https://patentcontinuation.com/security): Processing locations, outbound connections, signatures and telemetry listed for an IT review.
+  Preserve: Stated for the release current in Dec 2026; verify against the installed version.

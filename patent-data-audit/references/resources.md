@@ -1,6 +1,6 @@
 # Resources for Patent Data Audit
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -56,3 +56,19 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Use a dated process map; do not merge the proceedings' statistics.
 - [How we read these filings](https://obviouslynot.ai/how-we-read-patent-filings): Locator discipline, schema checks, sampling, retries, and missing records.
   Preserve: Publish failure margins; do not turn sample counts into drafting mandates.
+- [As Code Gets Easier to Write, It Gets Harder to Understand](https://patent-scanner.com/ai-code-comprehension): Studies: agents raise commits far more than releases and lower comprehension; record who decided what.
+  Preserve: Several cited studies are unreviewed preprints or working papers, read as of late 2026.
+- [Local AI model benchmark for patent claim drafting](https://patent-actions.com/models): 51 models scored on ten real parent and continuation pairs by a four-vendor panel, by memory size.
+  Preserve: Panel scores measure claim drafting, not Office action replies; models and rounds as of late 2026.
+- [Office Action reading accuracy on real file histories](https://patent-actions.com/prosecution-evidence): Rejections and references found by four model runs against a hand reading of two public file histories.
+  Preserve: Two file histories only; descriptive of one app version, before objections were read.
+- [AI-drafted Office Action responses vs. filed responses](https://patent-actions.com/reply-drafting): Drafts scored against 87 points in 10 filed replies by two judges; quotation checking method.
+  Preserve: Ten Office Actions, two model judges; descriptive of named models and app version.
+- [Which AI model is best for patent drafting?](https://patentcontinuation.com/best-ai-for-patent-drafting): Which hosted and local models tied on continuation drafting, and which send the spec to a provider.
+  Preserve: Benchmark of 10 specs scored by an AI panel, Jul to Sep 2026; comparative only, models change fast.
+- [Continuation practice explainers, checked against authority](https://patentcontinuation.com/learn/reading-the-field): 26 public explainers scored on 287 propositions; errors sit inside otherwise correct talks.
+  Preserve: Site's own scoring of a 2026 sample; sources unnamed, so the error rate is descriptive only.
+- [How the AI models were measured](https://patentcontinuation.com/models): 51 models on 10 parent and continuation pairs, panel scoring method, coverage beside score.
+  Preserve: Jul to Sep 2026 runs; panel scores comparative within a batch, single-spec scores unstable.
+- [Measured on USPTO prosecution records](https://patentcontinuation.com/prosecution-evidence): Office action reading accuracy by model, and what 20 real continuations changed from parents.
+  Preserve: Small vendor studies on named public files (2 histories, 20 families), late 2026.

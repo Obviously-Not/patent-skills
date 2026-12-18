@@ -137,8 +137,10 @@ Python helpers need Python 3.9+; the application helper needs Node 18+.
 
 ## Sources and development
 
-The [168-page resource map](docs/resource-map.csv) records how the resource library
-informs the collection. Each skill bundles its own relevant index. Current legal
+The [resource map](docs/resource-map.csv) links each skill to the pages that help it
+on [obviouslynot.ai](https://obviouslynot.ai), [patent-scanner.com](https://patent-scanner.com),
+[patent-actions.com](https://patent-actions.com) and
+[patentcontinuation.com](https://patentcontinuation.com). Each skill bundles its own relevant index. Current legal
 propositions, fees, and procedures require checking current primary sources;
 linked articles are starting references, not a legal database snapshot.
 

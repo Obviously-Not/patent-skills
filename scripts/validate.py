@@ -68,8 +68,15 @@ def validate():
             raise ValueError("Invalid discovery UI metadata: " + row["name"])
     with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
         resources = list(csv.DictReader(stream))
-    if len(resources) != 168 or len({r["url"] for r in resources}) != 168:
-        raise ValueError("Expected the reviewed 168-page resource snapshot")
+    urls = [r["url"] for r in resources]
+    if len(urls) != len(set(urls)):
+        raise ValueError("Duplicate resource URL")
+    sites = ("https://obviouslynot.ai", "https://patent-scanner.com",
+             "https://patent-actions.com", "https://patentcontinuation.com")
+    if any(not u.startswith(sites) for u in urls):
+        raise ValueError("Resource outside the four published sites")
+    if any(not all(r[k].strip() for k in ("title", "capability_ids", "extract", "boundary")) for r in resources):
+        raise ValueError("Resource row with an empty field")
     ids = {r["id"] for r in catalog}
     if any(not set(r["capability_ids"].replace(" ", "").split(",")) <= ids for r in resources):
         raise ValueError("Resource references unknown capability")

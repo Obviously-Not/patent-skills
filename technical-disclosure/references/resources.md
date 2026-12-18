@@ -1,6 +1,6 @@
 # Resources for Technical Disclosure
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -44,3 +44,29 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Form classification does not measure legal quality or recommend filing.
 - [Application Organization Worksheet](https://obviouslynot.ai/application-organization-worksheet): Choose explanation order from screen involvement, background needs, and mechanism.
   Preserve: Document structure should follow the actual invention, not a universal form.
+- [How to Find Inventions in a Codebase](https://patent-scanner.com/find-inventions-in-a-codebase): Twelve code patterns and a seven-step problem, mechanism, effect process with evidence links.
+  Preserve: The patterns mark where to look; a match is not evidence that a mechanism is distinctive.
+- [For patent practitioners: what a client's scan gives you](https://patent-scanner.com/for-patent-practitioners): What a scan summary and export contain, and how to use them before, in and after an intake meeting.
+  Preserve: Describes the current release's output; its list order scored 0.54 against 0.50 chance in one labeled test.
+- [How the patent scanner works: a real scan](https://patent-scanner.com/how-concept-scanner-works): Concept record fields, cited lines, quote check, tests, review decisions and export, on groupcache.
+  Preserve: One groupcache scan with the default local model on November 19, 2026; other code will give other results.
+- [27 Concepts Hiding in a Flight-Control Codebase](https://patent-scanner.com/px4-autopilot-concept-scan): Output shape of a concept: summary, insight, interface, components, evidence, scores, clusters.
+  Preserve: One July 27, 2026 scan by an earlier release; a scan with the current release returns a different list.
+- [Scanner Result: External Mode-Executor Registration](https://patent-scanner.com/px4-autopilot-concept-scan/external-mode-registration): A full concept write-up for a software registry: key insight, interface, approach, components, signals.
+  Preserve: Earlier release with 0 to 1 scores; signals are a model's reading of one example, source code omitted.
+- [Scanner Result: Hover-Thrust Integrator Compensation](https://patent-scanner.com/px4-autopilot-concept-scan/hover-thrust-compensation): A control-law mechanism written with its equations, components, interaction and observability signals.
+  Preserve: Earlier release with 0 to 1 scores; signals are a model's reading of one example, source code omitted.
+- [Scanner Result: Sequential Desaturation with Airmode Priority](https://patent-scanner.com/px4-autopilot-concept-scan/sequential-desaturation): An algorithm write-up naming its priority tiers, iteration steps, components and distinctiveness reasons.
+  Preserve: Earlier release with 0 to 1 scores; signals are a model's reading of one example, source code omitted.
+- [How to review patent scanner results](https://patent-scanner.com/reviewing-concept-scanner-results): Open lines at the commit, trace a concrete case, compare known techniques, correct the account, decide.
+  Preserve: Worked on one groupcache concept; the review step names apply to the current app release.
+- [Software Invention Disclosure Example: A Completed Walkthrough](https://patent-scanner.com/software-invention-disclosure-example): A completed disclosure: flag, one-sentence and paragraph versions, full technical record, contributors, dates.
+  Preserve: The invention, team, commits and dates are fictional; it shows a shape, not facts to reuse.
+- [Drafting a provisional from a code scan](https://obviouslynot.ai/provisional-from-a-code-scan): What a provisional drafting tool takes from a scan export and how each statement links to its passages.
+  Preserve: Describes Patent Practitioner Tools 0.17.0 Beta, not yet measured against filed specifications.
+- [What a parent specification must contain for continuations](https://patentcontinuation.com/learn/what-the-parent-must-contain): Disclosure moves in a parent spec that keep later claims supported: ranges, species, drawings, alternatives.
+  Preserve: Drawn from six cases read together by the site; mostly life sciences facts.
+- [Amgen v. Sanofi: enablement of functional genus claims](https://patentcontinuation.com/practice/amgen-v-sanofi): A claim to a whole functional class must enable the whole class; screening methods are not enough.
+  Preserve: Supreme Court, May 18, 2023; antibody facts, applied by analogy to other arts.
+- [MPEP 2164: enablement guidance after Amgen v. Sanofi](https://patentcontinuation.com/practice/mpep-2164-enablement): Make and use requirement; the Amgen subsection governs over older 2013 text.
+  Preserve: MPEP text current only through Jan 31, 2024; later rules and decisions supersede parts of it.

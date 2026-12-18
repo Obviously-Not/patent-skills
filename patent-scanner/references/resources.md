@@ -1,6 +1,6 @@
 # Resources for Patent Scanner
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -18,3 +18,9 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Complexity or combination alone is not a positive patent signal.
 - [Technical Description Checklist](https://obviouslynot.ai/technical-description-checklist): Twenty description properties answered by a quote, gap, or not-applicable status.
   Preserve: Unknowns remain unknown; distinguish measured and asserted benefits.
+- [27 Concepts Hiding in a Flight-Control Codebase](https://patent-scanner.com/px4-autopilot-concept-scan): Output shape of a concept: summary, insight, interface, components, evidence, scores, clusters.
+  Preserve: One July 27, 2026 scan by an earlier release; a scan with the current release returns a different list.
+- [Scanner Result: Hover-Thrust Integrator Compensation](https://patent-scanner.com/px4-autopilot-concept-scan/hover-thrust-compensation): A control-law mechanism written with its equations, components, interaction and observability signals.
+  Preserve: Earlier release with 0 to 1 scores; signals are a model's reading of one example, source code omitted.
+- [Patent Skills: open-source AI agent skills](https://obviouslynot.ai/patent-skills): Four-dimension 0 to 13 score, report at 8 with distinctiveness 2 or more, and the abstraction principle.
+  Preserve: A summary page; where it differs from a skill's SKILL.md, the SKILL.md governs.

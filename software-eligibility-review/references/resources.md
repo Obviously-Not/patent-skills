@@ -1,6 +1,6 @@
 # Resources for Software Eligibility Review
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -54,3 +54,9 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Passing the exclusion is not passing inventive step.
 - [UK Patents Act section 1, after Emotional Perception](https://obviouslynot.ai/software-patents-in-europe/uk-patents-act-section-1): Current UK statutory requirements read with the replacement decision.
   Preserve: Keep UK, EPO, and US standards separate and dated.
+- [What the MPEP does not yet include: changes since January 2024](https://patent-actions.com/guides/what-the-mpep-does-not-carry-yet): MPEP Rev. 01.2024 stops at January 31, 2024; later 101, revival and double patenting changes sit outside it.
+  Preserve: Reflects the MPEP front page as read in 2026; a new MPEP revision would change this.
+- [Office action rejection grounds by statute and MPEP section](https://patent-actions.com/guides/where-each-rejection-ground-lives): Each rejection ground mapped to its statute and MPEP sections, under one preponderance standard.
+  Preserve: MPEP Rev. 01.2024 plus 101 documents through 2026; section numbers may move in a new revision.
+- [USPTO 101 eligibility guidance, 2025 to 2026, and MPEP 2106](https://patent-actions.com/practice/eligibility-guidance-2025-2026): 2025 to 2026 USPTO 101 memoranda, MPEP 2106 rewrite notice, SMED and optional 1.132 declarations.
+  Preserve: Documents through 2026-09-29; two PDFs had poor or no text layer; courts are not bound by USPTO guidance.

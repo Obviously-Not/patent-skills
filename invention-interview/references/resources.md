@@ -1,6 +1,6 @@
 # Resources for Invention Interview
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -24,3 +24,9 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Do not convert every useful engineering change into an invention assertion.
 - [Technical Description Checklist](https://obviouslynot.ai/technical-description-checklist): Twenty description properties answered by a quote, gap, or not-applicable status.
   Preserve: Unknowns remain unknown; distinguish measured and asserted benefits.
+- [How to Find Inventions in a Codebase](https://patent-scanner.com/find-inventions-in-a-codebase): Twelve code patterns and a seven-step problem, mechanism, effect process with evidence links.
+  Preserve: The patterns mark where to look; a match is not evidence that a mechanism is distinctive.
+- [For patent practitioners: what a client's scan gives you](https://patent-scanner.com/for-patent-practitioners): What a scan summary and export contain, and how to use them before, in and after an intake meeting.
+  Preserve: Describes the current release's output; its list order scored 0.54 against 0.50 chance in one labeled test.
+- [Software Invention Disclosure Example: A Completed Walkthrough](https://patent-scanner.com/software-invention-disclosure-example): A completed disclosure: flag, one-sentence and paragraph versions, full technical record, contributors, dates.
+  Preserve: The invention, team, commits and dates are fictional; it shows a shape, not facts to reuse.

@@ -1,6 +1,6 @@
 # Resources for Inventorship Record
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -34,3 +34,11 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Do not treat a narrow AI-only holding as deciding all assisted inventions.
 - [The 2024 AI inventorship guidance is rescinded](https://obviouslynot.ai/who-owns-it-and-who-invented-it/revised-ai-inventorship-guidance): Superseded AI inventorship framework and ordinary human conception.
   Preserve: One human plus AI is not automatically a Pannu joint-inventorship test.
+- [As Code Gets Easier to Write, It Gets Harder to Understand](https://patent-scanner.com/ai-code-comprehension): Studies: agents raise commits far more than releases and lower comprehension; record who decided what.
+  Preserve: Several cited studies are unreviewed preprints or working papers, read as of late 2026.
+- [How to Find Inventions in Git History](https://patent-scanner.com/find-inventions-in-git-history): Git log searches and an agent prompt for replaced approaches, stated reasons, benchmarks and contributors.
+  Preserve: A commit date records a change, not a public disclosure; a commit author is not necessarily an inventor.
+- [Invention Discovery in AI-Augmented Sprints](https://patent-scanner.com/invention-discovery-ai-dev-teams): Four sprint checkpoints for invention logging and disclosure fields recording AI versus human contribution.
+  Preserve: Its tip that local scanners flag overlaps with patents conflicts with scanner pages saying they do no search.
+- [Software Invention Disclosure Example: A Completed Walkthrough](https://patent-scanner.com/software-invention-disclosure-example): A completed disclosure: flag, one-sentence and paragraph versions, full technical record, contributors, dates.
+  Preserve: The invention, team, commits and dates are fictional; it shows a shape, not facts to reuse.

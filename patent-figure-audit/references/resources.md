@@ -1,6 +1,6 @@
 # Resources for Patent Figure Audit
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -22,3 +22,11 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Eighty-four observed content kinds are not eighty-four filing requirements.
 - [Patent application self-check](https://obviouslynot.ai/patent-application-self-check): Eight text checks, existing headless JavaScript API, and thirty-four reading questions.
   Preserve: Text checks do not inspect drawings or establish semantic/legal sufficiency.
+- [37 CFR 1.121(d): replacement drawing sheets and their labels](https://patent-actions.com/practice/cfr-1-121-drawing-replacement-sheets): Replacement, new and annotated sheets, their labels, and explaining every drawing change.
+  Preserve: Quoted 2026-12-15; drawing standards themselves are in 37 CFR 1.84.
+- [Patent figures, drawn and lettered on your computer](https://patentcontinuation.com/patent-figures): How the app redraws sheets and letters reference characters, shown on public app 17/095,189.
+  Preserve: Product page for the late 2026 release; figures still need reviewer checks against the spec.
+- [In re Floyd: design claim priority from a utility application](https://patentcontinuation.com/practice/in-re-floyd): Figures showing two embodiments do not describe a range between them.
+  Preserve: Fed. Cir. Apr 22, 2025, nonprecedential; design claim facts.
+- [Vas-Cath v. Mahurkar: drawings as written description support](https://patentcontinuation.com/practice/vas-cath-v-mahurkar): Drawings alone can convey possession; written description is separate from enablement.
+  Preserve: Fed. Cir. June 7, 1991.

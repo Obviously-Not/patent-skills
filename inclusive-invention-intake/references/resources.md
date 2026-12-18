@@ -1,6 +1,6 @@
 # Resources for Inclusive Invention Intake
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -38,3 +38,9 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Do not convert every useful engineering change into an invention assertion.
 - [IP Protection Checklist for Engineering Teams](https://obviouslynot.ai/ip-protection-checklist-engineering): Engineering intake, release review, contributor records, and tool governance.
   Preserve: Keep the workflow proportionate to team and requested task.
+- [As Code Gets Easier to Write, It Gets Harder to Understand](https://patent-scanner.com/ai-code-comprehension): Studies: agents raise commits far more than releases and lower comprehension; record who decided what.
+  Preserve: Several cited studies are unreviewed preprints or working papers, read as of late 2026.
+- [Invention Discovery in AI-Augmented Sprints](https://patent-scanner.com/invention-discovery-ai-dev-teams): Four sprint checkpoints for invention logging and disclosure fields recording AI versus human contribution.
+  Preserve: Its tip that local scanners flag overlaps with patents conflicts with scanner pages saying they do no search.
+- [What Is Patent Mining?](https://patent-scanner.com/patent-mining): Three meanings of patent mining, their sources, outputs, and who uses each.
+  Preserve: Tool lists reflect 2026; harvesting practices are summarized from one IPWatchdog source.

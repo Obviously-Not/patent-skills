@@ -1,6 +1,6 @@
 # Resources for Ownership and License Record
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -48,3 +48,11 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Discount percentages do not supply current dollar fees or eligibility facts.
 - [When a foreign applicant must use a US practitioner](https://obviouslynot.ai/practitioner-duties/foreign-applicant-representation): Domicile, representation, ADS, and benefit-record questions.
   Preserve: Domicile is not citizenship; validate the current effective-date rule.
+- [Why Most Software Patents Start Too Late](https://patent-scanner.com/software-patents-start-too-late): The discovery gap, 12-month US grace period versus none abroad, assignment gaps, provisional staging.
+  Preserve: Fees and market figures as of the page date; joint inventors each hold undivided rights, not one alone.
+- [37 CFR 1.321(c): terminal disclaimers and common ownership](https://patent-actions.com/practice/cfr-1-321-terminal-disclaimer): Required terminal disclaimer content, common-ownership enforceability term, eTD processing.
+  Preserve: Rule last amended 2013; MPEP 1490 R-01.2024; USPTO fees and eTD forms change.
+- [Sherwin-Williams v. PPG: covenants not to sue and continuations](https://patentcontinuation.com/practice/sherwin-williams-v-ppg): A unilateral covenant not to sue on parents gave no implied license to continuations.
+  Preserve: Fed. Cir. July 25, 2024, nonprecedential.
+- [Terminal disclaimer mechanics: 37 CFR 1.321 and MPEP 804](https://patentcontinuation.com/practice/terminal-disclaimer-mechanics): Disclaimer gives up term and ties enforceability to common ownership; irreversible after issue.
+  Preserve: Rule as checked 2026; the May 2024 proposed added agreement status should be rechecked.

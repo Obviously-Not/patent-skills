@@ -1,6 +1,6 @@
 # Resources for Patent Investment Brief
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -34,3 +34,11 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: The page omits qualification thresholds; acquire current data separately.
 - [The 60 and 80 percent fee reductions](https://obviouslynot.ai/uspto-filing-and-fees/uaia-small-micro-entity-fees): Entity-status changes after assignments or licenses.
   Preserve: Discount percentages do not supply current dollar fees or eligibility facts.
+- [Why Most Software Patents Start Too Late](https://patent-scanner.com/software-patents-start-too-late): The discovery gap, 12-month US grace period versus none abroad, assignment gaps, provisional staging.
+  Preserve: Fees and market figures as of the page date; joint inventors each hold undivided rights, not one alone.
+- [Long pendency: continuation fees, delay petitions and laches](https://patentcontinuation.com/learn/what-long-pendency-costs): Continuing application fee at 6 and 9 years, delay petition rule, laches, and the 20-year end point.
+  Preserve: Fee and petition rules effective 2025 and Aug 2026; laches turns on each case's facts.
+- [Continuing application fee (CAF): the USPTO quick reference](https://patentcontinuation.com/practice/continuing-application-fee-guide): Fee keyed to years from earliest benefit date, with 6 and 9 year thresholds.
+  Preserve: USPTO guide for fees effective Jan 19, 2025; amounts change with fee rules.
+- [Continuing-application fee: the USPTO's FY2025 final rule](https://patentcontinuation.com/practice/uspto-continuing-application-fee): Extra fee when actual filing is over 6 or 9 years after the earliest benefit date.
+  Preserve: Final rule 89 FR 91898, effective Jan 19, 2025; amounts subject to later fee rules.

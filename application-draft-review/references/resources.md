@@ -1,6 +1,6 @@
 # Resources for Application Draft Review
 
-Maintained workflow references from Obviously Not's resource library.
+Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.
 Find the topic you need here; do not load every linked page. Read current primary
 sources for legal propositions, fees, dates, and status. A link is not a checked citation.
 
@@ -36,3 +36,19 @@ sources for legal propositions, fees, dates, and status. A link is not a checked
   Preserve: Eighty-four observed content kinds are not eighty-four filing requirements.
 - [Patent application self-check](https://obviouslynot.ai/patent-application-self-check): Eight text checks, existing headless JavaScript API, and thirty-four reading questions.
   Preserve: Text checks do not inspect drawings or establish semantic/legal sufficiency.
+- [Claim status identifiers: formatting a 37 CFR 1.121(c) amendment](https://patent-actions.com/guides/claim-status-identifiers): The seven status identifiers and whether each claim appears marked, clean or without text.
+  Preserve: US rule 37 CFR 1.121(c) text as retrieved in 2026; applies to non-reissue applications.
+- [What a complete Office action response must contain](https://patent-actions.com/guides/what-a-complete-reply-contains): A complete reply answers every ground specifically, relists every claim with status, adds no new matter.
+  Preserve: Applies to replies to non-final actions under 37 CFR 1.111; after-final replies follow 1.116.
+- [37 CFR 1.111: a complete response to a non-final Office action](https://patent-actions.com/practice/cfr-1-111-complete-reply): Reply must answer every ground distinctly; a general allegation of patentability does not comply.
+  Preserve: Rule last amended 2005; MPEP 714.02 marker R-08.2012.
+- [37 CFR 1.121: claim amendment format and status identifiers](https://patent-actions.com/practice/cfr-1-121-amendment-format): Rewrite each amended claim whole with markings; full listing of every claim ever presented, with status.
+  Preserve: Rule last amended 2022; reissue amendments follow 1.173 instead.
+- [35 U.S.C. 132(a) and MPEP 2163.06: new matter in amendments](https://patent-actions.com/practice/new-matter-in-amendments): New matter is objected to in the disclosure and rejected under 112(a) in the claims.
+  Preserve: MPEP 2163.06 R-07.2022 and 608.04 R-10.2019; support is judged against the filed disclosure.
+- [What a parent specification must contain for continuations](https://patentcontinuation.com/learn/what-the-parent-must-contain): Disclosure moves in a parent spec that keep later claims supported: ranges, species, drawings, alternatives.
+  Preserve: Drawn from six cases read together by the site; mostly life sciences facts.
+- [In re Xencor: Jepson preamble and written description](https://patentcontinuation.com/practice/in-re-xencor): A limiting preamble, including any Jepson preamble, needs written description support.
+  Preserve: Fed. Cir. Mar 13, 2025.
+- [MPEP 608.04: new matter in the specification and claims](https://patentcontinuation.com/practice/mpep-608-new-matter): New matter is anything absent from the spec, claims or drawings on the filing date.
+  Preserve: MPEP text current only through Jan 31, 2024; later rules and decisions supersede parts of it.

@@ -40,7 +40,7 @@ def expected_files():
         skill_md = folder / "SKILL.md"
         files[skill_md] = with_blocks(skill_md.read_text()).encode()
         index = ["# Resources for " + skill["title"], "",
-                 "Maintained workflow references from Obviously Not's resource library.",
+                 "Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.",
                  "Find the topic you need here; do not load every linked page. Read current primary",
                  "sources for legal propositions, fees, dates, and status. A link is not a checked citation.", ""]
         for r in resources:

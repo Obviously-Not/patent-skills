@@ -44,8 +44,9 @@ with every agent. Host-specific discovery remains to be tested in each environme
 
 ## Source coverage
 
-`resource-map.csv` is a reviewed snapshot of 168 published Obviously Not resources,
-including child pages. It maps sources to 22 capabilities; several sources support
+`resource-map.csv` is a reviewed snapshot of published pages on obviouslynot.ai,
+patent-scanner.com, patent-actions.com and patentcontinuation.com, read page by
+page and mapped on 2026-12-18 for the last three. It maps sources to 22 capabilities; several sources support
 multiple skills. Research frequencies are not mandatory filing rules. References
 are bundled for task routing, not as a current-law certification.
 
