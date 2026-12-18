@@ -136,6 +136,14 @@ class Evidence(unittest.TestCase):
         self.source.unlink()
         self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
 
+    def test_empty_source_is_a_result_not_invalid_input(self):
+        empty = self.base / "empty.txt"
+        empty.write_text("")
+        self.ledger["sources"].append({"id": "S2", "path": "empty.txt"})
+        self.ledger["evidence"].append({"id": "E2", "source_id": "S2", "quote": "x"})
+        result = self.check()
+        self.assertEqual([r["status"] for r in result["evidence"]], ["matched", "not_found"])
+
     def test_page_locator_not_silently_ignored(self):
         self.ledger["evidence"][0]["pdf_page"] = 8
         self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
@@ -246,6 +254,38 @@ class Application(unittest.TestCase):
 
     def test_section_order_reported(self):
         self.assertIn("M1", {r["check"] for r in self.run_checker()["findings"]})
+
+    def m4(self, description):
+        body = "BACKGROUND\nExisting widgets.\n" + description
+        result = self.run_checker(overrides={"description": body, "claims": "1. A widget."})
+        return sorted(f["finding"] for f in result["findings"] if f["check"] == "M4"), result
+
+    def test_figure_lists_are_not_ranges(self):
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1 and 5 are views.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget. FIG. 5 shows more.")
+        self.assertEqual(found, [])
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1, 2 and 3 are views.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget. FIG. 2 and FIG. 3 show more.")
+        self.assertEqual(found, [])
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1-3 are views.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget. FIG. 3 shows more.")
+        self.assertEqual(found, ["FIG. 2 is listed but never referred to in the description"])
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION\nIn FIG. 1, 200 denotes a widget.")
+        self.assertEqual(found, [])
+
+    def test_figure_suffixes_are_compared(self):
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1A is a view. FIG. 1B is a view.\nDETAILED DESCRIPTION\nFIG. 1A shows a widget.")
+        self.assertEqual(found, ["FIG. 1B is listed but never referred to in the description"])
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1A-1C are views.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget.")
+        self.assertEqual(found, [])
+
+    def test_detailed_description_of_the_drawings_is_the_body(self):
+        found, result = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION OF THE DRAWINGS\nFIG. 1 shows a widget.")
+        self.assertEqual(found, [])
+        self.assertNotIn("no detailed description section", {f["finding"] for f in result["findings"]})
+
+    def test_capitalized_claim_reference_is_dependent(self):
+        result = self.run_checker(overrides={"claims": "1. A device. 2. The device of Claim 1, wherein a gear. 3. The device of Claim 4."})
+        self.assertEqual(result["read"]["independent"], 1)
+        m5 = [f["data"] for f in result["findings"] if f["check"] == "M5"]
+        self.assertEqual(m5, [{"claim": 3, "ref": "4"}])
 
     def test_copied_package_is_independent(self):
         with tempfile.TemporaryDirectory() as td:

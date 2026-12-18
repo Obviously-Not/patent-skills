@@ -8,15 +8,16 @@
     "background", "summary", "drawings-description", "detailed-description"];
 
   /* 37 CFR 1.77(b), section by section, with the words a heading for it uses. The
-     first rule that matches wins. Copied from step2-structure.py SECTION_RULES. */
+     first rule that matches wins, so "detailed description of the drawings" is the
+     detailed description. Copied from step2-structure.py SECTION_RULES. */
   var SECTION_RULES = [
     ["cross-reference", new RegExp("cross[- ]?reference|related application|priority claim|claim of priority|benefit claim")],
     ["federal-research", new RegExp("federal|government|sponsored")],
     ["joint-research", new RegExp("joint research")],
     ["incorporation", new RegExp("sequence listing|computer program listing|incorporation by reference")],
     ["prior-disclosure", new RegExp("prior disclosure|grace period")],
-    ["drawings-description", new RegExp("descriptions? of (the )?(several views of the )?(drawings?|figures?)|brief descriptions? of (the )?drawing")],
     ["detailed-description", new RegExp("detailed descriptions?|descriptions? of (the )?(preferred |example |exemplary |illustrative )?(embodiments?|implementations?)|^description$")],
+    ["drawings-description", new RegExp("descriptions? of (the )?(several views of the )?(drawings?|figures?)|brief descriptions? of (the )?drawing")],
     ["summary", new RegExp("summary|brief description of the invention|overview of the invention")],
     ["background", new RegExp("background|technical field|field of (the )?(invention|disclosure|technology)|^field$|related art|prior art|description of related")],
     ["claims", new RegExp("^(what is claimed|claims?|we claim|i claim)\\b")],
@@ -37,7 +38,12 @@
    "version rfc iso ieee release usc cfr no number ser pub step steps operation operations block blocks act acts")
     .split(" ").forEach(function (w) { NOT_NAMES[w] = true; });
 
-  var FIG_RE = "\\bFIG(?:URE)?S?\\.?\\s*(\\d+)([A-Z]?)(?:\\s*(?:-|to|through|and)\\s*(\\d+)([A-Z]?))?";
+  /* A figure label is a number with an optional single suffix letter (1, 1A). After a
+     FIG/FIGS prefix, labels may follow joined by "and", "or" or a range word; after a
+     plural FIGS prefix, also by commas. Only "-", "to" and "through" are ranges. */
+  var FIG_LABEL = "\\d+(?:[A-Z](?![A-Z]))?";
+  var FIG_SEP = "\\s*(?:,\\s*(?:and|or)?|and|or|-|\\u2013|to|through)\\s*";
+  var FIG_RE = "\\bFIG(?:URE)?(S)?\\.?\\s*(" + FIG_LABEL + "(?:" + FIG_SEP + FIG_LABEL + ")*)";
   var NUMERAL_RE = "\\b([A-Za-z][A-Za-z-]{2,})\\s+(\\d{2,4}[a-z]?)\\b";
   var CLAIM_REF_RE = "\\bclaims? (\\d+)";
   var INCORP_RE = new RegExp("incorporat\\w*\\b.{0,80}\\breference", "i");
@@ -81,21 +87,47 @@
   function figures(text) {
     var out = {};
     var re = new RegExp(FIG_RE, "gi");
+    var part = new RegExp("(" + FIG_LABEL + ")|(-|\\u2013|to|through)", "gi");
     var m;
     while ((m = re.exec(text)) !== null) {
-      var a = parseInt(m[1], 10);
-      var b = m[3];
-      if (b && parseInt(b, 10) >= a && parseInt(b, 10) - a < 30) {
-        for (var i = a; i <= parseInt(b, 10); i++) { out[String(i)] = true; }
-      } else {
-        out[String(a)] = true;
-        if (b) { out[String(parseInt(b, 10))] = true; }
+      var p;
+      var prev = null;
+      var range = false;
+      /* "In FIG. 1, 200 denotes" is one figure: a comma joins labels only after FIGS. */
+      var list = m[1] ? m[2] : m[2].split(",")[0];
+      part.lastIndex = 0;
+      while ((p = part.exec(list)) !== null) {
+        if (p[2]) { range = true; continue; }
+        var label = p[1].toUpperCase();
+        var n = parseInt(label, 10);
+        var suf = label.replace(/^\d+/, "");
+        out[label] = true;
+        if (range && prev) {
+          if (!prev.suf && !suf && n > prev.n && n - prev.n < 30) {
+            for (var i = prev.n + 1; i < n; i++) { out[String(i)] = true; }
+          } else if (prev.suf && suf && n === prev.n && suf > prev.suf) {
+            for (var c = prev.suf.charCodeAt(0) + 1; c < suf.charCodeAt(0); c++) { out[n + String.fromCharCode(c)] = true; }
+          }
+        }
+        prev = { n: n, suf: suf };
+        range = false;
       }
     }
     return out;
   }
 
-  function byNumber(a, b) { return parseInt(a, 10) - parseInt(b, 10); }
+  /* A bare number on one side stands for any lettered figure of that number on the
+     other, since the text gave no suffix to compare. */
+  function hasFigure(set, f) {
+    var n = String(parseInt(f, 10));
+    if (set[f] || (f !== n && set[n])) { return true; }
+    if (f === n) {
+      return Object.keys(set).some(function (k) { return String(parseInt(k, 10)) === n; });
+    }
+    return false;
+  }
+
+  function byNumber(a, b) { return parseInt(a, 10) - parseInt(b, 10) || (a < b ? -1 : a > b ? 1 : 0); }
 
   /* Short lines with no sentence punctuation, mostly in capitals or title case and
      naming a section, are headings. Ported from step2-structure.py p_headings. */
@@ -164,7 +196,7 @@
   }
 
   function claimRefs(text) {
-    var re = new RegExp(CLAIM_REF_RE, "g");
+    var re = new RegExp(CLAIM_REF_RE, "gi");
     var out = [];
     var m;
     while ((m = re.exec(text)) !== null) { out.push(m[1]); }
@@ -215,11 +247,11 @@
     var usedKeys = Object.keys(used).sort(byNumber);
     if (sk.indexOf("drawings-description") < 0) { out.notRun.push("M4"); }
     listedKeys.forEach(function (f) {
-      if (!used[f]) { find("M4", "R28", "FIG. " + f + " is listed but never referred to in the description", null, { figure: f, way: "listed" }); }
+      if (!hasFigure(used, f)) { find("M4", "R28", "FIG. " + f + " is listed but never referred to in the description", null, { figure: f, way: "listed" }); }
     });
     if (listedKeys.length) {
       usedKeys.forEach(function (f) {
-        if (!listed[f]) { find("M4", "R28", "FIG. " + f + " is referred to but not listed", null, { figure: f, way: "used" }); }
+        if (!hasFigure(listed, f)) { find("M4", "R28", "FIG. " + f + " is referred to but not listed", null, { figure: f, way: "used" }); }
       });
     }
 

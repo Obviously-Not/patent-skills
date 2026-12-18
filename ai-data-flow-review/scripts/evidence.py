@@ -87,6 +87,8 @@ def verify(ledger, base):
             row.update(status="not_checked", reason=source_results[sid]["status"])
         elif any(k in item for k in ("page", "pdf_page", "printed_page", "paragraph")):
             row.update(status="not_checked", reason="Use an extracted text unit with line bounds; page/paragraph locators are not implemented")
+        elif not texts[sid].splitlines():
+            row.update(status="not_found", reason="Source text is empty")
         else:
             lines = texts[sid].splitlines()
             start, end = item.get("start_line", 1), item.get("end_line", len(lines))
