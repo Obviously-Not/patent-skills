@@ -16,9 +16,13 @@ def contains_quote(text, quote):
     value = normalize(quote)
     # A truncated final digit must not match a longer reference character.
     # A quote ending in "8." or "1,000" must not match "8.5" or "1,000,000" either.
+    # Nor may a quote drop a sign or a leading decimal point: "5 °C" is not in
+    # "-5 °C", "5 mm" is not in ".5 mm", and ".5 ms" is not in "4.5 ms".
     left = r"(?<!\w)" if value[0].isalnum() or value[0] == "_" else ""
     if value[0].isdigit():
-        left += r"(?<!\d[.,])"
+        left += "(?<!\\d[.,])(?<![.+\\-\u2212])"
+    elif value[0] in ".," and value[1:2].isdigit():
+        left += r"(?<!\d)"
     right = r"(?!\w)" if value[-1].isalnum() or value[-1] == "_" else ""
     if re.search(r"\d[.,]?$", value):
         right += r"(?![.,]?\d)"

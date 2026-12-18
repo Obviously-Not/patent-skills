@@ -13,9 +13,9 @@ Each rule below is stated from its primary source. State it plainly when it bear
 - **Broad scope needs broad support.** When claims cover a whole class of embodiments, the specification must enable the full scope of what is claimed (Amgen Inc. v. Sanofi, 598 U.S. 594 (2023)).
 - **Drawings.** The applicant must furnish a drawing where necessary for the understanding of the subject matter to be patented. 35 U.S.C. 113, https://www.law.cornell.edu/uscode/text/35/113
 - **Language about "the present invention" can narrow it.** When a specification describes a feature as part of "the present invention" as a whole, a court may read that description as limiting the scope of the invention (Verizon Services Corp. v. Vonage Holdings Corp., 503 F.3d 1295 (Fed. Cir. 2007)).
-- **Joint inventors.** Inventors may apply jointly even if they did not work together, did not make the same type or amount of contribution, or did not each contribute to every claim. 35 U.S.C. 116(a), https://www.law.cornell.edu/uscode/text/35/116
-- **Filing abroad from the United States.** For an invention made in the United States, a foreign filing license is required before filing in another country, unless six months have passed since the US filing. 35 U.S.C. 184, https://www.law.cornell.edu/uscode/text/35/184, and 37 CFR 5.11
-- **Paris Convention priority.** A first filing in one member country can be claimed as priority in other member countries for twelve months (Paris Convention for the Protection of Industrial Property, Article 4C(1)).
+- **Joint inventors.** Inventors may apply jointly even if they did not physically work together or at the same time, did not make the same type or amount of contribution, or did not each contribute to every claim. Some collaboration or connection between them is still needed; people who reached the same idea independently are not joint inventors. 35 U.S.C. 116(a), https://www.law.cornell.edu/uscode/text/35/116
+- **Filing abroad from the United States.** For an invention made in the United States, a foreign filing license is required before filing in any other country, including when the first or only filing is abroad, unless six months have passed since a US application on it was filed. A license is not granted for an invention under a secrecy order without the concurrence of the agencies that caused the order. 35 U.S.C. 184, https://www.law.cornell.edu/uscode/text/35/184, and 37 CFR 5.11
+- **Paris Convention priority.** A first filing in one member country can be claimed as priority in other member countries for twelve months for patents and utility models, and six months for industrial designs (Paris Convention for the Protection of Industrial Property, Article 4C(1); for US design applications, 35 U.S.C. 172).
 - **Ownership transfers in writing.** A patent or application is assignable by an instrument in writing. 35 U.S.C. 261, https://www.law.cornell.edu/uscode/text/35/261
 
 The grace period, the provisional's 12 months, other offices' rules on prior disclosure and the rule that inventors are people are in Rules Worth Knowing below.
@@ -105,8 +105,9 @@ A disclosure has no claims yet, so record contributions by part: a component, a 
 
 #### Check 8: Where protection is considered
 
-- Ask in how many countries or regions the user is considering protection: one country or region only; more than one; not considered yet; unsure.
-- If more than one, or unsure: state the rules on foreign filing licenses (35 U.S.C. 184) and Paris Convention priority above, and the European rule on prior disclosure in Rules Worth Knowing.
+- Ask where the invention was made, and in which countries or regions the user is considering protection: the United States only; one other country or region; more than one; not considered yet; unsure.
+- If it was made in the United States and any filing outside the United States is considered or unsure: state the foreign filing license rule above (35 U.S.C. 184), and ask whether a US application has been filed and when, and whether a license or secrecy order applies.
+- If more than one country or region, or unsure: also state Paris Convention priority above, and the European rule on prior disclosure and priority in Rules Worth Knowing.
 
 #### Check 9: Public disclosure dates
 

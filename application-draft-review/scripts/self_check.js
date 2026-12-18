@@ -20,8 +20,10 @@
     ["drawings-description", new RegExp("descriptions? of (the )?(several views of the )?(drawings?|figures?)|brief descriptions? of (the )?drawing")],
     ["summary", new RegExp("summary|brief description of the invention|overview of the invention")],
     ["background", new RegExp("background|technical field|field of (the )?(invention|disclosure|technology)|^field$|related art|prior art|description of related")],
-    ["claims", new RegExp("^(what is claimed|claims?|we claim|i claim)\\b")],
-    ["abstract", new RegExp("^abstract")]
+    /* The claims and the abstract end the description, so only a whole heading counts:
+       "Abstraction layer" or "Claims processing" is not one. */
+    ["claims", new RegExp("^(what is claimed( is)?|claims?|we claim|i claim):?$")],
+    ["abstract", new RegExp("^abstract( of the (disclosure|invention))?:?$")]
   ];
 
   var STOP = {};
@@ -45,8 +47,11 @@
   var FIG_SEP = "\\s*(?:,\\s*(?:and|or)?|and|or|-|\\u2013|to|through)\\s*";
   var FIG_RE = "\\bFIG(?:URE)?(S)?\\.?\\s*(" + FIG_LABEL + "(?:" + FIG_SEP + FIG_LABEL + ")*)";
   var NUMERAL_RE = "\\b([A-Za-z][A-Za-z-]{2,})\\s+(\\d{2,4}[a-z]?)\\b";
-  var CLAIM_REF_RE = "\\bclaims? (\\d+)";
+  var CLAIM_REF_RE = "\\bclaims?\\s+(\\d+)";
   var INCORP_RE = new RegExp("incorporat\\w*\\b.{0,80}\\breference", "i");
+
+  var MINOR = {};
+  "a an and as at by for in of on or the to with".split(" ").forEach(function (w) { MINOR[w] = true; });
 
   var LETTER = new RegExp("\\p{L}", "u");
   function isAlpha(ch) { return !!ch && LETTER.test(ch); }
@@ -87,17 +92,21 @@
   function figures(text) {
     var out = {};
     var re = new RegExp(FIG_RE, "gi");
-    var part = new RegExp("(" + FIG_LABEL + ")|(-|\\u2013|to|through)", "gi");
+    var part = new RegExp("(" + FIG_LABEL + ")|(-|\\u2013|to|through)|(,)|(and|or)", "gi");
     var m;
     while ((m = re.exec(text)) !== null) {
       var p;
       var prev = null;
       var range = false;
+      var last = false;
       /* "In FIG. 1, 200 denotes" is one figure: a comma joins labels only after FIGS. */
       var list = m[1] ? m[2] : m[2].split(",")[0];
       part.lastIndex = 0;
       while ((p = part.exec(list)) !== null) {
         if (p[2]) { range = true; continue; }
+        /* After "1 and 2" the list is over: in "FIGS. 1 and 2, 100 denotes", 100 is a part. */
+        if (p[3]) { if (last) { break; } continue; }
+        if (p[4]) { last = true; continue; }
         var label = p[1].toUpperCase();
         var n = parseInt(label, 10);
         var suf = label.replace(/^\d+/, "");
@@ -138,7 +147,8 @@
     var letters = chars(t).filter(isAlpha);
     if (letters.length < 4) { return false; }
     var upper = letters.filter(isUpper).length / letters.length;
-    var alphaFirst = ws.filter(function (w) { return isAlpha(chars(w)[0]); });
+    /* Title case leaves short joining words in lower case ("Brief Description of the Drawings"). */
+    var alphaFirst = ws.filter(function (w) { return isAlpha(chars(w)[0]) && !MINOR[w.toLowerCase()]; });
     var titled = alphaFirst.filter(function (w) { return isUpper(chars(w)[0]); }).length / Math.max(1, alphaFirst.length);
     return upper > 0.8 || (titled >= 0.75 && sectionOf(t) !== null);
   }
@@ -186,11 +196,12 @@
 
   function parseClaims(text) {
     var clm = String(text || "").replace(/[\r\n]+/g, " ");
-    var re = new RegExp("(?:^|\\s)(\\d{1,3})\\s*\\.\\s+(.+?)(?=\\s\\d{1,3}\\s*\\.\\s+[A-Z]|$)", "g");
+    var re = new RegExp("(?:^|\\s)(\\d{1,3})\\s*\\.\\s+(.+?)(?=\\s\\d{1,3}\\s*\\.\\s+(?:\\([^)]{1,40}\\)\\s*)?[A-Z]|$)", "g");
     var out = [];
     var m;
     while ((m = re.exec(clm)) !== null) {
-      out.push({ num: parseInt(m[1], 10), text: m[2].trim() });
+      /* An amendment status such as "(Currently amended)" is not claim text. */
+      out.push({ num: parseInt(m[1], 10), text: m[2].trim().replace(/^\([^)]{1,40}\)\s*/, "") });
     }
     return out;
   }

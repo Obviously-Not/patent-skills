@@ -45,13 +45,13 @@ The inventor may answer in any form their agent accepts, such as typed text or a
    - Not pursuing protection
    - Undecided
 
-7. **Public disclosure.** "Have you (or anyone else involved) publicly shared any part of this idea outside your organization? This matters for timing if you decide to file." Offer these choices:
-   - Yes, some of it is already public
+7. **Public disclosure.** "Have you (or anyone else involved) publicly shared any part of this idea outside your organization, or sold it or offered it for sale, even privately? This matters for timing if you decide to file." Offer these choices:
+   - Yes, some of it is already public, sold or offered for sale
    - No, this is still confidential
    - Planned: it will be public soon
    - Unsure
 
-8. **Disclosure month.** Ask only if the answer to question 7 was "Yes" or "Planned". "Roughly when? An approximate time is enough, in any format." If more than one disclosure happened, ask for the earliest. This answer is optional.
+8. **Disclosure month.** Ask only if the answer to question 7 was "Yes" or "Planned". "Roughly when, who shared it, and what did it show? An approximate time is enough, in any format." If more than one disclosure happened, ask for the earliest. This answer is optional.
 
 9. **Conception month.** "Roughly when did you first conceive of this idea? An approximate time is enough, in any format. Useful context for later inventorship discussions." This answer is optional.
 
@@ -59,12 +59,13 @@ Questions 1 to 7 need an answer. If the inventor skips one, note it as missing a
 
 ### Step 3: Read the dates
 
-Do this only when the inventor gave a disclosure month, or answered "Planned".
+Do this when the inventor gave a disclosure month, or answered "Planned" or "Unsure".
 
 - **Already public.** State the US grace-period rule from [Rules Worth Knowing](rules.md). Then do the arithmetic and show it:
-  - Take the earliest disclosure they gave. If they gave only a month, use the first day of that month, because the earliest possible day is the safe reading. Say that you did this.
-  - Add one year. That is the last day to file in the US and keep the inventor's own disclosure out of the prior art against them.
-  - Compare it with today's date. State how many months and days are left, or that the date has passed.
+  - Take the earliest disclosure they gave. If they gave only a month, use the first day of that month, because the earliest possible day is the safe reading. Say that you did this, and that the real date may be later in the month.
+  - Add one year. If the exact day is known, that is the last day to file in the US and keep the inventor's own disclosure out of the prior art against them (the next business day if it falls on a weekend or federal holiday). If only the month is known, it is the earliest possible last day, and the true last day falls somewhere up to the end of that month a year later.
+  - Compare it with today's date. State how many months and days are left, or that the date has passed. When only the month is known and today falls inside that month a year later, say that the deadline may have passed or may be days away, and that the exact date of the disclosure settles it.
+  - The exception covers a disclosure by the inventor, a joint inventor, or someone who got the idea from them. A sale or offer for sale, even a private one, raises a separate question; say so when one happened.
   - State the rule for offices with no general grace period, also from [Rules Worth Knowing](rules.md).
 - **Planned.** Say that the one-year US clock starts on the day it becomes public, and that filing before it becomes public keeps the options open in offices with no general grace period.
 - **Unsure.** Ask one clear question that would settle it, such as whether a talk, post, demo, sale or release has happened, and when.
@@ -73,7 +74,7 @@ Show the arithmetic in this form:
 
 ```
 Earliest disclosure: [date given] (read as [YYYY-MM-DD])
-Plus one year:       [YYYY-MM-DD]
+Plus one year:       [YYYY-MM-DD] (earliest possible, if only the month is known)
 Today:               [YYYY-MM-DD]
 Remaining:           [N months, N days] / passed [N months, N days] ago
 ```
@@ -145,12 +146,12 @@ Date: [YYYY-MM-DD]
 
 ## Dates
 
-[Only when a disclosure month was given or a disclosure is planned.]
+[Only when a disclosure month was given, a disclosure is planned, or the inventor is unsure.]
 
 [The rule, stated plainly with its source.]
 
     Earliest disclosure: [date given] (read as [YYYY-MM-DD])
-    Plus one year:       [YYYY-MM-DD]
+    Plus one year:       [YYYY-MM-DD] (earliest possible, if only the month is known)
     Today:               [YYYY-MM-DD]
     Remaining:           [N months, N days]
 

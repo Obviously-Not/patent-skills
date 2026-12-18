@@ -95,6 +95,16 @@ class Evidence(unittest.TestCase):
         self.assertFalse(evidence.contains_quote("cost $1,000,000 today", "$1,000"))
         self.assertFalse(evidence.contains_quote("about 21,000 units", "1,000 units"))
 
+    def test_quote_cannot_drop_a_sign_or_decimal_point(self):
+        self.assertFalse(evidence.contains_quote("Below -5 \u00b0C.", "5 \u00b0C"))
+        self.assertFalse(evidence.contains_quote("Below \u22125 \u00b0C.", "5 \u00b0C"))
+        self.assertFalse(evidence.contains_quote("Tolerate .5 mm.", "5 mm"))
+        self.assertFalse(evidence.contains_quote("Delay 4.5 ms.", ".5 ms"))
+        self.assertTrue(evidence.contains_quote("Below -5 \u00b0C.", "-5 \u00b0C"))
+        self.assertTrue(evidence.contains_quote("Tolerate .5 mm.", ".5 mm"))
+        self.assertTrue(evidence.contains_quote("Delay 4.5 ms.", "4.5 ms"))
+        self.assertTrue(evidence.contains_quote("pages 3 and 5 mm", "5 mm"))
+
     def test_wrong_locator_does_not_match_elsewhere(self):
         self.ledger["evidence"][0].update(start_line=1, end_line=1)
         self.assertEqual(self.check()["evidence"][0]["status"], "not_found")
@@ -280,6 +290,28 @@ class Application(unittest.TestCase):
         found, result = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION OF THE DRAWINGS\nFIG. 1 shows a widget.")
         self.assertEqual(found, [])
         self.assertNotIn("no detailed description section", {f["finding"] for f in result["findings"]})
+
+    def test_title_case_headings_are_read(self):
+        found, result = self.m4("Brief Description of the Drawings\nFIG. 1 is a view.\nDetailed Description of the Drawings\nFIG. 1 shows a widget. FIG. 2 shows more.")
+        self.assertEqual(found, ["FIG. 2 is referred to but not listed"])
+        self.assertNotIn("M4", result["notRun"])
+
+    def test_a_section_name_starting_with_abstract_does_not_end_the_description(self):
+        found, result = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget.\nABSTRACTION LAYER\nFIG. 2 shows a layer.")
+        self.assertEqual(found, ["FIG. 2 is referred to but not listed"])
+        self.assertIsNone(result["read"]["stoppedAt"])
+        _, result = self.m4("DETAILED DESCRIPTION\nA widget.\nABSTRACT\nFIG. 9 shows a widget.")
+        self.assertEqual(result["read"]["stoppedAt"], "ABSTRACT")
+
+    def test_figure_list_ends_before_a_part_number(self):
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1 and 2 are views.\nDETAILED DESCRIPTION\nIn FIGS. 1 and 2, 100 denotes a widget.")
+        self.assertEqual(found, [])
+
+    def test_amendment_status_and_wrapped_references(self):
+        result = self.run_checker(overrides={"claims": "1. (Original) A device.\n2. (Currently amended) The device of claim 1.\n3. The device of claim\n   9."})
+        self.assertEqual(result["read"]["claims"], 3)
+        self.assertEqual(result["read"]["independent"], 1)
+        self.assertEqual([f["data"] for f in result["findings"] if f["check"] == "M5"], [{"claim": 3, "ref": "9"}])
 
     def test_capitalized_claim_reference_is_dependent(self):
         result = self.run_checker(overrides={"claims": "1. A device. 2. The device of Claim 1, wherein a gear. 3. The device of Claim 4."})
