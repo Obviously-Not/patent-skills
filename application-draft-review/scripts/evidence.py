@@ -15,8 +15,13 @@ def normalize(text):
 def contains_quote(text, quote):
     value = normalize(quote)
     # A truncated final digit must not match a longer reference character.
+    # A quote ending in "8." or "1,000" must not match "8.5" or "1,000,000" either.
     left = r"(?<!\w)" if value[0].isalnum() or value[0] == "_" else ""
+    if value[0].isdigit():
+        left += r"(?<!\d[.,])"
     right = r"(?!\w)" if value[-1].isalnum() or value[-1] == "_" else ""
+    if re.search(r"\d[.,]?$", value):
+        right += r"(?![.,]?\d)"
     return re.search(left + re.escape(value) + right, normalize(text)) is not None
 
 
@@ -26,7 +31,7 @@ def manifest(paths):
         path = Path(name)
         data = path.read_bytes()
         text = data.decode("utf-8")
-        result.append({"id": f"S{i}", "path": str(path.resolve()),
+        result.append({"id": f"S{i}", "path": name,
                        "sha256": hashlib.sha256(data).hexdigest(),
                        "lines": len(text.splitlines()), "bytes": len(data)})
     return {"schema_version": "1.0", "sources": result, "evidence": [],
@@ -107,7 +112,7 @@ def main():
             output, status = manifest(args.paths), 0
         else:
             path = Path(args.ledger).resolve()
-            output = verify(json.loads(path.read_text()), path.parent)
+            output = verify(json.loads(path.read_text(encoding="utf-8")), path.parent)
             status = 0 if output["all_matched"] else 1
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

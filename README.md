@@ -155,8 +155,7 @@ python3 scripts/sync_packages.py --check
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The previous `go test ./...` entrypoint under `tests` runs the same package/helper
-suite. These checks do not establish model accuracy or legal quality. Behavioral
+These checks do not establish model accuracy or legal quality. Behavioral
 evaluation tasks are in `evals/cases.json`.
 
 ## Related work

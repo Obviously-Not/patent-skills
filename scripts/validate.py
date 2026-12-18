@@ -33,6 +33,8 @@ def frontmatter(text, folder):
         raise ValueError("Use a JSON-quoted description scalar in this repository") from None
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
         raise ValueError("Invalid description")
+    if not re.search(r'^metadata:\n(?:  .*\n)*?  version: "\d+\.\d+\.\d+"$', header + "\n", re.M):
+        raise ValueError("metadata.version must be a quoted semantic version")
     if fields.get("license") != "MIT-0":
         raise ValueError("Missing MIT-0 license identifier")
     if len(body.splitlines()) >= 500 or len(body.split()) < 180:

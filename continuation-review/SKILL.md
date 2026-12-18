@@ -12,6 +12,26 @@ Explore additional claim directions the supplied parent record can actually
 support, connected to the user's commercial objective and reviewable evidence.
 Do not treat a broad-sounding summary or a shorter claim as proof of breadth.
 
+<!-- shared:notice -->
+## About This Output
+
+Start every output by saying what produced it:
+
+- **What produced it:** the agent's model, if the agent knows it, and the inputs read: files and line ranges, documents and pages, or the text the user gave.
+- **What it did not do:** any search not run, source not read, or check not performed.
+- **One notice, once:** "This is a model's analysis of the inputs named above. It is not the opinion of a registered patent practitioner, and using this skill does not create an attorney-client relationship."
+
+Answer the user's questions fully. That includes questions about patentability, novelty, obviousness, eligibility, inventorship, infringement and which filing path to consider. Give your reasons and name the inputs they rest on. When a conclusion is your reading, say so. Add no further disclaimers to individual sentences. The rules these questions turn on most often are in [Rules Worth Knowing](references/rules.md).
+<!-- /shared:notice -->
+
+<!-- shared:confidentiality -->
+## Keep It Confidential Until You Decide
+
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+
+Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model.
+<!-- /shared:confidentiality -->
+
 ## Establish the family
 
 Inventory the parent specification/drawings, claims as filed and allowed/current,
@@ -37,8 +57,7 @@ primary sources when they matter. Use [the evidence guide](references/evidence.m
    possible design-arounds as supplied facts or explicit hypotheses. Keep the
    disclosure ceiling visible even when a later product suggests a useful target.
 6. Route family-term, disclaimer, and double-patenting questions to a sourced
-   chronology. Do not recommend a blanket terminal disclaimer or treat an RCE
-   as a new family application.
+   chronology. Assess terminal-disclaimer need claim by claim from the double-patenting comparison, with its common-ownership and enforceability consequences, and give your recommendation with that basis. Do not treat an RCE as a new family application.
 
 ## Draft and deliver
 
@@ -50,6 +69,4 @@ ideas as proposals for discussion; do not quietly insert them into a purported
 continuation of an earlier disclosure.
 
 Read [the resource index](references/resources.md) for disclosure-dedication,
-written description, enablement, family, and timing questions. Do not certify
-patentability, priority, legal breadth, or a filing strategy. Deliver useful
-candidate language and comparisons without signing or filing them.
+written description, enablement, family, and timing questions. Give your reading on patentability, priority, breadth, and the filing strategy, with what each rests on. Deliver useful candidate language and comparisons without signing or filing them.

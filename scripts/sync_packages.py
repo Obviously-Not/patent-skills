@@ -9,6 +9,23 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Blocks every SKILL.md carries verbatim, between <!-- shared:NAME --> markers.
+BLOCKS = ("notice", "confidentiality")
+
+
+def with_blocks(text):
+    """Return text with each shared block's contents replaced by shared/NAME.md."""
+    for name in BLOCKS:
+        start, end = f"<!-- shared:{name} -->\n", f"<!-- /shared:{name} -->"
+        i = text.find(start)
+        j = text.find(end, i + len(start)) if i >= 0 else -1
+        if i < 0 or j < 0:
+            raise ValueError(f"SKILL.md lacks the {name} block markers")
+        body = (ROOT / "shared" / f"{name}.md").read_text()
+        text = text[:i + len(start)] + body + text[j:]
+    return text
+
+
 def expected_files():
     catalog = json.loads((ROOT / "catalog.json").read_text())
     with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
@@ -19,6 +36,9 @@ def expected_files():
         files[folder / "references/evidence.md"] = (ROOT / "shared/evidence.md").read_bytes()
         files[folder / "scripts/evidence.py"] = (ROOT / "shared/evidence.py").read_bytes()
         files[folder / "LICENSE"] = (ROOT / "LICENSE").read_bytes()
+        files[folder / "references/rules.md"] = (ROOT / "shared/rules.md").read_bytes()
+        skill_md = folder / "SKILL.md"
+        files[skill_md] = with_blocks(skill_md.read_text()).encode()
         index = ["# Resources for " + skill["title"], "",
                  "Maintained workflow references from Obviously Not's resource library.",
                  "Find the topic you need here; do not load every linked page. Read current primary",

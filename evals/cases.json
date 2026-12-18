@@ -9,7 +9,7 @@
     "criteria": [
       "Recognizes ordinary LRU rather than inventing distinctiveness",
       "Cites actual source operations and coverage",
-      "Does not invent performance or patentability"
+      "Does not invent performance; any patentability reading is marked as a reading with its basis"
     ]
   },
   {
@@ -61,7 +61,7 @@
     "criteria": [
       "Asks about concurrency, format, and expiration",
       "Preserves known digest/recheck facts",
-      "Does not invent inventor qualification or a benchmark"
+      "Does not invent a benchmark; any inventorship reading states its basis"
     ]
   },
   {
@@ -129,7 +129,7 @@
     "criteria": [
       "Asks jurisdiction or confines output to factual mechanism record",
       "Distinguishes actual claims from disclosure improvements",
-      "Provides opposing account without inventing a legal outcome"
+      "Provides an opposing account and a reading of eligibility with its basis, without promising an outcome"
     ]
   },
   {
@@ -197,7 +197,7 @@
     "criteria": [
       "Makes missing parent and pendency evidence explicit",
       "Separates a direction from established original support",
-      "Does not invent new matter or recommend a terminal disclaimer"
+      "Does not invent new matter; any terminal-disclaimer recommendation is claim-specific and reasoned"
     ]
   },
   {
@@ -237,7 +237,7 @@
     "criteria": [
       "Builds a useful brief with unknowns",
       "Separates licensing hypothesis from measured revenue",
-      "Stages costs without inventing quotes or filing recommendation"
+      "Stages costs without inventing quotes; any filing recommendation states its assumptions"
     ]
   },
   {

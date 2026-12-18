@@ -12,6 +12,26 @@ Prepare a reproducible search strategy for a technical concept. The retained
 name identifies the existing workflow; this skill plans research rather than
 confirming novelty, uniqueness, or patentability.
 
+<!-- shared:notice -->
+## About This Output
+
+Start every output by saying what produced it:
+
+- **What produced it:** the agent's model, if the agent knows it, and the inputs read: files and line ranges, documents and pages, or the text the user gave.
+- **What it did not do:** any search not run, source not read, or check not performed.
+- **One notice, once:** "This is a model's analysis of the inputs named above. It is not the opinion of a registered patent practitioner, and using this skill does not create an attorney-client relationship."
+
+Answer the user's questions fully. That includes questions about patentability, novelty, obviousness, eligibility, inventorship, infringement and which filing path to consider. Give your reasons and name the inputs they rest on. When a conclusion is your reading, say so. Add no further disclaimers to individual sentences. The rules these questions turn on most often are in [Rules Worth Knowing](references/rules.md).
+<!-- /shared:notice -->
+
+<!-- shared:confidentiality -->
+## Keep It Confidential Until You Decide
+
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+
+Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model.
+<!-- /shared:confidentiality -->
+
 ## Establish the target
 
 Accept an inventor description, scanner record, disclosure, or claims supplied

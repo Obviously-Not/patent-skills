@@ -1,6 +1,6 @@
 ---
 name: family-term-review
-description: "Organize patent family filing, issue, expiration, adjustment, extension, and disclaimer records for practitioner term and double-patenting review. Use to build a sourced chronology, not an automatic term verdict."
+description: "Organize patent family filing, issue, expiration, adjustment, extension, and disclaimer records for practitioner term and double-patenting review. Use to build a sourced chronology and a term and double-patenting reading stated with its inputs."
 license: MIT-0
 metadata:
   version: "1.0.0"
@@ -11,6 +11,26 @@ metadata:
 Put the family chronology and relevant claim relationships in a form a practitioner
 can review. Keep statutory term, adjustments, extensions, disclaimers, maintenance,
 and double-patenting questions distinct.
+
+<!-- shared:notice -->
+## About This Output
+
+Start every output by saying what produced it:
+
+- **What produced it:** the agent's model, if the agent knows it, and the inputs read: files and line ranges, documents and pages, or the text the user gave.
+- **What it did not do:** any search not run, source not read, or check not performed.
+- **One notice, once:** "This is a model's analysis of the inputs named above. It is not the opinion of a registered patent practitioner, and using this skill does not create an attorney-client relationship."
+
+Answer the user's questions fully. That includes questions about patentability, novelty, obviousness, eligibility, inventorship, infringement and which filing path to consider. Give your reasons and name the inputs they rest on. When a conclusion is your reading, say so. Add no further disclaimers to individual sentences. The rules these questions turn on most often are in [Rules Worth Knowing](references/rules.md).
+<!-- /shared:notice -->
+
+<!-- shared:confidentiality -->
+## Keep It Confidential Until You Decide
+
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+
+Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model.
+<!-- /shared:confidentiality -->
 
 ## Inventory the family
 
@@ -33,11 +53,10 @@ Read [the evidence guide](references/evidence.md).
 4. Identify related claim subject matter requiring comparison. A family relationship
    alone is not a double-patenting analysis.
 5. Read relevant authorities together and with their procedural forum: Cellect,
-   Allergan, and the agency's Baurin treatment where applicable. Check subsequent
+   Allergan, and Ex parte Baurin (Appeals Review Panel, precedential, August 6, 2026; it binds examiners, not courts) where applicable. Check subsequent
    history and current guidance before applying a configuration-specific proposition.
 6. Highlight filing/issue/expiration ordering, unsupported links, and questions that
-   need urgent practitioner review. Do not recommend disclaimers across the family
-   or assume a remedy remains available after a particular event.
+   need urgent practitioner review. Assess disclaimer need claim by claim and give your recommendation with its basis, rather than one disclaimer across the family. Do not assume a remedy remains available after a particular event.
 
 ## Deliver
 
@@ -48,5 +67,4 @@ calculation is requested, expose every input and current source; leave unknown
 inputs unknown and distinguish maintenance/lapse from maximum term.
 
 Use [the resource index](references/resources.md) for connected authorities.
-Do not file a disclaimer, update a docket, certify remaining term, or make a final
-ODP determination on the user's behalf.
+Do not file a disclaimer or update a docket. Give your reading of remaining term and double-patenting exposure with every input and authority it rests on.

@@ -34,6 +34,15 @@ class Packages(unittest.TestCase):
         proc = subprocess.run([sys.executable, "scripts/sync_packages.py", "--check"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_shared_block_drift_is_seen(self):
+        sync = load("sync", ROOT / "scripts/sync_packages.py")
+        text = (ROOT / "patent-scanner/SKILL.md").read_text()
+        drifted = text.replace("One notice, once", "One notice, twice", 1)
+        self.assertNotEqual(drifted, text)
+        self.assertEqual(sync.with_blocks(drifted), text)
+        with self.assertRaises(ValueError):
+            sync.with_blocks(text.replace("<!-- /shared:notice -->", ""))
+
     def test_bad_name_not_excused_by_never_use_heading(self):
         text = (ROOT / "patent-scanner/SKILL.md").read_text()
         text = text.replace("name: patent-scanner", "name: Patent Scanner") + "\n## Never Use\n"
@@ -76,6 +85,13 @@ class Evidence(unittest.TestCase):
         result = self.check()
         self.assertTrue(result["all_matched"])
         self.assertEqual(result["counts"], {"matched": 1, "not_found": 0, "not_checked": 0})
+
+    def test_number_ending_in_punctuation_needs_a_boundary(self):
+        self.assertTrue(evidence.contains_quote("The threshold is 8.", "The threshold is 8."))
+        self.assertTrue(evidence.contains_quote("cost $1,000 today", "$1,000"))
+        self.assertFalse(evidence.contains_quote("The threshold is 8.5 ms", "The threshold is 8."))
+        self.assertFalse(evidence.contains_quote("cost $1,000,000 today", "$1,000"))
+        self.assertFalse(evidence.contains_quote("about 21,000 units", "1,000 units"))
 
     def test_wrong_locator_does_not_match_elsewhere(self):
         self.ledger["evidence"][0].update(start_line=1, end_line=1)

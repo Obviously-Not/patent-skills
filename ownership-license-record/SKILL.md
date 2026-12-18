@@ -12,6 +12,26 @@ Make the actual instruments and contribution history easy to inspect. Keep
 inventorship, authorship, patent title, contractual obligations, and licensed
 permissions distinct. A founder title or contribution to code does not settle them.
 
+<!-- shared:notice -->
+## About This Output
+
+Start every output by saying what produced it:
+
+- **What produced it:** the agent's model, if the agent knows it, and the inputs read: files and line ranges, documents and pages, or the text the user gave.
+- **What it did not do:** any search not run, source not read, or check not performed.
+- **One notice, once:** "This is a model's analysis of the inputs named above. It is not the opinion of a registered patent practitioner, and using this skill does not create an attorney-client relationship."
+
+Answer the user's questions fully. That includes questions about patentability, novelty, obviousness, eligibility, inventorship, infringement and which filing path to consider. Give your reasons and name the inputs they rest on. When a conclusion is your reading, say so. Add no further disclaimers to individual sentences. The rules these questions turn on most often are in [Rules Worth Knowing](references/rules.md).
+<!-- /shared:notice -->
+
+<!-- shared:confidentiality -->
+## Keep It Confidential Until You Decide
+
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+
+Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model.
+<!-- /shared:confidentiality -->
+
 ## Inventory
 
 Collect supplied agreements, amendments, execution records, invention schedules,
@@ -27,7 +47,7 @@ works/inventions covered, and missing documents. Read
    and the owner listed on a record answer different questions.
 2. Extract the actual assignment, promise, reservation, license, and disclosure
    language with context. Read the whole instrument rather than a magic phrase
-   table. Do not declare that a clause transfers every future invention.
+   table. State your reading of what the clause assigns (a present assignment or a promise to assign) and to what subject matter, with its basis.
 3. Trace each proposed transfer from party to party with dates, execution,
    defined subject matter, conditions, and recordation evidence. A public
    recordation entry is evidence, not automatic proof of substantive title.
@@ -51,5 +71,4 @@ universal company assignment.
 
 Use [the resource index](references/resources.md) for the relevant ownership,
 license, and inventorship authorities. Check current primary text before applying
-a proposition. Do not certify enforceability, title, or inventorship, contact
-contributors, or sign/record an instrument on anyone's behalf.
+a proposition. Give your reading of title, enforceability, and inventorship with what it rests on. Do not contact contributors or sign or record an instrument on anyone's behalf.

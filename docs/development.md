@@ -5,8 +5,14 @@ on another installed skill, a private repository, or a parent `_shared` path.
 
 `catalog.json` identifies the 22 skills and their UI text. Skill instructions and
 task-specific templates are authored directly in their folders. Shared maintained
-sources are `shared/evidence.md`, `shared/evidence.py`, the root license, and the
-public resource snapshot `docs/resource-map.csv`.
+sources are `shared/evidence.md`, `shared/evidence.py`, `shared/rules.md`, the
+root license, and the public resource snapshot `docs/resource-map.csv`.
+
+Every `SKILL.md` also carries two blocks verbatim, between `<!-- shared:NAME -->`
+and `<!-- /shared:NAME -->` markers: `notice` (what produced the output, one
+notice, and an instruction to answer legal questions fully as the model's
+reading) and `confidentiality`. Edit `shared/NAME.md`, never the copy in a skill;
+the synchronizer rewrites the copies and `--check` fails if one has drifted.
 
 After editing common sources or catalog entries, run:
 
