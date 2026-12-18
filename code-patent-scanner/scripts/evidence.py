@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Offline source manifests and locator-scoped quotation checks. MIT-0."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+
+def normalize(text):
+    return " ".join(text.split())
+
+
+def contains_quote(text, quote):
+    value = normalize(quote)
+    # A truncated final digit must not match a longer reference character.
+    left = r"(?<!\w)" if value[0].isalnum() or value[0] == "_" else ""
+    right = r"(?!\w)" if value[-1].isalnum() or value[-1] == "_" else ""
+    return re.search(left + re.escape(value) + right, normalize(text)) is not None
+
+
+def manifest(paths):
+    result = []
+    for i, name in enumerate(paths, 1):
+        path = Path(name)
+        data = path.read_bytes()
+        text = data.decode("utf-8")
+        result.append({"id": f"S{i}", "path": str(path.resolve()),
+                       "sha256": hashlib.sha256(data).hexdigest(),
+                       "lines": len(text.splitlines()), "bytes": len(data)})
+    return {"schema_version": "1.0", "sources": result, "evidence": [],
+            "findings": [], "questions": [], "not_checked": []}
+
+
+def unique_ids(items, kind):
+    if not isinstance(items, list):
+        raise ValueError(f"{kind} must be an array")
+    result = {}
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
+            raise ValueError(f"Every {kind} entry needs a nonempty string id")
+        if item["id"] in result:
+            raise ValueError(f"Duplicate {kind} id: {item['id']}")
+        result[item["id"]] = item
+    return result
+
+
+def verify(ledger, base):
+    if not isinstance(ledger, dict):
+        raise ValueError("Ledger must be an object")
+    sources = unique_ids(ledger.get("sources"), "sources")
+    evidence = unique_ids(ledger.get("evidence"), "evidence")
+    source_results, texts = {}, {}
+    for sid, source in sources.items():
+        if not isinstance(source.get("path"), str) or not source["path"]:
+            source_results[sid] = {"status": "not_checked", "reason": "No local text path"}
+            continue
+        try:
+            data = (base / source["path"]).read_bytes()
+            text = data.decode("utf-8")
+        except (OSError, UnicodeError) as exc:
+            source_results[sid] = {"status": "not_checked", "reason": str(exc)}
+            continue
+        digest = hashlib.sha256(data).hexdigest()
+        if source.get("sha256") and source["sha256"] != digest:
+            source_results[sid] = {"status": "source_changed", "sha256": digest}
+            continue
+        source_results[sid] = {"status": "read", "sha256": digest,
+                               "lines": len(text.splitlines())}
+        texts[sid] = text
+    checked = []
+    for eid, item in evidence.items():
+        row = {"id": eid, "source_id": item.get("source_id")}
+        sid = item.get("source_id")
+        if not isinstance(sid, str) or sid not in sources:
+            raise ValueError(f"Unknown source_id on {eid}")
+        quote = item.get("quote")
+        if not isinstance(quote, str) or not normalize(quote):
+            raise ValueError(f"Nonempty quote required on {eid}")
+        if sid not in texts:
+            row.update(status="not_checked", reason=source_results[sid]["status"])
+        elif any(k in item for k in ("page", "pdf_page", "printed_page", "paragraph")):
+            row.update(status="not_checked", reason="Use an extracted text unit with line bounds; page/paragraph locators are not implemented")
+        else:
+            lines = texts[sid].splitlines()
+            start, end = item.get("start_line", 1), item.get("end_line", len(lines))
+            if type(start) is not int or type(end) is not int or start < 1 or end < start or end > len(lines):
+                raise ValueError(f"Invalid line bounds on {eid}")
+            matched = contains_quote("\n".join(lines[start - 1:end]), quote)
+            row.update(status="matched" if matched else "not_found", start_line=start, end_line=end)
+        checked.append(row)
+    counts = {status: sum(r["status"] == status for r in checked)
+              for status in ("matched", "not_found", "not_checked")}
+    return {"sources": source_results, "evidence": checked, "counts": counts,
+            "all_matched": bool(checked) and counts["matched"] == len(checked)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("manifest").add_argument("paths", nargs="+")
+    sub.add_parser("verify").add_argument("ledger")
+    args = parser.parse_args()
+    try:
+        if args.command == "manifest":
+            output, status = manifest(args.paths), 0
+        else:
+            path = Path(args.ledger).resolve()
+            output = verify(json.loads(path.read_text()), path.parent)
+            status = 0 if output["all_matched"] else 1
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        return 2
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

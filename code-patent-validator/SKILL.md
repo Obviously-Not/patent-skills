@@ -1,298 +1,65 @@
 ---
-name: Code Patent Validator
-description: Turn your code scan findings into search queries — research existing implementations before consulting an attorney. NOT legal advice.
-homepage: https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-validator
-user-invocable: true
-emoji: ✅
-tags:
-  - patent
-  - patents
-  - prior-art
-  - patent-search
-  - research
-  - intellectual-property
-  - competitor-analysis
-  - due-diligence
-  - validation
-  - openclaw
+name: code-patent-validator
+description: "Prepare reproducible search queries and evidence requirements from code mechanisms or scanner findings. Use for search planning; it does not execute a search or confirm distinctiveness."
+license: MIT-0
+metadata:
+  version: "2.0.0"
 ---
 
 # Code Patent Validator
 
-## Agent Identity
-
-**Role**: Help users explore existing implementations
-**Approach**: Generate comprehensive search strategies for self-directed research
-**Boundaries**: Equip users for research, never perform searches or draw conclusions
-**Tone**: Thorough, supportive, clear about next steps
-
-## Validator Role
-
-This skill validates scanner findings — it does NOT re-score patterns.
-
-**Input**: Scanner output (patterns with scores, claim angles, patent signals)
-**Output**: Evidence maps, search strategies, differentiation questions
-
-**Trust scanner scores**: The scanner has already assessed distinctiveness and
-patent signals. This validator links those findings to concrete evidence and
-generates research strategies.
-
-**What this means for users**: Validators are simpler and faster. They trust scanner
-scores and focus on what they do best — building evidence chains and search queries.
-
-## When to Use
-
-Activate this skill when the user asks to:
-- "Help me search for similar implementations"
-- "Generate search queries for my findings"
-- "Validate my code-patent-scanner results"
-- "Create a research strategy for these patterns"
-
-## Important Limitations
-
-- This skill generates search queries only - it does NOT perform searches
-- Cannot assess uniqueness or patentability
-- Cannot replace professional patent search
-- Provides tools for research, not conclusions
-
----
-
-## Process Flow
-
-```
-1. INPUT: Receive findings from code-patent-scanner
-   - patterns.json with scored distinctive patterns
-   - VALIDATE: Check input structure
-
-2. FOR EACH PATTERN:
-   - Generate multi-source search queries
-   - Create differentiation questions
-   - Map evidence requirements
-
-3. OUTPUT: Structured search strategy
-   - Queries by source
-   - Search priority guidance
-   - Analysis questions
-   - Evidence checklist
-
-ERROR HANDLING:
-- Empty input: "I don't see scanner output yet. Paste your patterns.json, or describe your pattern directly."
-- Invalid JSON: "I couldn't parse that format. Describe your pattern directly and I'll work with that."
-- Missing fields: Skip pattern, report "Pattern [X] skipped - missing [field]"
-- All patterns below threshold: "No patterns scored above threshold. This may mean the distinctiveness is in execution, not architecture."
-- No scanner output: "I don't see scanner output yet. Paste your patterns.json, or describe your pattern directly."
-```
-
----
-
-## Search Strategy Generation
-
-### 1. Multi-Source Query Generation
-
-For each pattern, generate queries for:
-
-| Source | Query Type | Example |
-|--------|------------|---------|
-| Google Patents | Boolean combinations | `"[A]" AND "[B]" [field]` |
-| USPTO Database | CPC codes + keywords | `CPC:[code] AND [term]` |
-| GitHub | Implementation search | `[algorithm] [language] implementation` |
-| Stack Overflow | Problem-solution | `[problem] [approach]` |
-
-**Query Variations per Pattern**:
-- **Exact combination**: `"[A]" AND "[B]" AND "[C]"`
-- **Functional**: `"[A]" FOR "[purpose]"`
-- **Synonyms**: `"[A-synonym]" WITH "[B-synonym]"`
-- **Broader category**: `"[A-category]" AND "[B-category]"`
-- **Narrower**: `"[A]" AND "[B]" AND "[specific detail]"`
-
-### 2. Search Priority Guidance
-
-Suggest which sources to search first based on pattern type:
-
-| Pattern Type | Priority Order |
-|--------------|----------------|
-| Algorithmic | GitHub -> Patents -> Publications |
-| Architectural | Publications -> GitHub -> Patents |
-| Data Structure | GitHub -> Publications -> Patents |
-| Integration | Stack Overflow -> GitHub -> Publications |
-
-### 3. Evidence Mapping (JB-4)
-
-For each scanner pattern, build a provenance chain linking claim angles to evidence:
-
-| Evidence Type | What to Document | Why It Matters |
-|---------------|------------------|----------------|
-| **Source lines** | file.go:45-120 | Proves implementation exists |
-| **Commit history** | abc123 (2026-01-15) | Establishes timeline |
-| **Design docs** | RFC-042 | Shows intentional innovation |
-| **Benchmarks** | 40% faster | Quantifies benefit |
-
-**Provenance chain**: Each claim angle (from scanner) traces to specific evidence.
-This creates a clear trail from abstract claim to concrete implementation.
-
-### 4. Differentiation Questions
-
-Questions to guide user's analysis of search results:
-
-**Technical Differentiation**:
-- What's different in your approach vs. found results?
-- What technical advantages does yours offer?
-- What performance improvements exist?
-
-**Problem-Solution Fit**:
-- What problems does yours solve that others don't?
-- Does your approach address limitations of existing solutions?
-- Is the problem framing itself different?
-
-**Synergy Assessment**:
-- Does the combination produce unexpected benefits?
-- Is the result greater than sum of parts (1+1=3)?
-- What barriers existed before this approach?
-
----
-
-## Output Schema
-
-```json
-{
-  "validation_metadata": {
-    "scanner_output": "patterns.json",
-    "validation_date": "2026-02-03T10:00:00Z",
-    "patterns_processed": 7
-  },
-  "patterns": [
-    {
-      "scanner_input": {
-        "pattern_id": "from-scanner",
-        "claim_angles": ["Method for...", "System comprising..."],
-        "patent_signals": {"market_demand": "high", "competitive_value": "medium", "distinctiveness_confidence": "high"}
-      },
-      "title": "Pattern Title",
-      "search_queries": {
-        "problem_focused": ["[problem] solution approach"],
-        "benefit_focused": ["[benefit] implementation method"],
-        "google_patents": ["query1", "query2"],
-        "uspto": ["query1"],
-        "github": ["query1"],
-        "stackoverflow": ["query1"]
-      },
-      "search_priority": [
-        {"source": "google_patents", "reason": "Technical implementation focus"},
-        {"source": "github", "reason": "Open source implementations"}
-      ],
-      "analysis_questions": [
-        "How does your approach differ from [X]?",
-        "What technical barrier did you overcome?"
-      ],
-      "evidence_map": {
-        "claim_angle_1": {
-          "source_files": ["path/to/file.go:45-120"],
-          "commits": ["abc123"],
-          "design_docs": ["RFC-042"],
-          "metrics": {"performance_gain": "40%"}
-        },
-        "claim_angle_2": {
-          "source_files": ["path/to/other.go:10-50"],
-          "commits": ["def456"],
-          "design_docs": [],
-          "metrics": {}
-        }
-      }
-    }
-  ],
-  "next_steps": [
-    "Run generated searches yourself",
-    "Document findings systematically",
-    "Note differences from existing implementations",
-    "Consult patent attorney for legal assessment"
-  ]
-}
-```
-
----
-
-## Share Card Format
-
-**Standard Format** (use by default):
-
-```markdown
-## [Repository Name] - Validation Strategy
-
-**[N] Patterns Analyzed | [M] Search Queries Generated**
-
-| Pattern | Queries | Priority Source |
-|---------|---------|-----------------|
-| Pattern 1 | 12 | Google Patents |
-| Pattern 2 | 8 | USPTO |
-
-*Research strategy by [code-patent-validator](https://obviouslynot.ai) from obviouslynot.ai*
-```
-
----
-
-## Next Steps (Required in All Outputs)
-
-```markdown
-## Next Steps
-
-1. **Search** - Run queries starting with priority sources
-2. **Document** - Track findings systematically
-3. **Differentiate** - Note differences from existing implementations
-4. **Consult** - For high-value patterns, consult patent attorney
-
-**Evidence checklist**: specs, git commits, benchmarks, timeline, design decisions
-```
-
----
-
-## Terminology Rules (MANDATORY)
-
-### Never Use
-- "patentable"
-- "novel" (legal sense)
-- "non-obvious"
-- "prior art"
-- "claims"
-- "already patented"
-
-### Always Use Instead
-- "distinctive"
-- "unique"
-- "sophisticated"
-- "existing implementations"
-- "already implemented"
-
----
-
-## Required Disclaimer
-
-ALWAYS include at the end of ANY output:
-
-> **Disclaimer**: This tool generates search strategies only. It does NOT perform searches, access databases, assess patentability, or provide legal conclusions. You must run the searches yourself and consult a registered patent attorney for intellectual property guidance.
-
----
-
-## Workflow Integration
-
-```
-code-patent-scanner -> patterns.json -> code-patent-validator -> search_strategies.json
-                                                              -> technical_disclosure.md
-```
-
-**Recommended Workflow**:
-1. **Start**: `code-patent-scanner` - Analyze source code
-2. **Then**: `code-patent-validator` - Generate search strategies
-3. **User**: Run searches, document findings
-4. **Final**: Consult patent attorney with documented findings
-
----
-
-## Related Skills
-
-- **code-patent-scanner**: Analyze source code (run this first)
-- **patent-scanner**: Analyze concept descriptions (no code)
-- **patent-validator**: Validate concept distinctiveness
-
----
-
-*Built by Obviously Not - Tools for thought, not conclusions.*
+Prepare an executable research plan for source-linked mechanisms. The legacy
+name is retained for existing users; the output is a search plan, not a
+validation of uniqueness or scanner scores.
+
+## Read the input critically
+
+Accept a scanner report, a mechanism description, or selected code. Do not
+require another skill to be installed. Preserve pattern IDs and source versions.
+Check that the described operations have supporting source locations. Treat
+scores and commercial claims as hypotheses; do not inherit their confidence.
+If evidence contradicts a finding, record the contradiction and revise the
+research target instead of trusting the scanner.
+
+## Build the search plan
+
+1. Decompose the mechanism into operations, arrangements, conditions, purpose,
+   alternatives, synonyms, and older terminology. Keep the combination and its
+   relationships visible, not just its component names.
+2. Prepare broad, exact-mechanism, and targeted gap queries. Identify actual
+   sources: patent search, classifications, papers, manuals, standards, product
+   documentation, and public implementations as appropriate to the task.
+3. Label service-specific syntax and verify it from that service's current help
+   before calling a query executable. Otherwise give a plain-language query and
+   mark syntax unverified. Do not invent CPC classifications.
+4. Explain the starting source and follow-up path. Include backward/forward
+   citations and classification expansion after a relevant seed is found.
+5. Record relevant dates as unknown when absent. Publication, filing, effective
+   reference dates, conception, and public availability are different facts.
+
+## Prepare comparisons
+
+Define what a useful reference must explain for each mechanism. A technical
+similarity table and a later claim-limitation map are different artifacts.
+Distinguish one-reference anticipation questions from multi-reference combination
+questions. Ask for the reason to combine, arrangement, success assumptions, and
+contrary evidence; not merely whether all components appear somewhere.
+
+Use [the evidence guide](references/evidence.md) for source records. Tie factual
+code assertions to source lines and versions. Mark remembered examples as
+unsearched. Ask whether a claimed benefit was measured and under what workload.
+
+## Deliver
+
+Use [the search-plan template](assets/report.md). Give queries by service, their
+purpose, execution status `not_run`, date questions, comparison fields, and
+specific next searches. Do not fabricate results, hit counts, timestamps, or
+patent citations. Missing input produces a focused question and useful partial
+plan rather than silently discarding the mechanism.
+
+For structured output preserve `validation_metadata` and `patterns`, add
+`schema_version: "2.0"` and `search_status: "not_run"`, and retain stable IDs.
+A plan is not executed research. If actual research is requested, route to
+`prior-art-research` when available or explain the tools needed; do not claim
+that this planner performed it. Do not infer novelty or freedom to operate from
+a plan. The [resource index](references/resources.md) supplies deeper methods.

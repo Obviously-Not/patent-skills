@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Patent Scanner"
+  short_description: "Find and document mechanisms in source code"
+  default_prompt: "Use $code-patent-scanner to scan this repository for source-linked technical mechanisms, ordinary alternatives, and unanswered inventor questions."

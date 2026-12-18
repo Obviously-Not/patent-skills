@@ -1,0 +1,178 @@
+[
+  {
+    "id": "E1",
+    "name": "code-patent-scanner",
+    "title": "Code Patent Scanner",
+    "short_description": "Find and document mechanisms in source code",
+    "prompt": "Use $code-patent-scanner to scan this repository for source-linked technical mechanisms, ordinary alternatives, and unanswered inventor questions.",
+    "purpose": "Source-linked mechanism discovery"
+  },
+  {
+    "id": "E2",
+    "name": "patent-scanner",
+    "title": "Patent Scanner",
+    "short_description": "Explain a concept and find missing technical detail",
+    "prompt": "Use $patent-scanner to analyze this concept by reconstructing its mechanism and identifying the details still needed.",
+    "purpose": "Technical concept analysis from descriptions"
+  },
+  {
+    "id": "E3",
+    "name": "code-patent-validator",
+    "title": "Code Patent Validator",
+    "short_description": "Prepare research queries from code findings",
+    "prompt": "Use $code-patent-validator to turn these code findings into an executable search plan and evidence checklist.",
+    "purpose": "Code-finding search preparation"
+  },
+  {
+    "id": "E4",
+    "name": "patent-validator",
+    "title": "Patent Validator",
+    "short_description": "Prepare a concept search and evidence plan",
+    "prompt": "Use $patent-validator to prepare a search strategy for this concept without assuming the scanner is right.",
+    "purpose": "Concept search preparation"
+  },
+  {
+    "id": "N01",
+    "name": "invention-interview",
+    "title": "Invention Interview",
+    "short_description": "Turn inventor answers into a technical brief",
+    "prompt": "Use $invention-interview to interview me about this feature and build a technical brief from my answers.",
+    "purpose": "Focused questions, contributor answers, and unresolved gaps"
+  },
+  {
+    "id": "N02",
+    "name": "technical-disclosure",
+    "title": "Technical Disclosure",
+    "short_description": "Write source-grounded technical disclosures",
+    "prompt": "Use $technical-disclosure to turn these notes into a source-grounded technical disclosure with open questions.",
+    "purpose": "Source-grounded technical description and inventor handoff"
+  },
+  {
+    "id": "N03",
+    "name": "application-draft-review",
+    "title": "Application Draft Review",
+    "short_description": "Find draft issues and mechanical inconsistencies",
+    "prompt": "Use $application-draft-review to review this application draft and produce a source-located issue list.",
+    "purpose": "Mechanical checks and a prioritized review issue list"
+  },
+  {
+    "id": "N04",
+    "name": "claim-support-map",
+    "title": "Claim Support Map",
+    "short_description": "Connect claim limitations to disclosure passages",
+    "prompt": "Use $claim-support-map to map these claim limitations to the supplied disclosure and drawings.",
+    "purpose": "Limitation-to-passage map with gaps and generalization questions"
+  },
+  {
+    "id": "N05",
+    "name": "prior-art-research",
+    "title": "Prior-Art Research",
+    "short_description": "Research references with reproducible search logs",
+    "prompt": "Use $prior-art-research to research this mechanism and produce a documented reference comparison.",
+    "purpose": "Search execution or imported results, logs, dates, and reference comparisons"
+  },
+  {
+    "id": "N06",
+    "name": "software-eligibility-review",
+    "title": "Software Eligibility Review",
+    "short_description": "Organize software eligibility evidence for review",
+    "prompt": "Use $software-eligibility-review to prepare a mechanism-focused eligibility review worksheet for these claims.",
+    "purpose": "Practitioner worksheet linking claim mechanisms, evidence, and dated authorities"
+  },
+  {
+    "id": "N07",
+    "name": "inventorship-record",
+    "title": "Inventorship Record",
+    "short_description": "Record contributors and evidence by subject matter",
+    "prompt": "Use $inventorship-record to organize the human contribution evidence for this proposed claimed subject matter.",
+    "purpose": "Contribution records tied to proposed claimed subject matter"
+  },
+  {
+    "id": "N08",
+    "name": "disclosure-priority-timeline",
+    "title": "Disclosure and Priority Timeline",
+    "short_description": "Separate disclosure events, dates, and support",
+    "prompt": "Use $disclosure-priority-timeline to build a sourced timeline of disclosures, filings, and support questions.",
+    "purpose": "Disclosure events, family dates, source support, and questions for review"
+  },
+  {
+    "id": "N09",
+    "name": "patent-figure-audit",
+    "title": "Patent Figure Audit",
+    "short_description": "Reconcile drawings, figures, and reference labels",
+    "prompt": "Use $patent-figure-audit to reconcile every figure and reference character against the specification.",
+    "purpose": "Bidirectional figure and reference-character reconciliation"
+  },
+  {
+    "id": "N10",
+    "name": "office-action-review",
+    "title": "Office Action Review",
+    "short_description": "Build a ground-by-ground prosecution work packet",
+    "prompt": "Use $office-action-review to review this Office Action and prepare a ground-by-ground response work packet.",
+    "purpose": "Ground-by-ground record, reference mapping, and response-preparation packet"
+  },
+  {
+    "id": "N11",
+    "name": "continuation-review",
+    "title": "Continuation Review",
+    "short_description": "Explore claim directions against the parent record",
+    "prompt": "Use $continuation-review to identify continuation claim directions grounded in this parent record.",
+    "purpose": "Disclosed subject matter, parent-claim differences, and reviewable claim directions"
+  },
+  {
+    "id": "N12",
+    "name": "ownership-license-record",
+    "title": "Ownership and License Record",
+    "short_description": "Organize title, contributors, and license terms",
+    "prompt": "Use $ownership-license-record to organize these contributor, assignment, and license records for review.",
+    "purpose": "Contributors, agreements, license grants, and unresolved title questions"
+  },
+  {
+    "id": "N13",
+    "name": "ai-data-flow-review",
+    "title": "AI Data-Flow Review",
+    "short_description": "Match actual AI data flows to supplied requirements",
+    "prompt": "Use $ai-data-flow-review to map this AI workflow against the supplied data-processing requirements.",
+    "purpose": "Actual processing destinations, provider terms, and client/order requirements"
+  },
+  {
+    "id": "N14",
+    "name": "patent-investment-brief",
+    "title": "Patent Investment Brief",
+    "short_description": "Connect patent objectives with business evidence",
+    "prompt": "Use $patent-investment-brief to prepare a commercial patent-investment brief with explicit assumptions.",
+    "purpose": "Commercial objectives, copying/detection, alternatives, and staged budget assumptions"
+  },
+  {
+    "id": "N15",
+    "name": "inclusive-invention-intake",
+    "title": "Inclusive Invention Intake",
+    "short_description": "Make engineering invention intake easier to use",
+    "prompt": "Use $inclusive-invention-intake to design a low-friction invention intake process for this engineering team.",
+    "purpose": "Low-friction engineering intake and evidence-based program experiments"
+  },
+  {
+    "id": "N16",
+    "name": "patent-data-audit",
+    "title": "Patent Data Audit",
+    "short_description": "Audit patent-data methods, denominators, and charts",
+    "prompt": "Use $patent-data-audit to audit these patent statistics and charts for measurement and interpretation errors.",
+    "purpose": "Denominators, cohort maturity, classification, and interpretation checks"
+  },
+  {
+    "id": "N17",
+    "name": "family-term-review",
+    "title": "Family Term Review",
+    "short_description": "Map family chronology, term, and disclaimer facts",
+    "prompt": "Use $family-term-review to organize this patent family chronology for term and double-patenting review.",
+    "purpose": "Sourced family chronology and term/double-patenting review matrix"
+  },
+  {
+    "id": "N18",
+    "name": "patent-authority-research",
+    "title": "Patent Authority Research",
+    "short_description": "Research primary authority with dates and context",
+    "prompt": "Use $patent-authority-research to research this patent-law question using current primary authorities and checked quotations.",
+    "purpose": "Primary-source research with dates, posture, limits, and paired authorities"
+  }
+]

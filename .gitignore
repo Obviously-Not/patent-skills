@@ -4,8 +4,9 @@
 # OS files
 .DS_Store
 
-# Internal docs (stored in multiverse/docs/*/patent-skills/)
-docs/
+# Project documentation is versioned with the skills.
+__pycache__/
+*.pyc
 
 # Claude Code agent worktrees
 .claude/worktrees/

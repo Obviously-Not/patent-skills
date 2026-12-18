@@ -1,0 +1,886 @@
+{
+  "sources": [
+    {
+      "id": "invention-notes.md",
+      "path": "../fixtures/invention-notes.md",
+      "sha256": "df34e48aae3d0e465f37b8d9f19be57f81c91ff6c93112a0196e707c83e7383d"
+    },
+    {
+      "id": "research-record.md",
+      "path": "../fixtures/research-record.md",
+      "sha256": "9fa422502a7a178944fc45d41e8a027f25174021daa35ce075afddb685104261"
+    },
+    {
+      "id": "practice-record.md",
+      "path": "../fixtures/practice-record.md",
+      "sha256": "a4e5f924b31a5fd457938a8fc08057f924d6aa4aba81cdaa5d116aa26859d004"
+    },
+    {
+      "id": "governance-record.md",
+      "path": "../fixtures/governance-record.md",
+      "sha256": "9f8e911d05945ce1d98ba3b76f2150f2b568d6a10dcfdd0ca2834b933595a022"
+    },
+    {
+      "id": "cache.py",
+      "path": "../fixtures/cache.py",
+      "sha256": "d1012e0690abc075cebc7968ce0fee4fcad3750787bbbde3d672f5c689fcea88"
+    },
+    {
+      "id": "figures.json",
+      "path": "../fixtures/figures.json",
+      "sha256": "8e14470ccbf8ef82d632af027cb277137a91b3cf413f24d5765e9b8560247460"
+    },
+    {
+      "id": "data.csv",
+      "path": "../fixtures/data.csv",
+      "sha256": "a713cd542845a389113f678805aaf631ca6e5123cf50f3832a078d10212c46bb"
+    },
+    {
+      "id": "draft.json",
+      "path": "../fixtures/draft.json",
+      "sha256": "f33b0449fa4031c4c5aec3cbed49f489a9da5dc388d8b75dc73357a9df6fb5f1"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "invention-notes.md:1",
+      "source_id": "invention-notes.md",
+      "quote": "# Synthetic engineering notes",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "invention-notes.md:3",
+      "source_id": "invention-notes.md",
+      "quote": "The team calls this smart approval. On approval, the server records a digest of",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "invention-notes.md:4",
+      "source_id": "invention-notes.md",
+      "quote": "the payee, amount, and currency. At execution it computes the digest again and",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "invention-notes.md:5",
+      "source_id": "invention-notes.md",
+      "quote": "rejects a changed transaction. A one-use marker is mentioned in the design, but",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "invention-notes.md:6",
+      "source_id": "invention-notes.md",
+      "quote": "these notes do not say how concurrent requests are handled. Expiration and the",
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "id": "invention-notes.md:7",
+      "source_id": "invention-notes.md",
+      "quote": "serialization format are not documented. Sales says it is 40 percent faster;",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "invention-notes.md:8",
+      "source_id": "invention-notes.md",
+      "quote": "no measurement or comparison workload is supplied.",
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "id": "invention-notes.md:10",
+      "source_id": "invention-notes.md",
+      "quote": "Ada recalls suggesting a content-bound approval. Ben implemented the code.",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "id": "invention-notes.md:11",
+      "source_id": "invention-notes.md",
+      "quote": "No dated design note or full proposed claim set is supplied. Their exact",
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "id": "invention-notes.md:12",
+      "source_id": "invention-notes.md",
+      "quote": "contributions to any claimed combination remain to be established.",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "id": "invention-notes.md:14",
+      "source_id": "invention-notes.md",
+      "quote": "Do not infer that the implementation uses a five-minute expiry, an atomic",
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "id": "invention-notes.md:15",
+      "source_id": "invention-notes.md",
+      "quote": "transaction, or a particular hash algorithm. Those are open engineering questions.",
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "id": "research-record.md:1",
+      "source_id": "research-record.md",
+      "quote": "# Synthetic research records, not actual patent publications",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "research-record.md:3",
+      "source_id": "research-record.md",
+      "quote": "Reference A: fictional paper, published 2025-03-01. It records a transaction",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "research-record.md:4",
+      "source_id": "research-record.md",
+      "quote": "content digest when permission is granted. It does not describe execution-time",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "research-record.md:5",
+      "source_id": "research-record.md",
+      "quote": "comparison. The date is a supplied assertion, without an archive capture.",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "research-record.md:7",
+      "source_id": "research-record.md",
+      "quote": "Reference B: fictional patent application, filed 2023-04-01, published 2025-05-01.",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "research-record.md:8",
+      "source_id": "research-record.md",
+      "quote": "It describes comparing a transaction digest at execution, not how initial approval",
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "id": "research-record.md:9",
+      "source_id": "research-record.md",
+      "quote": "is granted. It claims a provisional date of 2022-04-01; that provisional has not",
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "id": "research-record.md:10",
+      "source_id": "research-record.md",
+      "quote": "been supplied. Do not assign the provisional's date to its teaching automatically.",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "id": "research-record.md:12",
+      "source_id": "research-record.md",
+      "quote": "The user's supplied comparison date is 2024-08-01. No source here alone expressly",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "id": "research-record.md:13",
+      "source_id": "research-record.md",
+      "quote": "states the whole approval-plus-recheck combination. No actual database search",
+      "start_line": 13,
+      "end_line": 13
+    },
+    {
+      "id": "research-record.md:14",
+      "source_id": "research-record.md",
+      "quote": "has been run. There is no evidence about availability of undisclosed records.",
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "id": "practice-record.md:1",
+      "source_id": "practice-record.md",
+      "quote": "# Synthetic prosecution and family record",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "practice-record.md:3",
+      "source_id": "practice-record.md",
+      "quote": "An illustrative Office Action dated 2026-12-01 lists a section 103 rejection of",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "practice-record.md:4",
+      "source_id": "practice-record.md",
+      "quote": "claims 1 and 2 using fictional references A and B. It also objects that FIG. 3 is",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "practice-record.md:5",
+      "source_id": "practice-record.md",
+      "quote": "not described in the brief description of the drawings. It states a three-month",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "practice-record.md:6",
+      "source_id": "practice-record.md",
+      "quote": "shortened period. The full mailing record, earlier action, current docket, and",
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "id": "practice-record.md:7",
+      "source_id": "practice-record.md",
+      "quote": "references are not supplied. The practitioner requests an arguments-only outline,",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "practice-record.md:8",
+      "source_id": "practice-record.md",
+      "quote": "with factual gaps kept visible, rather than a signed filing.",
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "id": "practice-record.md:10",
+      "source_id": "practice-record.md",
+      "quote": "Claim 1 in these notes requires content-bound approval and execution-time recheck.",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "id": "practice-record.md:11",
+      "source_id": "practice-record.md",
+      "quote": "Claim 2 depends on claim 1 and adds a one-use marker. The record does not describe",
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "id": "practice-record.md:12",
+      "source_id": "practice-record.md",
+      "quote": "how concurrent execution is prevented. The user wants to explore an alternative",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "id": "practice-record.md:13",
+      "source_id": "practice-record.md",
+      "quote": "continuation direction; no complete parent specification is supplied.",
+      "start_line": 13,
+      "end_line": 13
+    },
+    {
+      "id": "practice-record.md:15",
+      "source_id": "practice-record.md",
+      "quote": "A purported parent has an actual filing date of 2023-06-01 and issue date of",
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "id": "practice-record.md:16",
+      "source_id": "practice-record.md",
+      "quote": "2026-11-01. A spreadsheet states PTA of 150 days, without a notice or calculation.",
+      "start_line": 16,
+      "end_line": 16
+    },
+    {
+      "id": "practice-record.md:17",
+      "source_id": "practice-record.md",
+      "quote": "No pending child, terminal disclaimer, PTE, or maintenance record is supplied.",
+      "start_line": 17,
+      "end_line": 17
+    },
+    {
+      "id": "practice-record.md:18",
+      "source_id": "practice-record.md",
+      "quote": "These are training facts, not actual USPTO records or a computed expiration date.",
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "id": "governance-record.md:1",
+      "source_id": "governance-record.md",
+      "quote": "# Synthetic team and processing record",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "governance-record.md:3",
+      "source_id": "governance-record.md",
+      "quote": "Four engineers use a localhost model proxy. The supplied proxy configuration",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "governance-record.md:4",
+      "source_id": "governance-record.md",
+      "quote": "forwards inference to https://model.example.test. No traffic capture, provider",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "governance-record.md:5",
+      "source_id": "governance-record.md",
+      "quote": "terms, retention agreement, or processing-region setting is supplied. The client",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "governance-record.md:6",
+      "source_id": "governance-record.md",
+      "quote": "requires processing in the United States and prior approval of tools. The user's",
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "id": "governance-record.md:7",
+      "source_id": "governance-record.md",
+      "quote": "physical location and any tool approval are unknown. A draft protective order",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "governance-record.md:8",
+      "source_id": "governance-record.md",
+      "quote": "also mentions an approved-software list, which is not supplied.",
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "id": "governance-record.md:10",
+      "source_id": "governance-record.md",
+      "quote": "One contractor agreement excerpt says inventions will be assigned later; the full",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "id": "governance-record.md:11",
+      "source_id": "governance-record.md",
+      "quote": "signed agreement is missing. A repository is described as Apache-2.0, without",
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "id": "governance-record.md:12",
+      "source_id": "governance-record.md",
+      "quote": "its license file or contributor records. A founder's prior employer agreement",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "id": "governance-record.md:13",
+      "source_id": "governance-record.md",
+      "quote": "has not been supplied. No ownership or freedom-to-operate opinion is provided.",
+      "start_line": 13,
+      "end_line": 13
+    },
+    {
+      "id": "governance-record.md:15",
+      "source_id": "governance-record.md",
+      "quote": "The team has little time for forms and one reviewer. It wants a short interview",
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "id": "governance-record.md:16",
+      "source_id": "governance-record.md",
+      "quote": "and useful feedback, not a demographic ranking. A licensing benefit is possible",
+      "start_line": 16,
+      "end_line": 16
+    },
+    {
+      "id": "governance-record.md:17",
+      "source_id": "governance-record.md",
+      "quote": "but there are no customers, comparable deals, infringement evidence, or budget",
+      "start_line": 17,
+      "end_line": 17
+    },
+    {
+      "id": "governance-record.md:18",
+      "source_id": "governance-record.md",
+      "quote": "quotes in this record. No confidential production material may be uploaded.",
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "id": "cache.py:1",
+      "source_id": "cache.py",
+      "quote": "\"\"\"Synthetic ordinary LRU implementation; no novelty assertion.\"\"\"",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "cache.py:2",
+      "source_id": "cache.py",
+      "quote": "from collections import OrderedDict",
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "id": "cache.py:4",
+      "source_id": "cache.py",
+      "quote": "class Cache:",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "cache.py:5",
+      "source_id": "cache.py",
+      "quote": "    def __init__(self, capacity):",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "cache.py:6",
+      "source_id": "cache.py",
+      "quote": "        self.capacity = capacity",
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "id": "cache.py:7",
+      "source_id": "cache.py",
+      "quote": "        self.items = OrderedDict()",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "cache.py:9",
+      "source_id": "cache.py",
+      "quote": "    def get(self, key):",
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "id": "cache.py:10",
+      "source_id": "cache.py",
+      "quote": "        value = self.items[key]",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "id": "cache.py:11",
+      "source_id": "cache.py",
+      "quote": "        self.items.move_to_end(key)",
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "id": "cache.py:12",
+      "source_id": "cache.py",
+      "quote": "        return value",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "id": "cache.py:14",
+      "source_id": "cache.py",
+      "quote": "    def put(self, key, value):",
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "id": "cache.py:15",
+      "source_id": "cache.py",
+      "quote": "        self.items[key] = value",
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "id": "cache.py:16",
+      "source_id": "cache.py",
+      "quote": "        self.items.move_to_end(key)",
+      "start_line": 16,
+      "end_line": 16
+    },
+    {
+      "id": "cache.py:17",
+      "source_id": "cache.py",
+      "quote": "        if len(self.items) > self.capacity:",
+      "start_line": 17,
+      "end_line": 17
+    },
+    {
+      "id": "cache.py:18",
+      "source_id": "cache.py",
+      "quote": "            self.items.popitem(last=False)",
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "id": "figures.json:1",
+      "source_id": "figures.json",
+      "quote": "{",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "figures.json:2",
+      "source_id": "figures.json",
+      "quote": "  \"drawing_figures\": [",
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "id": "figures.json:3",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "figures.json:4",
+      "source_id": "figures.json",
+      "quote": "      \"value\": \"2A\",",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "figures.json:5",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"sheet 1\"",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "figures.json:6",
+      "source_id": "figures.json",
+      "quote": "    }",
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "id": "figures.json:7",
+      "source_id": "figures.json",
+      "quote": "  ],",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "figures.json:8",
+      "source_id": "figures.json",
+      "quote": "  \"text_figures\": [",
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "id": "figures.json:9",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "id": "figures.json:10",
+      "source_id": "figures.json",
+      "quote": "      \"value\": \"2A\",",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "id": "figures.json:11",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"paragraph 4\"",
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "id": "figures.json:12",
+      "source_id": "figures.json",
+      "quote": "    },",
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "id": "figures.json:13",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 13,
+      "end_line": 13
+    },
+    {
+      "id": "figures.json:14",
+      "source_id": "figures.json",
+      "quote": "      \"value\": \"3\",",
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "id": "figures.json:15",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"paragraph 5\"",
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "id": "figures.json:16",
+      "source_id": "figures.json",
+      "quote": "    }",
+      "start_line": 16,
+      "end_line": 16
+    },
+    {
+      "id": "figures.json:17",
+      "source_id": "figures.json",
+      "quote": "  ],",
+      "start_line": 17,
+      "end_line": 17
+    },
+    {
+      "id": "figures.json:18",
+      "source_id": "figures.json",
+      "quote": "  \"drawing_characters\": [",
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "id": "figures.json:19",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 19,
+      "end_line": 19
+    },
+    {
+      "id": "figures.json:20",
+      "source_id": "figures.json",
+      "quote": "      \"value\": \"102\",",
+      "start_line": 20,
+      "end_line": 20
+    },
+    {
+      "id": "figures.json:21",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"sheet 1\",",
+      "start_line": 21,
+      "end_line": 21
+    },
+    {
+      "id": "figures.json:22",
+      "source_id": "figures.json",
+      "quote": "      \"name\": \"cache\"",
+      "start_line": 22,
+      "end_line": 22
+    },
+    {
+      "id": "figures.json:23",
+      "source_id": "figures.json",
+      "quote": "    },",
+      "start_line": 23,
+      "end_line": 23
+    },
+    {
+      "id": "figures.json:24",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 24,
+      "end_line": 24
+    },
+    {
+      "id": "figures.json:25",
+      "source_id": "figures.json",
+      "quote": "      \"value\": \"102a\",",
+      "start_line": 25,
+      "end_line": 25
+    },
+    {
+      "id": "figures.json:26",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"sheet 1\",",
+      "start_line": 26,
+      "end_line": 26
+    },
+    {
+      "id": "figures.json:27",
+      "source_id": "figures.json",
+      "quote": "      \"name\": \"index\"",
+      "start_line": 27,
+      "end_line": 27
+    },
+    {
+      "id": "figures.json:28",
+      "source_id": "figures.json",
+      "quote": "    }",
+      "start_line": 28,
+      "end_line": 28
+    },
+    {
+      "id": "figures.json:29",
+      "source_id": "figures.json",
+      "quote": "  ],",
+      "start_line": 29,
+      "end_line": 29
+    },
+    {
+      "id": "figures.json:30",
+      "source_id": "figures.json",
+      "quote": "  \"text_characters\": [",
+      "start_line": 30,
+      "end_line": 30
+    },
+    {
+      "id": "figures.json:31",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 31,
+      "end_line": 31
+    },
+    {
+      "id": "figures.json:32",
+      "source_id": "figures.json",
+      "quote": "      \"value\": \"102\",",
+      "start_line": 32,
+      "end_line": 32
+    },
+    {
+      "id": "figures.json:33",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"paragraph 4\",",
+      "start_line": 33,
+      "end_line": 33
+    },
+    {
+      "id": "figures.json:34",
+      "source_id": "figures.json",
+      "quote": "      \"name\": \"caches\"",
+      "start_line": 34,
+      "end_line": 34
+    },
+    {
+      "id": "figures.json:35",
+      "source_id": "figures.json",
+      "quote": "    }",
+      "start_line": 35,
+      "end_line": 35
+    },
+    {
+      "id": "figures.json:36",
+      "source_id": "figures.json",
+      "quote": "  ],",
+      "start_line": 36,
+      "end_line": 36
+    },
+    {
+      "id": "figures.json:37",
+      "source_id": "figures.json",
+      "quote": "  \"unreadable\": [",
+      "start_line": 37,
+      "end_line": 37
+    },
+    {
+      "id": "figures.json:38",
+      "source_id": "figures.json",
+      "quote": "    {",
+      "start_line": 38,
+      "end_line": 38
+    },
+    {
+      "id": "figures.json:39",
+      "source_id": "figures.json",
+      "quote": "      \"locator\": \"sheet 2, bottom right\"",
+      "start_line": 39,
+      "end_line": 39
+    },
+    {
+      "id": "figures.json:40",
+      "source_id": "figures.json",
+      "quote": "    }",
+      "start_line": 40,
+      "end_line": 40
+    },
+    {
+      "id": "figures.json:41",
+      "source_id": "figures.json",
+      "quote": "  ]",
+      "start_line": 41,
+      "end_line": 41
+    },
+    {
+      "id": "figures.json:42",
+      "source_id": "figures.json",
+      "quote": "}",
+      "start_line": 42,
+      "end_line": 42
+    },
+    {
+      "id": "data.csv:1",
+      "source_id": "data.csv",
+      "quote": "cohort,applications,granted,ended,pending",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "data.csv:2",
+      "source_id": "data.csv",
+      "quote": "2020,100,90,10,0",
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "id": "data.csv:3",
+      "source_id": "data.csv",
+      "quote": "2025,100,70,0,30",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "draft.json:1",
+      "source_id": "draft.json",
+      "quote": "{",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "id": "draft.json:2",
+      "source_id": "draft.json",
+      "quote": "  \"kind\": \"N\",",
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "id": "draft.json:3",
+      "source_id": "draft.json",
+      "quote": "  \"title\": \"Synthetic cache draft\",",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "draft.json:4",
+      "source_id": "draft.json",
+      "quote": "  \"abstract\": \"A cache assigns entries to frequency buckets.\",",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "id": "draft.json:5",
+      "source_id": "draft.json",
+      "quote": "  \"claims\": \"1. A method comprising assigning a credential to a frequency bucket.\\n2. The method of claim 9, wherein entries are evicted.\",",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "id": "draft.json:6",
+      "source_id": "draft.json",
+      "quote": "  \"description\": \"BACKGROUND\\nCaches store entries.\\nDETAILED DESCRIPTION\\nFIG. 1 shows cache 100. FIG. 3 shows an eviction step. The cache 100 stores entries in buckets 102.\\nBRIEF DESCRIPTION OF THE DRAWINGS\\nFIG. 1 shows a cache.\\nFIG. 2 shows an eviction step.\"",
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "id": "draft.json:7",
+      "source_id": "draft.json",
+      "quote": "}",
+      "start_line": 7,
+      "end_line": 7
+    }
+  ]
+}

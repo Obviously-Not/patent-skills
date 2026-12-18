@@ -1,0 +1,67 @@
+---
+name: patent-figure-audit
+description: "Reconcile actual patent drawing sheets, figure references, reference characters, and specification terminology. Use to check numbering and text-to-drawing consistency, including unreadable labels."
+license: MIT-0
+metadata:
+  version: "1.0.0"
+---
+
+# Patent Figure Audit
+
+Create an explicit inventory and reconcile it in both directions. Compute counts
+from the inventory, never from a model's recollection of a crowded drawing.
+
+## Inventory inputs
+
+List every supplied sheet, figure, specification version, and claim version.
+Distinguish original and replacement sheets. Record the extraction method for
+each source: native text/vector labels, OCR, or visual reading. Open actual
+sheets when available. If only text exists, report the audit as text-only.
+Read [the evidence guide](references/evidence.md).
+
+## Extract and reconcile
+
+1. Identify figure labels such as FIG. 2A separately from reference characters
+   such as 102a. Preserve case and suffixes. Do not infer a missing numeral from
+   neighboring labels or treat a numbering gap as an error by itself.
+2. Build a per-sheet, per-figure label inventory. Record each observed character,
+   locator, apparent component, and uncertainty. Treat illegible as unreadable.
+3. Extract figure mentions, brief drawing descriptions, and named reference
+   characters from the text. Distinguish dimensions, years, paragraph/claim
+   numbers, equations, step numbers, and ordinary quantities.
+4. Compare figure labels to the brief description and detailed text. Compare
+   reference characters to text and back again. Report unmatched labels with
+   exact locations rather than a general claim that the numbering is wrong.
+5. Check whether one character names different parts or one part changes names.
+   A singular/plural, acronym, or documented synonym is not automatically an error.
+6. Inspect what the drawing actually depicts against its description where the
+   visual source permits. Text agreement alone does not establish visual agreement.
+7. If format review is requested, distinguish utility/design practice and the
+   actual source units. Do not certify margins or line quality from a screenshot
+   without scale or from text extraction.
+
+## Mechanical helper
+
+For already extracted, human-reviewed inventories run:
+
+```sh
+python3 scripts/reconcile_figures.py inventory.json
+```
+
+It compares `drawing_figures` with `text_figures` and `drawing_characters` with
+`text_characters`, plus `unreadable`. Each list contains entries with `value`,
+`locator`, and optional `name`. It preserves suffixes and reports unique counts
+and unmatched values. It does not read PDFs, recognize images, or determine
+whether two names mean the same part. Review candidate name differences yourself.
+Use a consistent value representation on both sides, such as `2A`, retaining the
+printed form in the source record. Exit 0 means a nonempty inventory was compared
+without review items; 1 means review items or an empty inventory; 2 means invalid
+input. None of these statuses certifies drawing compliance.
+
+## Deliver
+
+Use [the audit template](assets/report.md): source/sheet manifest, confirmed
+figure/character sets, unmatched entries, naming questions, unreadable labels,
+and checks not performed. Use [the resource index](references/resources.md) for
+current drawing requirements. Quote only readable labels. Propose corrections
+separately; do not silently modify sheets or assert a missing label's intended value.

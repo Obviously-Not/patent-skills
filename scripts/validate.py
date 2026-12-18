@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Validate this repository's simple frontmatter and standalone bundles. MIT-0."""
+import csv
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def frontmatter(text, folder):
+    if not text.startswith("---\n") or "\n---\n" not in text[4:]:
+        raise ValueError("Missing YAML frontmatter")
+    header, body = text[4:].split("\n---\n", 1)
+    fields = {}
+    for line in header.splitlines():
+        if not line.strip() or line.startswith(" "):
+            continue
+        key, sep, value = line.partition(":")
+        if not sep or key in fields:
+            raise ValueError("Malformed or duplicate frontmatter key")
+        fields[key] = value.strip()
+    unknown = fields.keys() - {"name", "description", "license", "metadata"}
+    if unknown:
+        raise ValueError("Unsupported project frontmatter keys: " + ", ".join(sorted(unknown)))
+    name = fields.get("name", "")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64 or name != folder:
+        raise ValueError("Machine name must match its directory using lowercase hyphenated naming")
+    try:
+        description = json.loads(fields["description"])
+    except (KeyError, ValueError):
+        raise ValueError("Use a JSON-quoted description scalar in this repository") from None
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        raise ValueError("Invalid description")
+    if fields.get("license") != "MIT-0":
+        raise ValueError("Missing MIT-0 license identifier")
+    if len(body.splitlines()) >= 500 or len(body.split()) < 180:
+        raise ValueError("Entrypoint must be substantial but under 500 lines")
+    return fields, body
+
+
+def validate():
+    catalog = json.loads((ROOT / "catalog.json").read_text())
+    names = [r["name"] for r in catalog]
+    if len(names) != len(set(names)) or len({r["id"] for r in catalog}) != len(names):
+        raise ValueError("Duplicate catalog identity")
+    actual = {p.parent.name for p in ROOT.glob("*/SKILL.md")}
+    if actual != set(names):
+        raise ValueError("Catalog and skill folders differ")
+    for row in catalog:
+        folder = ROOT / row["name"]
+        frontmatter((folder / "SKILL.md").read_text(), row["name"])
+        required = ["LICENSE", "assets/report.md", "references/evidence.md",
+                    "references/resources.md", "scripts/evidence.py", "agents/openai.yaml"]
+        if any(not (folder / p).is_file() for p in required):
+            raise ValueError("Incomplete standalone package: " + row["name"])
+        for file in folder.rglob("*.md"):
+            for target in re.findall(r"\]\(([^)]+)\)", file.read_text()):
+                if target.startswith(("https://", "http://", "#")):
+                    continue
+                path = (file.parent / target.split("#")[0]).resolve()
+                if not path.is_relative_to(folder.resolve()) or not path.exists():
+                    raise ValueError(f"Missing or external package reference: {file}: {target}")
+        if not 25 <= len(row["short_description"]) <= 64 or "$" + row["name"] not in row["prompt"]:
+            raise ValueError("Invalid discovery UI metadata: " + row["name"])
+    with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
+        resources = list(csv.DictReader(stream))
+    if len(resources) != 168 or len({r["url"] for r in resources}) != 168:
+        raise ValueError("Expected the reviewed 168-page resource snapshot")
+    ids = {r["id"] for r in catalog}
+    if any(not set(r["capability_ids"].replace(" ", "").split(",")) <= ids for r in resources):
+        raise ValueError("Resource references unknown capability")
+    return len(names), len(resources)
+
+
+if __name__ == "__main__":
+    try:
+        count, resources = validate()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)
+    print(f"Validated {count} standalone packages and {resources} resource mappings.")

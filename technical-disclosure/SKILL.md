@@ -1,0 +1,56 @@
+---
+name: technical-disclosure
+description: "Draft a technical invention disclosure from notes, interview answers, diagrams, or source-linked findings. Use to explain operations, alternatives, and evidence for practitioner review."
+license: MIT-0
+metadata:
+  version: "1.0.0"
+---
+
+# Technical Disclosure
+
+Turn supplied engineering material into a coherent, editable explanation a
+practitioner or another engineer can inspect. Keep source facts and proposed
+extensions distinguishable throughout.
+
+## Establish the source material
+
+Inventory the notes, code findings, figures, measurements, and versions supplied.
+Identify the requested audience and output. When material is thin, write a useful
+partial disclosure and ask the questions that would materially improve it.
+Use [the evidence guide](references/evidence.md) for source records and proposals.
+
+## Write the explanation
+
+1. State the problem and the specific mechanism addressing it. Explain operations
+   and relationships; a list of named technologies is not an explanation.
+2. Choose an organization suited to the material. Lead with steps for a sequence,
+   parts for an arrangement, or a short setting explanation if needed. Include
+   user interaction only when it participates in how the mechanism works.
+3. Describe one complete implementation from input to output. Preserve data
+   representation, decision rules, state, order, conditions, and failure handling.
+4. Explain the same mechanism at three levels: concrete implementation, technical
+   mechanism, invariant insight. List what can change and what must remain.
+5. Separate built behavior, inventor-described alternatives, and agent-proposed
+   possibilities. Proposed features do not become statements about the original
+   invention or an earlier filing. Keep uncertain measurements and ranges unknown.
+6. Define terms consistently. Describe helpful figures and where the text explains
+   their parts. Do not rely on a link to code as the complete technical explanation.
+7. Include benefits with evidence and tradeoffs. Preserve a specific workload,
+   baseline, and units for measurements. Do not invent improvements.
+
+## Review the description
+
+Use [the twenty-property review](references/description-checklist.md) for relevant
+items. Answer with a source passage, a gap, or not applicable. It is an engineering
+review, not a legal completeness score or eighty-four mandatory filing sections.
+Use [the resource index](references/resources.md) to explore a needed topic.
+
+Use [the disclosure template](assets/report.md), adapting its order. Deliver the
+technical narrative first, then alternatives, source map, and prioritized gaps.
+If asked to revise an existing document, preserve the original and explain changes.
+Do not add unknown facts merely to make the document look complete.
+
+Example: notes that say a queue retries failures do not support a particular
+backoff function. State the known behavior and ask for the actual retry rule.
+A provisional-style organization may be requested, but the output is a draft for
+review, not a finding that filing requirements or earlier-priority support are met.

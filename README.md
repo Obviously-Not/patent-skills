@@ -1,200 +1,177 @@
-# AI Agent Skills
+# Patent Skills
 
-Open-source skills for patent analysis and principle extraction. Built on the [Agent Skills](https://agentskills.io) standard.
+22 open-source agent skills for inventors, engineering teams, and patent
+practitioners: discover mechanisms, prepare disclosures, review drafts, map
+claim support, research references, and organize prosecution work.
 
-## Repository Status
+Each folder is independently installable and MIT-0 licensed. The collection has
+no private repository, account, paid API, or mandatory connector dependency.
+Your agent supplies the model and tools. Actual research needs source access;
+without it, a skill can analyze supplied material or prepare an unexecuted plan.
 
-This repository is **fully standalone**. It has no dependencies on private ObviouslyNot repositories.
+## Choose a task
 
-For integration with the ObviouslyNot ecosystem, see: https://obviouslynot.ai/skills
+### Discovery and inventor preparation
 
-## What Are Agent Skills?
+| Skill | Work product |
+|---|---|
+| [code-patent-scanner](code-patent-scanner/SKILL.md) | Source-linked mechanism discovery |
+| [patent-scanner](patent-scanner/SKILL.md) | Technical concept analysis from descriptions |
+| [invention-interview](invention-interview/SKILL.md) | Focused questions, contributor answers, and unresolved gaps |
+| [technical-disclosure](technical-disclosure/SKILL.md) | Source-grounded technical description and inventor handoff |
+| [inventorship-record](inventorship-record/SKILL.md) | Contribution records tied to proposed claimed subject matter |
+| [disclosure-priority-timeline](disclosure-priority-timeline/SKILL.md) | Disclosure events, family dates, source support, and questions for review |
+| [patent-investment-brief](patent-investment-brief/SKILL.md) | Commercial objectives, copying/detection, alternatives, and staged budget assumptions |
+| [inclusive-invention-intake](inclusive-invention-intake/SKILL.md) | Low-friction engineering intake and evidence-based program experiments |
 
-Agent skills are portable instructions that extend what AI coding agents can do. Each skill is a `SKILL.md` file — a Markdown document with YAML frontmatter that any compatible agent can read and execute.
+### Practitioner review and prosecution
 
-The [Agent Skills standard](https://agentskills.io) was originated by Anthropic and adopted by 27+ tools including Claude Code, Gemini CLI, Codex CLI, Cursor, GitHub Copilot, Goose, and more. Write once, use everywhere.
+| Skill | Work product |
+|---|---|
+| [application-draft-review](application-draft-review/SKILL.md) | Mechanical checks and a prioritized review issue list |
+| [claim-support-map](claim-support-map/SKILL.md) | Limitation-to-passage map with gaps and generalization questions |
+| [patent-figure-audit](patent-figure-audit/SKILL.md) | Bidirectional figure and reference-character reconciliation |
+| [software-eligibility-review](software-eligibility-review/SKILL.md) | Practitioner worksheet linking claim mechanisms, evidence, and dated authorities |
+| [office-action-review](office-action-review/SKILL.md) | Ground-by-ground record, reference mapping, and response-preparation packet |
+| [continuation-review](continuation-review/SKILL.md) | Disclosed subject matter, parent-claim differences, and reviewable claim directions |
+| [family-term-review](family-term-review/SKILL.md) | Sourced family chronology and term/double-patenting review matrix |
 
-### Format
+### Research, ownership, and processing
 
-```
-skill-name/
-  SKILL.md           # Required — instructions + YAML frontmatter
-  scripts/           # Optional — executable code
-  references/        # Optional — detailed docs loaded on demand
-  assets/            # Optional — templates, data files
-```
+| Skill | Work product |
+|---|---|
+| [code-patent-validator](code-patent-validator/SKILL.md) | Code-finding search preparation |
+| [patent-validator](patent-validator/SKILL.md) | Concept search preparation |
+| [prior-art-research](prior-art-research/SKILL.md) | Search execution or imported results, logs, dates, and reference comparisons |
+| [patent-authority-research](patent-authority-research/SKILL.md) | Primary-source research with dates, posture, limits, and paired authorities |
+| [patent-data-audit](patent-data-audit/SKILL.md) | Denominators, cohort maturity, classification, and interpretation checks |
+| [ownership-license-record](ownership-license-record/SKILL.md) | Contributors, agreements, license grants, and unresolved title questions |
+| [ai-data-flow-review](ai-data-flow-review/SKILL.md) | Actual processing destinations, provider terms, and client/order requirements |
 
-The `SKILL.md` file contains:
+The two legacy validators prepare searches; `prior-art-research` performs or
+records actual research when tools and sources are available. None of these
+skills automatically files, signs, publishes, or certifies a legal conclusion.
+Practitioner skills can prepare substantive comparisons and requested candidate
+language, with the human reviewing the work and deciding what to use.
 
-```yaml
----
-name: skill-name
-description: What this skill does and when to use it.
----
+## Install one skill
 
-# Instructions
+Clone this repository, then copy the entire chosen folder, including references,
+assets, scripts, UI metadata, and license. Installing all 22 is optional.
+Do not copy only `SKILL.md` when you need its bundled resources.
 
-Step-by-step instructions the agent follows...
-```
-
-Agents read the `description` field to decide when to activate the skill. The Markdown body contains the full instructions, loaded on demand to keep context usage efficient.
-
-## Installation
-
-### Claude Code / Gemini CLI / Cursor
-
-Clone the repo and copy any skill into your agent's skills directory:
-
-```bash
+```sh
 git clone https://github.com/Obviously-Not/patent-skills
-cp -r patent-skills/code-patent-scanner .claude/skills/
 ```
 
-The skill becomes available as a `/code-patent-scanner` slash command. Claude Code (and other compatible agents) will also auto-invoke it when it detects a relevant task.
+From your working project's directory, with the clone at `patent-skills`:
 
-**Project-level** (shared with your team via version control):
-```
-your-project/.claude/skills/code-patent-scanner/SKILL.md
-```
+**Claude Code** ([host documentation](https://code.claude.com/docs/en/skills)):
 
-**Personal** (available in all your projects):
-```
-~/.claude/skills/code-patent-scanner/SKILL.md
+```sh
+mkdir -p .claude/skills
+cp -R patent-skills/technical-disclosure .claude/skills/
 ```
 
-### Any LLM Agent (Copy/Paste)
+Invoke `/technical-disclosure`, or ask for the relevant task. For personal use,
+choose the host's personal skills location instead of the project directory.
 
-Open the `SKILL.md` file on GitHub, copy the contents, and paste directly into your agent's chat. The agent will follow the instructions immediately. This works with any LLM — no special setup required.
+**Codex CLI / IDE** ([host documentation](https://developers.openai.com/codex/skills/)):
 
-### OpenClaw
-
-```bash
-clawhub install leegitw/code-patent-scanner
+```sh
+mkdir -p .agents/skills
+cp -R patent-skills/technical-disclosure .agents/skills/
 ```
 
-Skills install to `./skills/` and OpenClaw loads them automatically.
+Invoke `$technical-disclosure` or select it through `/skills`. The desktop app also
+has skill-management controls. Check discovery in your installed host version.
 
-## Skills Catalog
+**Gemini CLI** ([host documentation](https://geminicli.com/docs/cli/skills/)):
 
-### Patent Analysis
-
-These skills help you discover and validate distinctive patterns in code and concepts.
-
-| Skill | What It Does | Start Here? |
-|-------|-------------|-------------|
-| **[Code Patent Scanner](https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-scanner)** | Scans your codebase for distinctive patterns. Returns structured scoring and evidence for patent consultation. | Yes — for code |
-| **[Code Patent Validator](https://github.com/Obviously-Not/patent-skills/tree/main/code-patent-validator)** | Takes scanner findings and generates search queries to research existing implementations. | Use after Code Patent Scanner |
-| **[Patent Scanner](https://github.com/Obviously-Not/patent-skills/tree/main/patent-scanner)** | Describe your concept and discover what makes it distinctive. Structured analysis for patent consultation. | Yes — for concepts |
-| **[Patent Validator](https://github.com/Obviously-Not/patent-skills/tree/main/patent-validator)** | Takes concept analysis and generates search queries to research the landscape. | Use after Patent Scanner |
-
-**Recommended workflow:** Scanner → Validator → Research → Attorney
-
-Start with the appropriate Scanner to identify patterns, then use the matching Validator to generate search strategies. Use those strategies for your own research, then bring your findings to a patent attorney.
-
-### Principle-Based Extraction
-
-These skills extract and compare the invariant ideas that survive any rephrasing — useful for understanding what's actually distinctive in your work.
-
-| Skill | What It Does | When to Use |
-|-------|-------------|------------|
-| **[PBE Extractor](https://github.com/live-neon/skills/tree/main/pbd/pbe-extractor)** | Extracts invariant principles from any text. Finds the ideas that survive rephrasing. | First step — extract before comparing or synthesizing |
-| **[Principle Comparator](https://github.com/live-neon/skills/tree/main/pbd/principle-comparator)** | Compares two sources to find shared and divergent principles. | After extraction — with 2 sources |
-| **[Principle Synthesizer](https://github.com/live-neon/skills/tree/main/pbd/principle-synthesizer)** | Synthesizes invariant principles from 3+ sources. Finds the core that survives across all expressions. | After extraction — with 3+ sources |
-| **[Essence Distiller](https://github.com/live-neon/skills/tree/main/pbd/essence-distiller)** | Finds what actually matters in your content. The ideas that survive any rephrasing. | Extract first, then compare or refine |
-| **[Pattern Finder](https://github.com/live-neon/skills/tree/main/pbd/pattern-finder)** | Discovers what two sources agree on. Finds the signal in the noise. | After extraction — with 2 sources |
-
-### Advanced
-
-| Skill | What It Does | When to Use |
-|-------|-------------|------------|
-| **[Core Refinery](https://github.com/live-neon/skills/tree/main/pbd/core-refinery)** | Finds the core that runs through everything. The ideas that survive across all your sources. | After 3+ extractions |
-| **[Golden Master](https://github.com/live-neon/skills/tree/main/pbd/golden-master)** | Tracks source-of-truth relationships between files. Knows when derived content becomes stale. | After synthesis — track derivations |
-
-## Important Disclaimer
-
-**These skills are not legal advice.** They identify technical patterns, not patentability.
-
-What they DO:
-- Identify distinctive patterns in code and concepts
-- Generate search queries for prior art research
-- Suggest research strategies
-- Document technical evidence
-
-What they DON'T:
-- Search patent databases
-- Assess patentability
-- Provide legal conclusions
-- Replace professional counsel
-
-Always consult a patent attorney for IP guidance.
-
-## Free Tier Options
-
-These skills work with any LLM. You don't need a paid subscription to use them.
-
-### Option 1: Local LLM (Privacy-First)
-
-Run entirely on your machine with [Ollama](https://ollama.ai):
-
-```bash
-# Install Ollama
-brew install ollama  # macOS
-# or download from https://ollama.ai
-
-# Pull a capable model (32B recommended for patent analysis)
-ollama pull qwen2.5:32b
-
-# Run with your agent
-# Skills work with any agent that can call local models
+```sh
+mkdir -p .gemini/skills
+cp -R patent-skills/technical-disclosure .gemini/skills/
 ```
 
-**System requirements:** 32GB RAM recommended for 32B models, 16GB minimum for 7B models.
+Use the host's skill list/reload controls to confirm discovery. Its documented
+`.agents/skills` alias can also be used. Do not install two same-named copies.
 
-**Model recommendations:** For patent analysis, larger models (32B+) produce better results. `qwen2.5:32b` and `llama3.1:70b` work well. See [Ollama's model library](https://ollama.ai/library) for options.
+**Other Agent Skills hosts:** use the host's documented skill directory or import
+flow and confirm that the machine name appears. The packages follow the common
+[Agent Skills specification](https://agentskills.io/specification); host discovery,
+permissions, and tool support vary. We do not claim a fresh end-to-end test in
+every host. Directly pasting instructions into chat does not install the helpers.
 
-### Option 2: BYOK (Bring Your Own Key)
+## Useful starting requests
 
-Use your own API key with any provider:
+- Use `$invention-interview` to help me explain how this feature works.
+- Use `$application-draft-review` to review this draft and list concrete issues.
+- Use `$claim-support-map` to put these claims beside the supporting passages.
+- Use `$patent-figure-audit` to reconcile the supplied sheets and specification.
+- Use `$office-action-review` to prepare a response outline for my chosen approach.
 
-**OpenRouter** (access to 100+ models):
-```bash
-export OPENROUTER_API_KEY="sk-or-..."
-# Skills automatically use OpenRouter when key is set
+The `$` syntax is for Codex; use the invocation convention of your host.
+
+## Processing and helpers
+
+The host controls model routing, logs, and data handling. A skill does not select
+a provider because an API key is set, configure a local model, or inherit the
+controls of the downloadable programs. Use a host configured for your material.
+The two discovery scanners remain read-only. Other skills can create the files
+you request while preserving originals.
+
+Bundled helpers run offline, use no API keys, and print JSON:
+
+```sh
+python3 claim-support-map/scripts/evidence.py manifest source.txt
+python3 claim-support-map/scripts/evidence.py verify ledger.json
+node application-draft-review/scripts/application_check.cjs input.json
+python3 patent-figure-audit/scripts/reconcile_figures.py inventory.json
 ```
 
-**Google AI Studio** (free tier available):
-```bash
-export GEMINI_API_KEY="..."
-# Get free key at https://aistudio.google.com/apikey
+The quotation helper checks local text and source hashes, not semantic or legal
+sufficiency. The application checker counts and matches extracted text; it does
+not inspect drawings. Figure reconciliation compares supplied inventories; it
+does not recognize labels in images. See each skill for input and exit-status details.
+Python helpers need Python 3.9+; the application helper needs Node 18+.
+
+## Sources and development
+
+The [168-page resource map](docs/resource-map.csv) records how the resource library
+informs the collection. Each skill bundles its own relevant index. Current legal
+propositions, fees, and procedures require checking current primary sources;
+linked articles are starting references, not a legal database snapshot.
+
+- [Migration and scope changes](docs/migration-v2.md)
+- [Mechanical checks and provenance](docs/mechanical-checks.md)
+- [Evaluation cases and actual validation](docs/validation.md)
+- [Maintaining standalone packages](docs/development.md)
+
+Run the local checks from the repository root:
+
+```sh
+python3 scripts/validate.py
+python3 scripts/sync_packages.py --check
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-### Option 3: Agent's Built-in Model
+The previous `go test ./...` entrypoint under `tests` runs the same package/helper
+suite. These checks do not establish model accuracy or legal quality. Behavioral
+evaluation tasks are in `evals/cases.json`.
 
-Most AI coding agents (Claude Code, Cursor, Copilot) include their own model access. Just install the skill and use it — no additional API key needed.
+## Related work
 
-## Related Projects
-
-- **[concept-scanner](https://github.com/Obviously-Not/concept-scanner-public)** - Local-first engineering concept scanner. Point it at a codebase and it surfaces the distinctive technical mechanisms ("concepts") using a local (Ollama) or any OpenAI-compatible LLM. Available as a CLI, Docker image, and GitHub Action.
-- **[Live Neon Skills](https://github.com/live-neon/skills)** - Open-source PBD skills for principle extraction and synthesis. The 7 PBD skills were migrated from this repo to live-neon/skills.
-- **[NEON-SOUL](https://github.com/live-neon/neon-soul)** - Soul synthesis for AI agents, using PBD skills for principle extraction and compression.
-
-## Presentations
-
-- **[OpenClaw Meetup - April 2026](slides/2026-04-06-openclaw-meetup-patent-skills.md)** ([View Slides](https://gamma.app/docs/Patent-Skills-for-AI-Agents-o0hwxd7kyc1pj6u)) - Introduction to Patent Skills with live demo of code-patent-scanner on OpenClaw's security code
-
-## Links
-
-- **Skills page:** [obviouslynot.ai/skills](https://obviouslynot.ai/skills)
-- **Concept Scanner, the free app that scans a whole codebase:** [patent-scanner.com](https://patent-scanner.com)
-- **GitHub:** [github.com/Obviously-Not/patent-skills](https://github.com/Obviously-Not/patent-skills)
-- **ClawHub:** [clawhub.ai](https://clawhub.ai) (search "leegitw")
-- **Agent Skills standard:** [agentskills.io](https://agentskills.io)
-- **ObviouslyNot:** [obviouslynot.ai](https://obviouslynot.ai)
+These prompt-based workflows are distinct from the downloadable
+[Concept Scanner](https://patent-scanner.com/) and
+[Patent Practitioner Tools](https://patentcontinuation.com/), also described for
+[Office Action work](https://patent-actions.com/). The company hub is
+[Obviously Not](https://obviouslynot.ai/patent-skills).
+The earlier principle-extraction skills live in
+[Live Neon Skills](https://github.com/live-neon/skills).
 
 ## License
 
-MIT No Attribution (MIT-0): see [LICENSE](LICENSE). It is the license ClawHub applies to every skill it publishes, so a copy installed from ClawHub and a copy from this repository carry the same terms.
-
----
-
-*Obviously Not - obviouslynot.ai*
+[MIT No Attribution (MIT-0)](LICENSE). Each installable folder includes the license.
+Examples and evaluation inputs added in this expansion are synthetic, not client
+files or private patent applications. The collection helps people prepare and
+inspect work; it does not provide representation or replace professional judgment.

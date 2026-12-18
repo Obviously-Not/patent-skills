@@ -1,0 +1,242 @@
+"""Controlled package/helper checks, not model-quality evaluations."""
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+evidence = load("evidence", ROOT / "shared/evidence.py")
+validator = load("validator", ROOT / "scripts/validate.py")
+figures = load("figures", ROOT / "patent-figure-audit/scripts/reconcile_figures.py")
+
+
+class Packages(unittest.TestCase):
+    def test_catalog_and_standalone_references(self):
+        self.assertEqual(validator.validate(), (22, 168))
+
+    def test_bundles_match_maintained_sources(self):
+        proc = subprocess.run([sys.executable, "scripts/sync_packages.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_bad_name_not_excused_by_never_use_heading(self):
+        text = (ROOT / "patent-scanner/SKILL.md").read_text()
+        text = text.replace("name: patent-scanner", "name: Patent Scanner") + "\n## Never Use\n"
+        with self.assertRaises(ValueError):
+            validator.frontmatter(text, "patent-scanner")
+
+    def test_unknown_keys_rejected(self):
+        text = (ROOT / "patent-scanner/SKILL.md").read_text().replace("license: MIT-0", "license: MIT-0\nmade-up: yes")
+        with self.assertRaises(ValueError):
+            validator.frontmatter(text, "patent-scanner")
+
+    def test_relevant_legal_vocabulary_allowed(self):
+        validator.frontmatter((ROOT / "patent-authority-research/SKILL.md").read_text(), "patent-authority-research")
+
+    def test_all_skills_have_evaluation_cases(self):
+        cases = json.loads((ROOT / "evals/cases.json").read_text())
+        catalog = json.loads((ROOT / "catalog.json").read_text())
+        self.assertEqual({r["skill"] for r in cases}, {r["name"] for r in catalog})
+        for row in cases:
+            self.assertTrue(row["prompt"])
+            self.assertGreaterEqual(len(row["criteria"]), 3)
+            for relative in row["fixtures"]:
+                self.assertTrue((ROOT / "evals" / relative).is_file(), relative)
+
+
+class Evidence(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.source = self.base / "source.txt"
+        self.source.write_text("cache 100 stores data.\nThe threshold is 8.\ncache 10 is mentioned elsewhere.\n")
+        self.ledger = {"sources": [{"id": "S1", "path": "source.txt"}],
+                       "evidence": [{"id": "E1", "source_id": "S1", "quote": "The threshold is 8.", "start_line": 2, "end_line": 2}]}
+
+    def check(self):
+        return evidence.verify(self.ledger, self.base)
+
+    def test_match_and_actual_counts(self):
+        result = self.check()
+        self.assertTrue(result["all_matched"])
+        self.assertEqual(result["counts"], {"matched": 1, "not_found": 0, "not_checked": 0})
+
+    def test_wrong_locator_does_not_match_elsewhere(self):
+        self.ledger["evidence"][0].update(start_line=1, end_line=1)
+        self.assertEqual(self.check()["evidence"][0]["status"], "not_found")
+
+    def test_number_cannot_match_longer_character_prefix(self):
+        self.ledger["evidence"][0].update(quote="cache 10", start_line=1, end_line=1)
+        self.assertEqual(self.check()["evidence"][0]["status"], "not_found")
+
+    def test_changed_hash_blocks_verification(self):
+        self.ledger["sources"][0]["sha256"] = "0" * 64
+        result = self.check()
+        self.assertFalse(result["all_matched"])
+        self.assertEqual(result["sources"]["S1"]["status"], "source_changed")
+
+    def test_whitespace_only_normalization(self):
+        self.ledger["evidence"][0]["quote"] = "The\n threshold is 8."
+        self.assertTrue(self.check()["all_matched"])
+        self.ledger["evidence"][0]["quote"] = "The threshold is 9."
+        self.assertFalse(self.check()["all_matched"])
+
+    def test_empty_quote_and_duplicate_ids_invalid(self):
+        self.ledger["evidence"][0]["quote"] = " "
+        with self.assertRaises(ValueError):
+            self.check()
+        self.ledger["evidence"][0]["quote"] = "cache"
+        self.ledger["evidence"].append(copy.deepcopy(self.ledger["evidence"][0]))
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_unknown_source_and_invalid_bounds(self):
+        self.ledger["evidence"][0]["source_id"] = "missing"
+        with self.assertRaises(ValueError):
+            self.check()
+        self.ledger["evidence"][0].update(source_id="S1", end_line=999)
+        with self.assertRaises(ValueError):
+            self.check()
+
+    def test_missing_source_not_checked(self):
+        self.source.unlink()
+        self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
+
+    def test_page_locator_not_silently_ignored(self):
+        self.ledger["evidence"][0]["pdf_page"] = 8
+        self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
+
+    def test_manifest_hash(self):
+        source = evidence.manifest([str(self.source)])["sources"][0]
+        self.assertEqual(source["sha256"], hashlib.sha256(self.source.read_bytes()).hexdigest())
+
+    def test_published_forward_evidence_reproduces(self):
+        path = ROOT / "evals/results/source-ledger.json"
+        result = evidence.verify(json.loads(path.read_text()), path.parent)
+        self.assertTrue(result["all_matched"])
+        self.assertEqual(result["counts"]["matched"], 120)
+
+    def test_copied_helper_runs_independently(self):
+        folder = self.base / "installed"
+        shutil.copytree(ROOT / "claim-support-map", folder)
+        ledger = self.base / "ledger.json"
+        ledger.write_text(json.dumps(self.ledger))
+        proc = subprocess.run([sys.executable, str(folder / "scripts/evidence.py"), "verify", str(ledger)], cwd=self.base, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue(json.loads(proc.stdout)["all_matched"])
+
+    def test_invalid_cli_json_fails_cleanly(self):
+        path = self.base / "bad.json"
+        path.write_text("{bad")
+        proc = subprocess.run([sys.executable, str(ROOT / "shared/evidence.py"), "verify", str(path)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("error", json.loads(proc.stderr))
+
+
+class Figures(unittest.TestCase):
+    def entry(self, value, name="cache"):
+        return {"value": value, "locator": "sheet 1", "name": name}
+
+    def inventory(self):
+        return {"drawing_figures": [self.entry("2A")], "text_figures": [self.entry("2A")],
+                "drawing_characters": [self.entry("102"), self.entry("102a"), self.entry("102")],
+                "text_characters": [self.entry("102")], "unreadable": []}
+
+    def test_suffixes_and_actual_counts(self):
+        result = figures.reconcile(self.inventory())
+        self.assertEqual(result["counts"]["drawing_characters"], {"unique_values": 2, "occurrences": 3})
+        self.assertEqual([r["value"] for r in result["unmatched"]["drawing_characters"]], ["102a"])
+
+    def test_names_are_review_questions(self):
+        data = self.inventory()
+        data["text_characters"][0]["name"] = "caches"
+        self.assertEqual(figures.reconcile(data)["name_questions"][0]["value"], "102")
+
+    def test_unreadable_does_not_become_invented_character(self):
+        data = self.inventory()
+        data["unreadable"] = [{"locator": "sheet 2, lower right"}]
+        result = figures.reconcile(data)
+        self.assertEqual(len(result["unreadable"]), 1)
+        self.assertEqual(result["counts"]["drawing_characters"]["unique_values"], 2)
+
+    def test_bidirectional_difference(self):
+        data = self.inventory()
+        data["text_figures"].append(self.entry("3"))
+        self.assertEqual(figures.reconcile(data)["unmatched"]["text_figures"][0]["value"], "3")
+
+    def test_missing_locator_invalid(self):
+        data = self.inventory()
+        data["text_figures"][0].pop("locator")
+        with self.assertRaises(ValueError):
+            figures.reconcile(data)
+
+
+class Application(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which("node"):
+            raise unittest.SkipTest("Node is required for mechanical checks")
+
+    def run_checker(self, kind="N", overrides=None):
+        data = json.loads((ROOT / "evals/fixtures/draft.json").read_text())
+        data["kind"] = kind
+        data.update(overrides or {})
+        proc = subprocess.run(["node", str(ROOT / "application-draft-review/scripts/application_check.cjs")], input=json.dumps(data), capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_planted_dependency_figure_and_word_issues(self):
+        ids = {f["check"] for f in self.run_checker()["findings"]}
+        self.assertTrue({"M4", "M5", "M6"} <= ids)
+
+    def test_provisional_skips_nonprovisional_checks(self):
+        result = self.run_checker("P")
+        self.assertTrue({"M1", "M2", "M3"} <= set(result["notRun"]))
+        self.assertFalse({"M1", "M2", "M3"} & {f["check"] for f in result["findings"]})
+
+    def test_invalid_kind_not_silently_nonprovisional(self):
+        proc = subprocess.run(["node", str(ROOT / "application-draft-review/scripts/application_check.cjs")], input='{"kind":"unknown"}', capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("error", json.loads(proc.stderr))
+
+    def test_title_and_abstract_boundaries(self):
+        below = self.run_checker(overrides={"title": "x" * 500, "abstract": " ".join(["word"] * 150)})
+        self.assertFalse({"M2", "M3"} & {r["check"] for r in below["findings"]})
+        above = self.run_checker(overrides={"title": "x" * 501, "abstract": " ".join(["word"] * 151)})
+        self.assertTrue({"M2", "M3"} <= {r["check"] for r in above["findings"]})
+
+    def test_numeral_reading_list_and_incorporation(self):
+        text = "BACKGROUND\nExisting caches.\nBRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 shows storage.\nDETAILED DESCRIPTION\nFIG. 1 shows cache 100. The cache 100 holds data. A buffer 100 holds data. The buffer 100 is active. The manual is incorporated by reference."
+        result = self.run_checker(overrides={"description": text})
+        self.assertTrue({"M7", "M8"} <= {r["check"] for r in result["findings"]})
+
+    def test_section_order_reported(self):
+        self.assertIn("M1", {r["check"] for r in self.run_checker()["findings"]})
+
+    def test_copied_package_is_independent(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td) / "installed"
+            shutil.copytree(ROOT / "application-draft-review", folder)
+            proc = subprocess.run(["node", str(folder / "scripts/application_check.cjs")], input=(ROOT / "evals/fixtures/draft.json").read_text(), cwd=td, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("findings", json.loads(proc.stdout))
+
+
+if __name__ == "__main__":
+    unittest.main()

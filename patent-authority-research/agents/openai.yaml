@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patent Authority Research"
+  short_description: "Research primary authority with dates and context"
+  default_prompt: "Use $patent-authority-research to research this patent-law question using current primary authorities and checked quotations."
