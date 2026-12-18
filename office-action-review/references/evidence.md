@@ -67,8 +67,11 @@ so check a ledger you did not write before verifying it. Quotes are matched with
 whitespace normalized, preserving words, numbers, case, and punctuation. Supply
 line bounds to check the cited region, and a hash to detect changed source text.
 Extract a PDF to a documented text representation before using this helper.
-Page numbers alone cannot be checked by a text-file helper; with both line
-bounds, a page or paragraph key is kept as a note and the lines are checked. An ellipsis is not
+Only `start_line` and `end_line` are checked. A row with any other locator key
+(a page, a paragraph, a single `line`, a nested `locator`) and without both line
+bounds is reported `not_checked`, not matched anywhere in the file; with both
+bounds, the other key is kept as a note and the lines are checked. A `sha256`
+must be 64 lowercase hex digits or null. An ellipsis is not
 silently treated as omitted text; quote separate exact passages instead.
 Line numbers count only line feeds and carriage returns, as an editor does. A row
 whose line bounds fall outside its source is reported `not_checked` with the

@@ -1,6 +1,6 @@
 # Independent forward task attempts: remaining 19 skills
 
-**Retracted on 2026-12-18, pending a rerun.** These attempts were run on fixtures that stated several of the expected answers, since removed, and on skill text that has since changed. Line locators below refer to the fixtures as they stood at commit 0e385aa, not to the current files. Do not cite these results as evidence of skill quality until the tasks are rerun.
+**Retracted on 2026-12-18, pending a rerun.** These attempts were run on fixtures that stated several of the expected answers, since removed, and on skill text that has since changed. Line locators below refer to the fixtures as they stood at commit 0e385aa, not to the current files. Fixture line counts at 0e385aa: I=15, R=14, P=18, G=18, C=18, F=42, D=3, J=7. Do not cite these results as evidence of skill quality until the tasks are rerun.
 
 These are completed synthetic work-product attempts, not validated real-world legal results. Only raw fixtures and skill packages were read. Source IDs: I=invention-notes.md, R=research-record.md, P=practice-record.md, G=governance-record.md, C=cache.py, F=figures.json, D=data.csv, J=draft.json. Line locators refer to the raw files in evals/fixtures; their identities were recorded during the run. Full supplied source lines were checked by each skill's quotation helper. Matching source text does not validate its substance. All unresolved reviewer decisions below remain open.
 

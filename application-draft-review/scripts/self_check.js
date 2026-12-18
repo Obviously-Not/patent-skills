@@ -54,9 +54,14 @@
   /* "FIG. 1 through FIG. 3" and "FIG. 1A to FIG. 1C" are one range: a later label may repeat the prefix. */
   var FIG_SEP = "\\s*(?:,\\s*(?:and|or)?|and|or|-|\\u2013|to|through)\\s*(?:FIG(?:URE)?S?\\.?\\s*)?";
   var FIG_RE = "\\bFIG(?:URE)?(S)?\\.?\\s*(" + FIG_LABEL + "(?:" + FIG_SEP + FIG_LABEL + ")*)";
-  var NUMERAL_RE = "\\b([A-Za-z][A-Za-z-]{2,})\\s+(\\d{2,4}[a-z]?)\\b";
-  var CLAIM_REF_RE = "\\bclaims?\\s+(\\d+)";
-  var INCORP_RE = new RegExp("incorporat\\w*\\b.{0,80}\\breference", "i");
+  var NUMERAL_RE = "\\b([A-Za-z][A-Za-z-]{2,})\\s+(\\d{2,4}[A-Za-z]?)\\b";
+  /* "claim 3", "claims 1 or 9", "claims 1-3", "claims 1, 2 and 5", "claim 1 or claim 2".
+     As with figures, a comma joins numbers only after the plural "claims". */
+  var CLAIM_REF_RE = "\\bclaim(s)?\\s+(\\d+(?:\\s*(?:,\\s*(?:and|or)?|and|or|to|through|-|\\u2013)\\s*(?:claims?\\s+)?\\d+)*)";
+  /* A range wider than this is not expanded; the check that needs it is not run. */
+  var MAX_RANGE = 100;
+  /* "incorporated herein by reference", not "incorporates a reference counter". */
+  var INCORP_RE = new RegExp("incorporat\\w*\\b.{0,80}\\bby\\s+reference\\b", "i");
 
   var MINOR = {};
   "a an and as at by for in of on or the to with".split(" ").forEach(function (w) { MINOR[w] = true; });
@@ -97,7 +102,7 @@
     return (word.charAt(word.length - 1) === "e" && word.length > 4) ? word.slice(0, word.length - 1) : word;
   }
 
-  function figures(text) {
+  function figures(text, wide) {
     var out = {};
     var re = new RegExp(FIG_RE, "gi");
     var part = new RegExp("(" + FIG_LABEL + ")|(-|\\u2013|to|through)|(,)|(and|or)", "gi");
@@ -124,8 +129,10 @@
         var suf = label.replace(/^\d+/, "");
         out[label] = true;
         if (range && prev) {
-          if (!prev.suf && !suf && n > prev.n && n - prev.n < 30) {
+          if (!prev.suf && !suf && n > prev.n && n - prev.n <= MAX_RANGE) {
             for (var i = prev.n + 1; i < n; i++) { out[String(i)] = true; }
+          } else if (!prev.suf && !suf && n > prev.n) {
+            if (wide) { wide.push(prev.n + "-" + n); }
           } else if (prev.suf && suf && n === prev.n && suf > prev.suf) {
             for (var c = prev.suf.charCodeAt(0) + 1; c < suf.charCodeAt(0); c++) { out[n + String.fromCharCode(c)] = true; }
           }
@@ -233,7 +240,23 @@
     var re = new RegExp(CLAIM_REF_RE, "gi");
     var out = [];
     var m;
-    while ((m = re.exec(text)) !== null) { out.push(m[1]); }
+    while ((m = re.exec(text)) !== null) {
+      var list = m[1] ? m[2] : m[2].split(",")[0];
+      var part = /(\d+)|(to|through|-|\u2013)/gi;
+      var p;
+      var prev = null;
+      var range = false;
+      while ((p = part.exec(list)) !== null) {
+        if (p[2]) { range = true; continue; }
+        var n = parseInt(p[1], 10);
+        if (range && prev !== null && n > prev && n - prev <= MAX_RANGE) {
+          for (var k = prev + 1; k < n; k++) { out.push(String(k)); }
+        }
+        out.push(p[1]);
+        prev = n;
+        range = false;
+      }
+    }
     return out;
   }
 
@@ -278,26 +301,36 @@
       out.notRun.push("M1", "M2", "M3");
     }
 
-    var listed = figures(paras.filter(function (p) { return p.section === "drawings-description"; }).map(function (p) { return p.text; }).join(" "));
-    var used = figures(paras.filter(function (p) { return p.section !== "drawings-description"; }).map(function (p) { return p.text; }).join(" "));
+    var wide = [];
+    var listed = figures(paras.filter(function (p) { return p.section === "drawings-description"; }).map(function (p) { return p.text; }).join(" "), wide);
+    var used = figures(paras.filter(function (p) { return p.section !== "drawings-description"; }).map(function (p) { return p.text; }).join(" "), wide);
     var listedKeys = Object.keys(listed).sort(byNumber);
     var usedKeys = Object.keys(used).sort(byNumber);
-    if (sk.indexOf("drawings-description") < 0) { out.notRun.push("M4"); }
+    var hasBrief = sk.indexOf("drawings-description") >= 0;
+    if (!hasBrief || wide.length) {
+      /* Without a drawings section, or with a figure range too wide to expand, the
+         two lists cannot be compared. */
+      out.notRun.push("M4");
+      listedKeys = [];
+      usedKeys = [];
+    }
     listedKeys.forEach(function (f) {
       if (!hasFigure(used, f)) { find("M4", "R28", "FIG. " + f + " is listed but never referred to in the description", null, { figure: f, way: "listed" }); }
     });
-    if (listedKeys.length) {
-      usedKeys.forEach(function (f) {
-        if (!hasFigure(listed, f)) { find("M4", "R28", "FIG. " + f + " is referred to but not listed", null, { figure: f, way: "used" }); }
-      });
-    }
+    /* A drawings section that lists no figure still lists none of the ones used. */
+    usedKeys.forEach(function (f) {
+      if (!hasFigure(listed, f)) { find("M4", "R28", "FIG. " + f + " is referred to but not listed", null, { figure: f, way: "used" }); }
+    });
 
-    var nums = {};
-    claims.forEach(function (c) { nums[c.num] = true; });
-    claims.forEach(function (c) {
+    /* A claim may depend only on a claim that comes before it, in number and in place. */
+    var pos = {};
+    claims.forEach(function (c, i) { if (!(c.num in pos)) { pos[c.num] = i; } });
+    var nums = pos;
+    claims.forEach(function (c, i) {
       var t = /^\d+\./.test(c.text) ? c.text.slice(c.text.indexOf(".") + 1) : c.text;
       claimRefs(t).forEach(function (ref) {
-        if (parseInt(ref, 10) >= c.num || !nums[parseInt(ref, 10)]) {
+        var r = parseInt(ref, 10);
+        if (r >= c.num || !(r in nums) || nums[r] >= i) {
           find("M5", "R35", "claim " + c.num + " refers to claim " + ref + ", which is not an existing earlier claim", null, { claim: c.num, ref: ref });
         }
       });
@@ -345,7 +378,7 @@
     });
 
     paras.forEach(function (p) {
-      if (INCORP_RE.test(p.text)) { find("M8", "R36", "incorporation by reference, for question B12", p.loc, null); }
+      if (INCORP_RE.test(p.text)) { find("M8", "R36", "incorporation by reference: check which document is incorporated and whether the draft relies on it for essential material", p.loc, null); }
     });
 
     out.read = {

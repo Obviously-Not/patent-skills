@@ -52,6 +52,13 @@ def manifest(paths):
             "findings": [], "questions": [], "not_checked": []}
 
 
+# Keys that name a place in a source. Only start_line and end_line are checked; any
+# other such key (a page, a paragraph, a single "line", a nested "locator") is one
+# the helper cannot check, so the row is reported rather than matched anywhere.
+CHECKED_BOUNDS = ("start_line", "end_line")
+LOCATOR_KEY = re.compile(r"line|page|para|loc|column|section", re.I)
+
+
 def unique_ids(items, kind):
     if not isinstance(items, list):
         raise ValueError(f"{kind} must be an array")
@@ -82,7 +89,10 @@ def verify(ledger, base):
             source_results[sid] = {"status": "not_checked", "reason": str(exc)}
             continue
         digest = hashlib.sha256(data).hexdigest()
-        if source.get("sha256") and source["sha256"] != digest:
+        expected = source.get("sha256")
+        if expected is not None and not (isinstance(expected, str) and re.fullmatch(r"[0-9a-f]{64}", expected)):
+            raise ValueError(f"sha256 on {sid} must be 64 lowercase hex digits or null")
+        if expected is not None and expected != digest:
             source_results[sid] = {"status": "source_changed", "sha256": digest}
             continue
         source_results[sid] = {"status": "read", "sha256": digest,
@@ -99,9 +109,10 @@ def verify(ledger, base):
             raise ValueError(f"Nonempty quote required on {eid}")
         if sid not in texts:
             row.update(status="not_checked", reason=source_results[sid]["status"])
-        elif (any(k in item for k in ("page", "pdf_page", "printed_page", "paragraph"))
+        elif (any(LOCATOR_KEY.search(k) and k not in CHECKED_BOUNDS for k in item)
               and (item.get("start_line") is None or item.get("end_line") is None)):
-            row.update(status="not_checked", reason="Use an extracted text unit with line bounds; page/paragraph locators are not implemented")
+            other = sorted(k for k in item if LOCATOR_KEY.search(k) and k not in CHECKED_BOUNDS)
+            row.update(status="not_checked", reason="Only start_line and end_line are checked; give both to check a row that also has " + ", ".join(other))
         elif not lines_of(texts[sid]):
             row.update(status="not_found", reason="Source text is empty")
         else:

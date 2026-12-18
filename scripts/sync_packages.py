@@ -17,28 +17,39 @@ def with_blocks(text, skill):
     """Return text with each shared block's contents replaced by shared/NAME.md."""
     for name in BLOCKS:
         start, end = f"<!-- shared:{name} -->\n", f"<!-- /shared:{name} -->"
+        # Exactly one pair: a second, stale copy would be left as it is.
+        if text.count(start) != 1 or text.count(end) != 1:
+            raise ValueError(f"{skill}/SKILL.md needs exactly one pair of {name} block markers")
         i = text.find(start)
-        j = text.find(end, i + len(start)) if i >= 0 else -1
-        if i < 0 or j < 0:
+        j = text.find(end, i + len(start))
+        if j < 0:
             raise ValueError(f"{skill}/SKILL.md lacks the {name} block markers")
-        body = (ROOT / "shared" / f"{name}.md").read_text()
+        body = shared(f"{name}.md").decode("utf-8")
         text = text[:i + len(start)] + body + text[j:]
     return text
 
 
+def shared(name):
+    """Read a maintained shared file; an empty one would empty every copy."""
+    data = (ROOT / "shared" / name).read_bytes()
+    if not data.strip():
+        raise ValueError(f"shared/{name} is empty")
+    return data
+
+
 def expected_files():
-    catalog = json.loads((ROOT / "catalog.json").read_text())
-    with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    with (ROOT / "docs/resource-map.csv").open(newline="", encoding="utf-8") as stream:
         resources = list(csv.DictReader(stream))
     files = {}
     for skill in catalog:
         folder = ROOT / skill["name"]
-        files[folder / "references/evidence.md"] = (ROOT / "shared/evidence.md").read_bytes()
-        files[folder / "scripts/evidence.py"] = (ROOT / "shared/evidence.py").read_bytes()
+        files[folder / "references/evidence.md"] = shared("evidence.md")
+        files[folder / "scripts/evidence.py"] = shared("evidence.py")
         files[folder / "LICENSE"] = (ROOT / "LICENSE").read_bytes()
-        files[folder / "references/rules.md"] = (ROOT / "shared/rules.md").read_bytes()
+        files[folder / "references/rules.md"] = shared("rules.md")
         skill_md = folder / "SKILL.md"
-        files[skill_md] = with_blocks(skill_md.read_text(), skill["name"]).encode()
+        files[skill_md] = with_blocks(skill_md.read_text(encoding="utf-8"), skill["name"]).encode()
         index = ["# Resources for " + skill["title"], "",
                  "Pages on obviouslynot.ai, patent-scanner.com, patent-actions.com and patentcontinuation.com.",
                  "Find the topic you need here; do not load every linked page. Read current primary",

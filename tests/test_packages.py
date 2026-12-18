@@ -3,6 +3,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -28,7 +29,7 @@ figures = load("figures", ROOT / "patent-figure-audit/scripts/reconcile_figures.
 
 class Packages(unittest.TestCase):
     def test_catalog_and_standalone_references(self):
-        with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
+        with (ROOT / "docs/resource-map.csv").open(newline="", encoding="utf-8") as stream:
             rows = sum(1 for _ in stream) - 1
         self.assertEqual(validator.validate(), (22, rows))
 
@@ -38,26 +39,26 @@ class Packages(unittest.TestCase):
 
     def test_shared_block_drift_is_seen(self):
         sync = load("sync", ROOT / "scripts/sync_packages.py")
-        text = (ROOT / "patent-scanner/SKILL.md").read_text()
+        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8")
         drifted = text.replace("One notice, once", "One notice, twice", 1)
         self.assertNotEqual(drifted, text)
         self.assertEqual(sync.with_blocks(drifted, "patent-scanner"), text)
-        with self.assertRaisesRegex(ValueError, "patent-scanner/SKILL.md lacks the notice"):
+        with self.assertRaisesRegex(ValueError, "patent-scanner/SKILL.md needs exactly one pair of notice block markers"):
             sync.with_blocks(text.replace("<!-- /shared:notice -->", ""), "patent-scanner")
 
     def test_bad_name_not_excused_by_never_use_heading(self):
-        text = (ROOT / "patent-scanner/SKILL.md").read_text()
+        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8")
         text = text.replace("name: patent-scanner", "name: Patent Scanner") + "\n## Never Use\n"
         with self.assertRaises(ValueError):
             validator.frontmatter(text, "patent-scanner")
 
     def test_unknown_keys_rejected(self):
-        text = (ROOT / "patent-scanner/SKILL.md").read_text().replace("license: MIT-0", "license: MIT-0\nmade-up: yes")
+        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8").replace("license: MIT-0", "license: MIT-0\nmade-up: yes")
         with self.assertRaises(ValueError):
             validator.frontmatter(text, "patent-scanner")
 
     def test_indented_line_outside_metadata_rejected(self):
-        text = (ROOT / "patent-scanner/SKILL.md").read_text()
+        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8")
         for key in ("license: MIT-0\n", "name: patent-scanner\n"):
             with self.assertRaises(ValueError):
                 validator.frontmatter(text.replace(key, key + "  OR proprietary\n", 1), "patent-scanner")
@@ -73,19 +74,68 @@ class Packages(unittest.TestCase):
         def url(new):
             def edit(copy):
                 path = copy / "docs/resource-map.csv"
-                text = path.read_text()
-                path.write_text(text.replace("https://obviouslynot.ai/protecting-creativity-ai", new, 1))
+                text = path.read_text(encoding="utf-8")
+                path.write_text(text.replace("https://obviouslynot.ai/protecting-creativity-ai", new, 1), encoding="utf-8")
             return edit
         for bad in ("https://obviouslynot.ai.example/x", "https://obviouslynot.ai/a b", "https://obviouslynot.ai/a)b", "http://obviouslynot.ai/x"):
             self.assertEqual(run(url(bad)).returncode, 1, bad)
         def title(copy):
             path = copy / "catalog.json"
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             data[0]["title"] = " "
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
         proc = run(title)
         self.assertEqual(proc.returncode, 1)
         self.assertIn("Empty catalog title", proc.stderr)
+
+    def broken_copy(self, name, transform, regenerate=False):
+        """Return the validator's and the bundle check's exit codes after one edit."""
+        with tempfile.TemporaryDirectory() as td:
+            copy = Path(td) / "repo"
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            path = copy / name
+            text = path.read_text(encoding="utf-8")
+            changed = transform(text)
+            self.assertNotEqual(changed, text, name)
+            path.write_text(changed, encoding="utf-8")
+            # A change to a shared file is only accepted if the bundles can be rebuilt from it.
+            if regenerate and subprocess.run([sys.executable, "-I", str(copy / "scripts/sync_packages.py")], capture_output=True).returncode:
+                return ("sync refused",)
+            return tuple(subprocess.run([sys.executable, "-I", str(copy / script), *args], capture_output=True, text=True).returncode
+                         for script, args in (("scripts/validate.py", []), ("scripts/sync_packages.py", ["--check"])))
+
+    def test_broken_packages_are_rejected(self):
+        cases = {
+            "workflow deleted": ("family-term-review/SKILL.md", lambda s: s[:s.index("## Inventory the family")]),
+            "empty report": ("family-term-review/assets/report.md", lambda s: ""),
+            "second block": ("family-term-review/SKILL.md", lambda s: s + "\n<!-- shared:notice -->\nstale\n<!-- /shared:notice -->\n"),
+            "empty rules": ("shared/rules.md", lambda s: "", True),
+            "duplicate case": ("evals/cases.json", lambda s: s.replace('"id": "N07"', '"id": "N06"')),
+            "duplicate resource": ("docs/resource-map.csv", lambda s: s.replace("1,Protecting Creativity", "2,Protecting Creativity", 1)),
+        }
+        for label, (name, transform, *regenerate) in cases.items():
+            with self.subTest(label):
+                self.assertNotEqual(self.broken_copy(name, transform, *regenerate), (0, 0), label)
+
+    def test_figure_command_line(self):
+        script = ROOT / "patent-figure-audit/scripts/reconcile_figures.py"
+        entry = {"value": "1", "locator": "sheet 1"}
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "inventory.json"
+            for extra, code in (([], 0), ([{"value": "2", "locator": "p. 3"}], 1)):
+                path.write_text(json.dumps({"drawing_figures": [entry], "text_figures": [entry] + extra,
+                                            "drawing_characters": [], "text_characters": []}), encoding="utf-8")
+                proc = subprocess.run([sys.executable, "-I", str(script), str(path)], capture_output=True, text=True)
+                self.assertEqual(proc.returncode, code, proc.stderr)
+                self.assertIn("unmatched", json.loads(proc.stdout))
+
+    def test_forward_record_locators_are_within_their_fixtures(self):
+        text = (ROOT / "evals/results/2026-12-18-forward-attempts.md").read_text(encoding="utf-8")
+        counts = {k: int(v) for k, v in re.findall(r"\b([A-Z])=(\d+)\b", re.search(r"Fixture line counts at \w+: ([^.]+)\.", text).group(1))}
+        found = re.findall(r"\b([" + "".join(counts) + r"]):(\d+)(?:-(\d+))?\b", text)
+        self.assertTrue(found)
+        for source, start, end in found:
+            self.assertTrue(1 <= int(start) <= int(end or start) <= counts[source], f"{source}:{start}-{end}")
 
     def test_symlinked_bundled_file_rejected(self):
         with tempfile.TemporaryDirectory() as td:
@@ -99,11 +149,11 @@ class Packages(unittest.TestCase):
             self.assertIn("Symlink in standalone package", proc.stderr)
 
     def test_relevant_legal_vocabulary_allowed(self):
-        validator.frontmatter((ROOT / "patent-authority-research/SKILL.md").read_text(), "patent-authority-research")
+        validator.frontmatter((ROOT / "patent-authority-research/SKILL.md").read_text(encoding="utf-8"), "patent-authority-research")
 
     def test_all_skills_have_evaluation_cases(self):
-        cases = json.loads((ROOT / "evals/cases.json").read_text())
-        catalog = json.loads((ROOT / "catalog.json").read_text())
+        cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
         self.assertEqual({r["skill"] for r in cases}, {r["name"] for r in catalog})
         for row in cases:
             self.assertTrue(row["prompt"])
@@ -118,7 +168,7 @@ class Evidence(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name)
         self.source = self.base / "source.txt"
-        self.source.write_text("cache 100 stores data.\nThe threshold is 8.\ncache 10 is mentioned elsewhere.\n")
+        self.source.write_text("cache 100 stores data.\nThe threshold is 8.\ncache 10 is mentioned elsewhere.\n", encoding="utf-8")
         self.ledger = {"sources": [{"id": "S1", "path": "source.txt"}],
                        "evidence": [{"id": "E1", "source_id": "S1", "quote": "The threshold is 8.", "start_line": 2, "end_line": 2}]}
 
@@ -153,6 +203,22 @@ class Evidence(unittest.TestCase):
         for text in ("(5 mm)", "\"5 mm\"", "\u201c5 mm\u201d", "5 mm"):
             self.assertTrue(evidence.contains_quote(text, "5 mm"), text)
 
+    def test_unchecked_locator_keys_are_reported(self):
+        for extra in ({"line": 1}, {"locator": {"start_line": 1, "end_line": 1}}):
+            row = {"id": "E1", "source_id": "S1", "quote": "The threshold is 8.", **extra}
+            self.ledger["evidence"] = [row]
+            self.assertEqual(self.check()["evidence"][0]["status"], "not_checked", extra)
+        self.ledger["evidence"][0].update(start_line=2, end_line=2)
+        self.assertEqual(self.check()["evidence"][0]["status"], "matched")
+
+    def test_hash_must_be_hex_or_null(self):
+        self.ledger["sources"][0]["sha256"] = None
+        self.assertTrue(self.check()["all_matched"])
+        for bad in (False, "abc", "A" * 64):
+            self.ledger["sources"][0]["sha256"] = bad
+            with self.assertRaises(ValueError):
+                self.check()
+
     def test_bad_bounds_on_one_row_leave_the_others_checked(self):
         self.ledger["evidence"].append({"id": "E2", "source_id": "S1", "quote": "cache", "start_line": 2, "end_line": 9})
         result = self.check()
@@ -164,7 +230,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual(self.check()["evidence"][0]["status"], "matched")
 
     def test_line_numbers_count_only_line_breaks(self):
-        self.source.write_text("form\ffeed and\u2028separator\nThe threshold is 8.\n")
+        self.source.write_text("form\ffeed and\u2028separator\nThe threshold is 8.\n", encoding="utf-8")
         self.assertEqual(self.check()["evidence"][0]["status"], "matched")
         self.assertEqual(evidence.manifest([str(self.source)])["sources"][0]["lines"], 2)
 
@@ -176,7 +242,7 @@ class Evidence(unittest.TestCase):
 
     def test_empty_evidence_exits_one(self):
         path = self.base / "ledger.json"
-        path.write_text(json.dumps({"sources": self.ledger["sources"], "evidence": []}))
+        path.write_text(json.dumps({"sources": self.ledger["sources"], "evidence": []}), encoding="utf-8")
         proc = subprocess.run([sys.executable, "-I", str(ROOT / "shared/evidence.py"), "verify", str(path)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 1, proc.stderr)
 
@@ -224,7 +290,7 @@ class Evidence(unittest.TestCase):
 
     def test_empty_source_is_a_result_not_invalid_input(self):
         empty = self.base / "empty.txt"
-        empty.write_text("")
+        empty.write_text("", encoding="utf-8")
         self.ledger["sources"].append({"id": "S2", "path": "empty.txt"})
         self.ledger["evidence"].append({"id": "E2", "source_id": "S2", "quote": "x"})
         result = self.check()
@@ -252,7 +318,7 @@ class Evidence(unittest.TestCase):
 
     def test_published_forward_evidence_reproduces(self):
         path = ROOT / "evals/results/source-ledger.json"
-        result = evidence.verify(json.loads(path.read_text()), path.parent)
+        result = evidence.verify(json.loads(path.read_text(encoding="utf-8")), path.parent)
         self.assertTrue(result["all_matched"])
         self.assertEqual(result["counts"]["matched"], 111)
 
@@ -260,14 +326,14 @@ class Evidence(unittest.TestCase):
         folder = self.base / "installed"
         shutil.copytree(ROOT / "claim-support-map", folder)
         ledger = self.base / "ledger.json"
-        ledger.write_text(json.dumps(self.ledger))
+        ledger.write_text(json.dumps(self.ledger), encoding="utf-8")
         proc = subprocess.run([sys.executable, str(folder / "scripts/evidence.py"), "verify", str(ledger)], cwd=self.base, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue(json.loads(proc.stdout)["all_matched"])
 
     def test_invalid_cli_json_fails_cleanly(self):
         path = self.base / "bad.json"
-        path.write_text("{bad")
+        path.write_text("{bad", encoding="utf-8")
         proc = subprocess.run([sys.executable, str(ROOT / "shared/evidence.py"), "verify", str(path)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 2)
         self.assertIn("error", json.loads(proc.stderr))
@@ -323,7 +389,7 @@ class Application(unittest.TestCase):
             raise unittest.SkipTest("Node is required for mechanical checks")
 
     def run_checker(self, kind="N", overrides=None):
-        data = json.loads((ROOT / "evals/fixtures/draft.json").read_text())
+        data = json.loads((ROOT / "evals/fixtures/draft.json").read_text(encoding="utf-8"))
         data["kind"] = kind
         data.update(overrides or {})
         proc = subprocess.run(["node", str(ROOT / "application-draft-review/scripts/application_check.cjs")], input=json.dumps(data), capture_output=True, text=True)
@@ -429,6 +495,37 @@ class Application(unittest.TestCase):
         found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1-3 are views.\nDETAILED DESCRIPTION\nFIG. 1 through FIG. 3 show the device 100. In FIG. 1, 200 denotes a part.")
         self.assertEqual(found, [])
 
+    def m5(self, claims):
+        result = self.run_checker(overrides={"claims": claims})
+        return [f["data"] for f in result["findings"] if f["check"] == "M5"]
+
+    def test_claim_lists_ranges_and_order(self):
+        self.assertEqual(self.m5("1. A widget.\n2. The widget of any of claims 1 or 9."), [{"claim": 2, "ref": "9"}])
+        self.assertEqual(self.m5("1. A widget.\n2. The widget of claim 1.\n3. The widget of any of claims 1-2."), [])
+        self.assertEqual(self.m5("1. A widget.\n2. The widget of claim 1.\n3. The widget of claims 1 to 4."), [{"claim": 3, "ref": "3"}, {"claim": 3, "ref": "4"}])
+        self.assertEqual(self.m5("2. The widget of claim 1.\n1. A widget."), [{"claim": 2, "ref": "1"}])
+        self.assertEqual(self.m5("1. A widget.\n2. The widget of claim 1, 20 times."), [])
+
+    def test_figure_ranges_and_an_empty_drawings_list(self):
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1-31 are views.\nDETAILED DESCRIPTION\nFIGS. 1 and 31 show the widget.")
+        self.assertIn("FIG. 2 is listed but never referred to in the description", found)
+        found, result = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1-500 are views.\nDETAILED DESCRIPTION\nFIG. 1 shows the widget.")
+        self.assertEqual(found, [])
+        self.assertIn("M4", result["notRun"])
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\n\nDETAILED DESCRIPTION\nFIG. 2 shows the widget.")
+        self.assertEqual(found, ["FIG. 2 is referred to but not listed"])
+
+    def test_numeral_suffix_and_incorporation_wording(self):
+        text = ("BACKGROUND\nx\nBRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget. "
+                "A sensor 100A monitors a sensor 100A. A battery 100A charges a battery 100A. The code incorporates a reference counter.")
+        result = self.run_checker(overrides={"description": text})
+        self.assertIn("M7", {f["check"] for f in result["findings"]})
+        self.assertNotIn("M8", {f["check"] for f in result["findings"]})
+        result = self.run_checker(overrides={"description": text + " The manual is incorporated herein by reference."})
+        messages = [f["finding"] for f in result["findings"] if f["check"] == "M8"]
+        self.assertEqual(len(messages), 1)
+        self.assertNotIn("B12", messages[0])
+
     def test_long_1_77_heading_is_read(self):
         text = ("BACKGROUND\nx\nBRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget.\n"
                 "STATEMENT REGARDING PRIOR DISCLOSURES BY THE INVENTOR OR A JOINT INVENTOR\nNone.")
@@ -453,7 +550,7 @@ class Application(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td) / "installed"
             shutil.copytree(ROOT / "application-draft-review", folder)
-            proc = subprocess.run(["node", str(folder / "scripts/application_check.cjs")], input=(ROOT / "evals/fixtures/draft.json").read_text(), cwd=td, capture_output=True, text=True)
+            proc = subprocess.run(["node", str(folder / "scripts/application_check.cjs")], input=(ROOT / "evals/fixtures/draft.json").read_text(encoding="utf-8"), cwd=td, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertIn("findings", json.loads(proc.stdout))
 

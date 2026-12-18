@@ -47,13 +47,16 @@ def frontmatter(text, folder):
         raise ValueError("metadata.version must be a quoted semantic version")
     if fields.get("license") != "MIT-0":
         raise ValueError("Missing MIT-0 license identifier")
-    if len(body.splitlines()) >= 500 or len(body.split()) < 180:
-        raise ValueError("Entrypoint must be substantial but under 500 lines")
+    # Count the skill's own words: the shared blocks alone could otherwise make an
+    # entrypoint whose workflow was deleted look substantial.
+    own = re.sub(r"<!-- shared:(\w+) -->.*?<!-- /shared:\1 -->", "", body, flags=re.S)
+    if len(body.splitlines()) >= 500 or len(own.split()) < 180:
+        raise ValueError(f"Entrypoint must be substantial but under 500 lines: {folder}")
     return fields, body
 
 
 def validate():
-    catalog = json.loads((ROOT / "catalog.json").read_text())
+    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     names = [r["name"] for r in catalog]
     if len(names) != len(set(names)) or len({r["id"] for r in catalog}) != len(names):
         raise ValueError("Duplicate catalog identity")
@@ -66,13 +69,15 @@ def validate():
         links = [p for p in [folder, *folder.rglob("*")] if p.is_symlink()]
         if links:
             raise ValueError("Symlink in standalone package: " + ", ".join(str(p.relative_to(ROOT)) for p in links))
-        frontmatter((folder / "SKILL.md").read_text(), row["name"])
+        frontmatter((folder / "SKILL.md").read_text(encoding="utf-8"), row["name"])
         required = ["LICENSE", "assets/report.md", "references/evidence.md",
                     "references/resources.md", "scripts/evidence.py", "agents/openai.yaml"]
-        if any(not (folder / p).is_file() for p in required):
-            raise ValueError("Incomplete standalone package: " + row["name"])
+        if any(not (folder / p).is_file() or not (folder / p).read_bytes().strip() for p in required):
+            raise ValueError("Incomplete or empty file in standalone package: " + row["name"])
+        if not re.search(r"^## \S", (folder / "assets/report.md").read_text(encoding="utf-8"), re.M):
+            raise ValueError("Report template has no section: " + row["name"])
         for file in folder.rglob("*.md"):
-            for target in re.findall(r"\]\(([^)]+)\)", file.read_text()):
+            for target in re.findall(r"\]\(([^)]+)\)", file.read_text(encoding="utf-8")):
                 if target.startswith(("https://", "http://", "#")):
                     continue
                 path = (file.parent / target.split("#")[0]).resolve()
@@ -82,11 +87,14 @@ def validate():
             raise ValueError("Empty catalog title: " + row["name"])
         if not 25 <= len(row["short_description"]) <= 64 or "$" + row["name"] not in row["prompt"]:
             raise ValueError("Invalid discovery UI metadata: " + row["name"])
-    with (ROOT / "docs/resource-map.csv").open(newline="") as stream:
+    with (ROOT / "docs/resource-map.csv").open(newline="", encoding="utf-8") as stream:
         resources = list(csv.DictReader(stream))
     urls = [r["url"] for r in resources]
     if len(urls) != len(set(urls)):
         raise ValueError("Duplicate resource URL")
+    resource_ids = [r["id"].strip() for r in resources]
+    if not all(resource_ids) or len(resource_ids) != len(set(resource_ids)):
+        raise ValueError("Empty or duplicate resource id")
     sites = {"obviouslynot.ai", "patent-scanner.com", "patent-actions.com", "patentcontinuation.com"}
     for u in urls:
         # Compare the parsed host, so "https://obviouslynot.ai.example" is not a match.
@@ -103,6 +111,15 @@ def validate():
     ids = {r["id"] for r in catalog}
     if any(not set(r["capability_ids"].replace(" ", "").split(",")) <= ids for r in resources):
         raise ValueError("Resource references unknown capability")
+    cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+    case_ids = [c.get("id") for c in cases]
+    if len(case_ids) != len(set(case_ids)) or not all(isinstance(i, str) and i for i in case_ids):
+        raise ValueError("Empty or duplicate evaluation case id")
+    for case in cases:
+        if case.get("skill") not in names:
+            raise ValueError(f"Evaluation case {case['id']} names an unknown skill")
+        if any(not (ROOT / "evals" / f).is_file() for f in case.get("fixtures", [])):
+            raise ValueError(f"Evaluation case {case['id']} names a missing fixture")
     return len(names), len(resources)
 
 

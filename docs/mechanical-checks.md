@@ -16,10 +16,17 @@ interface was omitted, and the parsing was changed:
 - Title case ignores short joining words ("of", "the").
 - Figure labels keep suffix letters (1A); a comma list counts only after "FIGS.";
   "-", "to" and "through" are ranges, including "FIG. 1 through FIG. 3"; a number
-  after "In FIG. 1," is a part, not a figure.
+  after "In FIG. 1," is a part, not a figure. A range wider than 100 figures is
+  not expanded, and M4 is then reported as not run.
+- M4 also reports figures used when the drawings section lists none.
 - A claim may start with an amendment status ("(Currently amended)"), which is not
   claim text; a canceled claim or range ("2. (Canceled)", "3-5. (Canceled)") is
-  not a claim; "Claim 1" and "claims 1" are both references.
+  not a claim; "Claim 1" and "claims 1" are both references. A list or range
+  ("claims 1 or 9", "claims 1-3") is read in full, and M5 also reports a reference
+  to a claim placed later in the text.
+- M7 reads reference numerals with a capital suffix (100A). M8 needs "by
+  reference", so "incorporates a reference counter" is not a finding, and its
+  message states the review question instead of a website question number.
 - M1 asks for a drawings section only when the description refers to a figure,
   and the dependency message says existing earlier claim.
 
