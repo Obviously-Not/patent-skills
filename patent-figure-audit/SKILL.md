@@ -47,8 +47,12 @@ Read [the evidence guide](references/evidence.md).
    views of one view share its number with capital-letter suffixes, and a single
    view is not numbered (37 CFR 1.84(u)(1)), so report a gap in the figure
    sequence or a numbered single view. A gap in reference characters is not an
-   error by itself: they need only be used consistently and match the description
-   (37 CFR 1.84(p)(4)-(5)).
+   error by itself: they need only be used consistently, and a character the
+   description mentions must appear in the drawings and the reverse
+   (37 CFR 1.84(p)(4)-(5)). Figures follow a different rule: the description
+   refers to the views by figure number (37 CFR 1.74), so a figure named in the
+   text with no matching view, or a view the text never names, is a finding to
+   cite under 1.74, not under 1.84(p)(5).
 2. Build a per-sheet, per-figure label inventory. Record each observed character,
    locator, apparent component, and uncertainty. Treat illegible as unreadable.
 3. Extract figure mentions, brief drawing descriptions, and named reference

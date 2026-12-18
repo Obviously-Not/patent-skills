@@ -12,7 +12,9 @@ must be completed when fields do not apply.
 Distinguish direct observations, user assertions, inferences, and proposed
 alternatives. Preserve a useful unknown rather than inventing a measurement,
 implementation, contributor, or filing event. Never state a measurement nobody
-made: write "not measured" and ask for it.
+made: write "not measured" and ask for it. Compute every total, difference and
+date with a script or calculator rather than in prose, and show its inputs. Refer
+to a person by name or as they unless a source gives their pronouns.
 
 Mark anything you add that the inputs do not show (a benefit, a use, an
 alternative, a broader wording, claim language) `[Suggested]` until the person
@@ -85,7 +87,9 @@ Record jurisdiction, authority type, effective date, procedural posture, and
 checked date when a legal source matters. Distinguish statutes, regulations,
 court holdings, agency decisions, office guidance, proposals, and commentary.
 Read the primary text and relevant limiting or subsequent authorities before
-applying a proposition. If access is unavailable, say which proposition remains
+applying a proposition. A rule or citation recalled rather than read in this
+session is unchecked: say so beside it, and treat the section you believe states
+it as a lead to confirm, not a citation. If access is unavailable, say which proposition remains
 unchecked and continue useful factual work. Do not fabricate citations or quotes.
 No live legal data is bundled; current fees, rules, and status require current
 sources. Detailed source pointers are in this package's resource index.

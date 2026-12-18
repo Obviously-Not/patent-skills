@@ -47,6 +47,7 @@ Do not force a complete form before providing value.
 2. Ask what starts the process, what data enters, what each part does, in what
    order, and what decisions or calculations occur. Follow a real example end to end.
 3. Explore failures, races, absent values, boundary conditions, state changes,
+   how long stored state stays valid and what ends or consumes it,
    and what happens when the system does not know an answer.
 4. Ask what was done before, what changed, what alternatives were tried, and
    what tradeoffs remain. Distinguish recollection from a searched comparison.
@@ -76,8 +77,8 @@ questions. Confirm factual corrections with the inventor instead of silently
 rewriting their account. Preserve unconfirmed answers explicitly.
 
 Example: if approval is mentioned but the payment-time check is not, ask whether
-the approved payee and amount are rechecked at execution. Do not add a hash,
-expiration interval, or atomic state transition without evidence.
+the approved payee and amount are rechecked at execution. Ask about a hash, an
+expiration interval or an atomic state transition; do not add one without evidence.
 
 Produce requested documents while preserving source notes. End with the most
 useful next preparation step. When asked, or when it helps, give your reading on patentability, inventorship, ownership, or whether to file, with what it rests on and which answers would change it. Do not substitute a disclaimer for the interview.

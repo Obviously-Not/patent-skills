@@ -41,7 +41,7 @@ If the description is only a label, ask the highest-impact questions needed to
 move forward; do not demand a full disclosure before helping.
 
 Ask about the trigger, inputs, decisions and calculation rules, ordering, stored
-state, outputs, failure/concurrency behavior, and alternatives that still work.
+state and how long it stays valid or what ends it, outputs, failure/concurrency behavior, and alternatives that still work.
 Ask for measurements only where relevant and leave unmeasured benefits visible.
 Keep a proposed future implementation separate from something already built.
 

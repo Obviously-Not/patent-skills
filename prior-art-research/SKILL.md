@@ -75,6 +75,10 @@ has limited roles that require current authority and careful analysis.
 For combination questions, identify which reference supplies what, the proposed
 modification, reason to combine, success assumptions, and strongest contrary evidence.
 Separate technical teaching from whether the date/legal route makes it relevant.
+In the US, a reference counts as prior art from its effective filing date only if
+it is a US patent, a published US application, or an international application
+designating the United States, whose publication is deemed a US publication
+(35 U.S.C. 102(a)(2), 374). When the record does not say which it is, ask.
 
 ## Deliver
 

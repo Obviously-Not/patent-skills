@@ -48,6 +48,9 @@ Read [the evidence guide](references/evidence.md).
    CIP, and RCE; the last is not a new application family member.
 2. Record term calculations as source-reported or explicitly computed with
    assumptions. Do not assume PTA and PTE receive the same legal treatment.
+   A request to reconsider the patent term adjustment shown on a patent is due
+   no later than two months from the grant date, extendable under 37 CFR 1.136(a)
+   (37 CFR 1.705(b)); compute that date from the grant date in the record.
 3. List terminal disclaimer instruments, referenced patents, dates, stated effects,
    and evidence of ownership/status changes. Keep absent and not supplied distinct.
 4. Identify related claim subject matter requiring comparison. A family relationship
