@@ -4,236 +4,197 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"testing"
 )
 
-// UPL terms that should never appear in skill descriptions
-var uplTerms = []string{
-	"patentable",
-	"non-obvious",
-	"prior art",
-	"file a patent",
-	"patent claims",
+// Every skill carries these shared blocks.
+var requiredBlocks = []string{"notice", "confidentiality", "suggested-text", "rules-worth-knowing"}
+
+var (
+	blockStart = regexp.MustCompile(`(?m)^<!-- shared:([a-z-]+) -->\n`)
+	semver     = regexp.MustCompile(`^\d+\.\d+\.\d+$`)
+)
+
+type skill struct {
+	name    string
+	path    string
+	content string
 }
 
-// TestSkillDescriptions_NoUPLTerms verifies skills don't use legal terminology
-func TestSkillDescriptions_NoUPLTerms(t *testing.T) {
-	// TR-1: Use ../ prefix since tests run from tests/ subdirectory
-	skills, err := filepath.Glob("../*/SKILL.md")
+func loadSkills(t *testing.T) []skill {
+	t.Helper()
+	paths, err := filepath.Glob("../*/SKILL.md")
 	if err != nil {
-		t.Fatalf("Failed to glob skills: %v", err)
+		t.Fatalf("glob skills: %v", err)
 	}
-
-	for _, skillPath := range skills {
-		content, err := os.ReadFile(skillPath)
+	if len(paths) == 0 {
+		t.Fatal("no skills found")
+	}
+	var out []skill
+	for _, p := range paths {
+		b, err := os.ReadFile(p)
 		if err != nil {
-			t.Errorf("Failed to read %s: %v", skillPath, err)
+			t.Fatalf("read %s: %v", p, err)
+		}
+		out = append(out, skill{name: filepath.Base(filepath.Dir(p)), path: p, content: string(b)})
+	}
+	return out
+}
+
+// frontmatter returns the key: value lines between the opening and closing ---.
+func frontmatter(content string) map[string]string {
+	fields := map[string]string{}
+	if !strings.HasPrefix(content, "---\n") {
+		return fields
+	}
+	end := strings.Index(content[4:], "\n---\n")
+	if end < 0 {
+		return fields
+	}
+	for _, line := range strings.Split(content[4:4+end], "\n") {
+		if k, v, ok := strings.Cut(line, ":"); ok && !strings.HasPrefix(line, " ") {
+			fields[strings.TrimSpace(k)] = strings.TrimSpace(v)
+		}
+	}
+	return fields
+}
+
+func TestSkillMD_Frontmatter(t *testing.T) {
+	for _, s := range loadSkills(t) {
+		t.Run(s.name, func(t *testing.T) {
+			fm := frontmatter(s.content)
+			for _, key := range []string{"name", "description", "version"} {
+				if fm[key] == "" {
+					t.Errorf("%s: frontmatter lacks %q", s.path, key)
+				}
+			}
+			if v := fm["version"]; v != "" && !semver.MatchString(v) {
+				t.Errorf("%s: version %q is not MAJOR.MINOR.PATCH", s.path, v)
+			}
+		})
+	}
+}
+
+func TestSkillMD_AgentIdentity(t *testing.T) {
+	for _, s := range loadSkills(t) {
+		t.Run(s.name, func(t *testing.T) {
+			for _, section := range []string{"## Agent Identity", "## When to Use"} {
+				if !strings.Contains(s.content, section) {
+					t.Errorf("%s: missing section %s", s.path, section)
+				}
+			}
+			for _, field := range []string{"Role", "Approach", "Boundaries", "Tone", "Safety"} {
+				if !strings.Contains(s.content, "**"+field+"**:") {
+					t.Errorf("%s: Agent Identity lacks **%s**:", s.path, field)
+				}
+			}
+		})
+	}
+}
+
+// sharedBlocks returns each block a skill carries, by name, and a problem for
+// each block whose closing marker is missing or which appears twice.
+func sharedBlocks(s skill) (map[string]string, []string) {
+	blocks := map[string]string{}
+	var problems []string
+	for _, m := range blockStart.FindAllStringSubmatchIndex(s.content, -1) {
+		name := s.content[m[2]:m[3]]
+		rest := s.content[m[1]:]
+		end := strings.Index(rest, "<!-- /shared:"+name+" -->")
+		if end < 0 {
+			problems = append(problems, s.path+": shared block "+name+" has no closing marker")
 			continue
 		}
+		if _, dup := blocks[name]; dup {
+			problems = append(problems, s.path+": shared block "+name+" appears twice")
+		}
+		blocks[name] = rest[:end]
+	}
+	return blocks, problems
+}
 
-		contentLower := strings.ToLower(string(content))
-		for _, term := range uplTerms {
-			if strings.Contains(contentLower, term) {
-				// Allow terms in "Never Use" sections
-				if !strings.Contains(contentLower, "never use") {
-					t.Errorf("%s contains UPL term: %q", skillPath, term)
+// TestSharedBlocks_Parity fails when a skill's copy of a shared block differs
+// from shared/<name>.md, names a block that does not exist, or lacks a block
+// every skill must carry.
+func TestSharedBlocks_Parity(t *testing.T) {
+	used := map[string]bool{}
+	for _, s := range loadSkills(t) {
+		t.Run(s.name, func(t *testing.T) {
+			blocks, problems := sharedBlocks(s)
+			for _, p := range problems {
+				t.Error(p)
+			}
+			for name, body := range blocks {
+				used[name] = true
+				want, err := os.ReadFile("../shared/" + name + ".md")
+				if err != nil {
+					t.Errorf("%s: shared block %q has no shared/%s.md", s.path, name, name)
+					continue
+				}
+				if body != string(want) {
+					t.Errorf("%s: shared block %q differs from shared/%s.md", s.path, name, name)
 				}
 			}
+			for _, name := range requiredBlocks {
+				if _, ok := blocks[name]; !ok {
+					t.Errorf("%s: lacks required shared block %q", s.path, name)
+				}
+			}
+		})
+	}
+	files, _ := filepath.Glob("../shared/*.md")
+	var unused []string
+	for _, f := range files {
+		name := strings.TrimSuffix(filepath.Base(f), ".md")
+		if name != "README" && !used[name] {
+			unused = append(unused, name)
 		}
+	}
+	sort.Strings(unused)
+	if len(unused) > 0 {
+		t.Errorf("shared blocks no skill carries: %v", unused)
 	}
 }
 
-// TR-5: PBD skills require 6-field Agent Identity pattern
-var pbdSkills = map[string]bool{
-	"pbe-extractor": true, "essence-distiller": true,
-	"principle-comparator": true, "pattern-finder": true,
-	"principle-synthesizer": true, "core-refinery": true,
-	"golden-master": true,
-}
-
-// TestSkillMD_AgentIdentityPattern verifies Agent Identity section exists
-// TR-5: PBD skills get 6-field check, patent skills get 4-field check
-func TestSkillMD_AgentIdentityPattern(t *testing.T) {
-	skills, err := filepath.Glob("../*/SKILL.md")
+// TestSharedBlocks_ParitySeesADifference is the positive control: the parity
+// check must report a block changed by one character.
+func TestSharedBlocks_ParitySeesADifference(t *testing.T) {
+	want, err := os.ReadFile("../shared/notice.md")
 	if err != nil {
-		t.Fatalf("Failed to glob skills: %v", err)
+		t.Fatal(err)
 	}
-
-	baseFields := []string{"Role", "Approach", "Boundaries", "Tone"}
-	pbdFields := []string{"Role", "Understands", "Approach", "Boundaries", "Tone", "Opening Pattern"}
-
-	for _, skillPath := range skills {
-		skillName := filepath.Base(filepath.Dir(skillPath))
-		t.Run(skillName, func(t *testing.T) {
-			content, err := os.ReadFile(skillPath)
-			if err != nil {
-				t.Fatalf("Failed to read %s: %v", skillPath, err)
-			}
-			contentStr := string(content)
-
-			if !strings.Contains(contentStr, "## Agent Identity") {
-				t.Errorf("%s missing Agent Identity section", skillPath)
-				return
-			}
-
-			// TR-5: Use 6-field pattern for PBD skills
-			requiredFields := baseFields
-			if pbdSkills[skillName] {
-				requiredFields = pbdFields
-			}
-
-			for _, field := range requiredFields {
-				pattern := regexp.MustCompile(`\*\*` + field + `\*\*:`)
-				if !pattern.MatchString(contentStr) {
-					t.Errorf("%s missing Agent Identity field: %s", skillPath, field)
-				}
-			}
-		})
+	planted := skill{name: "planted", path: "planted", content: "<!-- shared:notice -->\n" + string(want) + "x<!-- /shared:notice -->"}
+	blocks, _ := sharedBlocks(planted)
+	if blocks["notice"] == string(want) {
+		t.Fatal("a block with one added character read as equal to shared/notice.md")
 	}
 }
 
-// TestSkillMD_RequiredSections verifies required sections exist
-// TR-6: Include "## Required Disclaimer" in required sections
-func TestSkillMD_RequiredSections(t *testing.T) {
-	skills, err := filepath.Glob("../*/SKILL.md")
-	if err != nil {
-		t.Fatalf("Failed to glob skills: %v", err)
+// TestRelatedSkills_Exist fails when a skill names, in its Related Skills
+// section, a skill this repository does not have.
+func TestRelatedSkills_Exist(t *testing.T) {
+	skills := loadSkills(t)
+	have := map[string]bool{}
+	for _, s := range skills {
+		have[s.name] = true
 	}
-
-	// TR-6: Added "## Required Disclaimer"
-	requiredSections := []string{
-		"## Agent Identity",
-		"## When to Use",
-		"## Required Disclaimer",
-	}
-
-	for _, skillPath := range skills {
-		skillName := filepath.Base(filepath.Dir(skillPath))
-		t.Run(skillName, func(t *testing.T) {
-			content, err := os.ReadFile(skillPath)
-			if err != nil {
-				t.Fatalf("Failed to read %s: %v", skillPath, err)
-			}
-
-			for _, section := range requiredSections {
-				if !strings.Contains(string(content), section) {
-					t.Errorf("%s missing section: %s", skillPath, section)
-				}
-			}
-		})
-	}
-}
-
-// TR-3: Voice pairs should have matching methodology sections
-func TestSkillMD_VoicePairConsistency(t *testing.T) {
-	voicePairs := []struct {
-		technical      string
-		conversational string
-	}{
-		{"pbe-extractor", "essence-distiller"},
-		{"principle-comparator", "pattern-finder"},
-		{"principle-synthesizer", "core-refinery"},
-	}
-
-	for _, pair := range voicePairs {
-		t.Run(pair.technical+"_"+pair.conversational, func(t *testing.T) {
-			convContent, err := os.ReadFile("../" + pair.conversational + "/SKILL.md")
-			if err != nil {
-				t.Skipf("SKILL.md not found for %s", pair.conversational)
-				return
-			}
-
-			// Conversational skills should document voice differences
-			if !strings.Contains(string(convContent), "Voice Differences") {
-				t.Errorf("conversational skill %s should document voice differences from %s",
-					pair.conversational, pair.technical)
-			}
-		})
-	}
-}
-
-// TR-4: Verify checksum normalization for golden-master skill
-func TestGoldenMaster_ChecksumNormalization(t *testing.T) {
-	testCases := []struct {
-		name     string
-		input    string
-		expected string
-	}{
-		{
-			name:     "CRLF to LF conversion",
-			input:    "line1\r\nline2\r\n",
-			expected: "line1\nline2\n",
-		},
-		{
-			name:     "trailing whitespace trimmed",
-			input:    "line1   \nline2\t\n",
-			expected: "line1\nline2\n",
-		},
-		{
-			name:     "golden-master metadata stripped",
-			input:    "# Title\n<!-- golden-master:source checksum:abc123 -->\nContent here",
-			expected: "# Title\n\nContent here",
-		},
-		{
-			name:     "golden-master derived metadata stripped",
-			input:    "<!-- golden-master:derived source:file.md source_checksum:abc123 derived_at:2026-02-04 -->\nContent",
-			expected: "\nContent",
-		},
-		{
-			name:     "combined normalization",
-			input:    "# Doc\r\n<!-- golden-master:source checksum:xyz789 -->  \r\nBody text   \r\n",
-			expected: "# Doc\n\nBody text\n",
-		},
-	}
-
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			result := normalizeForChecksum(tc.input)
-			if result != tc.expected {
-				t.Errorf("normalizeForChecksum() mismatch\ninput:    %q\nexpected: %q\ngot:      %q",
-					tc.input, tc.expected, result)
-			}
-		})
-	}
-}
-
-// normalizeForChecksum applies normalization rules from golden-master/SKILL.md
-func normalizeForChecksum(content string) string {
-	// Step 1: CRLF -> LF
-	content = strings.ReplaceAll(content, "\r\n", "\n")
-	content = strings.ReplaceAll(content, "\r", "\n")
-
-	// Step 2: Strip golden-master metadata comments
-	for {
-		start := strings.Index(content, "<!--")
-		if start == -1 {
-			break
-		}
-		afterStart := content[start:]
-		checkLen := len(afterStart)
-		if checkLen > 50 {
-			checkLen = 50
-		}
-		if !strings.Contains(afterStart[:checkLen], "golden-master:") {
-			end := strings.Index(afterStart[4:], "-->")
-			if end == -1 {
-				break
-			}
-			content = content[:start] + content[start+4+end+3:]
+	name := regexp.MustCompile(`\*\*([a-z]+(?:-[a-z]+)+)\*\*`)
+	for _, s := range skills {
+		i := strings.Index(s.content, "## Related Skills")
+		if i < 0 {
+			t.Errorf("%s: missing ## Related Skills", s.path)
 			continue
 		}
-		end := strings.Index(afterStart, "-->")
-		if end == -1 {
-			break
+		section := s.content[i:]
+		if j := strings.Index(section[3:], "\n## "); j >= 0 {
+			section = section[:j+3]
 		}
-		content = content[:start] + content[start+end+3:]
+		for _, m := range name.FindAllStringSubmatch(section, -1) {
+			if !have[m[1]] {
+				t.Errorf("%s: Related Skills names %q, which does not exist", s.path, m[1])
+			}
+		}
 	}
-
-	// Step 3: Trim trailing whitespace from each line
-	lines := strings.Split(content, "\n")
-	for i, line := range lines {
-		lines[i] = strings.TrimRight(line, " \t")
-	}
-	return strings.Join(lines, "\n")
 }
