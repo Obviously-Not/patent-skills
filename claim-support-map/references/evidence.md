@@ -56,12 +56,16 @@ python3 scripts/evidence.py verify ledger.json
 ```
 
 Paths in a ledger resolve relative to that ledger; `manifest` records each path
-as you gave it, so run it from the ledger's folder. A ledger can name any file
+as you gave it, so give paths as the ledger will see them. To verify without
+writing any file, pass `-` in place of the ledger and send the ledger on standard
+input (`python3 scripts/evidence.py verify - <<'EOF'` ... `EOF`); its paths then
+resolve from the current folder. A ledger can name any file
 the user can read, so check a ledger you did not write before verifying it. Quotes are matched with only
 whitespace normalized, preserving words, numbers, case, and punctuation. Supply
 line bounds to check the cited region, and a hash to detect changed source text.
 Extract a PDF to a documented text representation before using this helper.
-Page numbers alone cannot be checked by a text-file helper. An ellipsis is not
+Page numbers alone cannot be checked by a text-file helper; with both line
+bounds, a page or paragraph key is kept as a note and the lines are checked. An ellipsis is not
 silently treated as omitted text; quote separate exact passages instead.
 Helper exits: 0 if all supplied quotations match, 1 for findings needing review,
 2 for invalid input. This is text verification, not a semantic evaluator.

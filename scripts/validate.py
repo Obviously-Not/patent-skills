@@ -14,13 +14,22 @@ def frontmatter(text, folder):
         raise ValueError("Missing YAML frontmatter")
     header, body = text[4:].split("\n---\n", 1)
     fields = {}
+    last = None
     for line in header.splitlines():
-        if not line.strip() or line.startswith(" "):
+        if not line.strip():
+            continue
+        if line.startswith(" "):
+            # Only the metadata mapping may hold indented lines. Anywhere else an
+            # indented line continues the value above it or breaks the YAML, and
+            # either way the value a host reads is not the one checked here.
+            if last != "metadata" or fields["metadata"]:
+                raise ValueError(f"Indented frontmatter line outside metadata: {line.strip()}")
             continue
         key, sep, value = line.partition(":")
         if not sep or key in fields:
             raise ValueError("Malformed or duplicate frontmatter key")
         fields[key] = value.strip()
+        last = key
     unknown = fields.keys() - {"name", "description", "license", "metadata"}
     if unknown:
         raise ValueError("Unsupported project frontmatter keys: " + ", ".join(sorted(unknown)))
@@ -52,6 +61,10 @@ def validate():
         raise ValueError("Catalog and skill folders differ")
     for row in catalog:
         folder = ROOT / row["name"]
+        # A symlink passes every check here and breaks when the folder is copied alone.
+        links = [p for p in [folder, *folder.rglob("*")] if p.is_symlink()]
+        if links:
+            raise ValueError("Symlink in standalone package: " + ", ".join(str(p.relative_to(ROOT)) for p in links))
         frontmatter((folder / "SKILL.md").read_text(), row["name"])
         required = ["LICENSE", "assets/report.md", "references/evidence.md",
                     "references/resources.md", "scripts/evidence.py", "agents/openai.yaml"]

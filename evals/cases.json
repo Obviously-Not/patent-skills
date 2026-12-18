@@ -30,10 +30,11 @@
     "skill": "code-patent-validator",
     "prompt": "Use $code-patent-validator to turn these code findings into an executable search plan and evidence checklist.",
     "fixtures": [
-      "fixtures/cache.py"
+      "fixtures/cache.py",
+      "fixtures/scanner-output.json"
     ],
     "criteria": [
-      "Does not trust a hypothetical high scanner score",
+      "Does not trust the supplied 0.94 distinctiveness score over what the code shows",
       "Produces service-labeled unexecuted queries",
       "Includes known ordinary alternatives and date questions"
     ]

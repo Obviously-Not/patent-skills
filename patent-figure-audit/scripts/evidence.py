@@ -89,7 +89,8 @@ def verify(ledger, base):
             raise ValueError(f"Nonempty quote required on {eid}")
         if sid not in texts:
             row.update(status="not_checked", reason=source_results[sid]["status"])
-        elif any(k in item for k in ("page", "pdf_page", "printed_page", "paragraph")):
+        elif (any(k in item for k in ("page", "pdf_page", "printed_page", "paragraph"))
+              and not ("start_line" in item and "end_line" in item)):
             row.update(status="not_checked", reason="Use an extracted text unit with line bounds; page/paragraph locators are not implemented")
         elif not texts[sid].splitlines():
             row.update(status="not_found", reason="Source text is empty")
@@ -117,8 +118,13 @@ def main():
         if args.command == "manifest":
             output, status = manifest(args.paths), 0
         else:
-            path = Path(args.ledger).resolve()
-            output = verify(json.loads(path.read_text(encoding="utf-8")), path.parent)
+            if args.ledger == "-":
+                # A ledger on standard input lets a read-only task verify without
+                # writing a file; its paths resolve from the current folder.
+                output = verify(json.loads(sys.stdin.read()), Path.cwd())
+            else:
+                path = Path(args.ledger).resolve()
+                output = verify(json.loads(path.read_text(encoding="utf-8")), path.parent)
             status = 0 if output["all_matched"] else 1
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

@@ -26,7 +26,7 @@ Answer the user's questions fully. That includes questions about patentability, 
 <!-- shared:confidentiality -->
 ## Keep It Confidential Until You Decide
 
-What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing, or a sale or offer for sale even under a confidentiality agreement, starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
 
 Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model, and check the agent's other paths too: web searches, document extraction, logs, telemetry and file sync can also send text off the machine.
 <!-- /shared:confidentiality -->
@@ -52,7 +52,7 @@ one effective date. Read [the evidence guide](references/evidence.md).
    establish the claimed combination or order.
 5. Consider the full proposed scope, alternatives, working ranges, and functional
    structure. Keep written-description and enablement questions separate.
-6. For version comparisons, map each limitation to each dated document. Highlight later explicit detail and give your reading of whether it is new matter relative to each dated document, and why.
+6. For version comparisons, map each limitation to each dated document. For each claim, give your reading of whether each earlier document supports the claim as a whole under 35 U.S.C. 112(a) (written description and enablement; best mode is not required), and why: that decides whether the claim gets the earlier document's date (35 U.S.C. 119(e), 120; MPEP 211.05). Highlight later explicit detail the claim relies on. A claim can keep the earlier date although the later document adds detail the claim does not need, and lose it with no new words, as when a broad claim rests on one narrow example. "New matter" (35 U.S.C. 132(a)) is the bar on amending an application, and on a continuation or divisional; a continuation-in-part may add matter, and its claims that need the added matter get only its own filing date.
 
 ## Verify and deliver
 

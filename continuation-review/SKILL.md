@@ -27,7 +27,7 @@ Answer the user's questions fully. That includes questions about patentability, 
 <!-- shared:confidentiality -->
 ## Keep It Confidential Until You Decide
 
-What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing, or a sale or offer for sale even under a confidentiality agreement, starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
 
 Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model, and check the agent's other paths too: web searches, document extraction, logs, telemetry and file sync can also send text off the machine.
 <!-- /shared:confidentiality -->
@@ -57,7 +57,7 @@ primary sources when they matter. Use [the evidence guide](references/evidence.m
    possible design-arounds as supplied facts or explicit hypotheses. Keep the
    disclosure ceiling visible even when a later product suggests a useful target.
 6. Route family-term, disclaimer, and double-patenting questions to a sourced
-   chronology. Assess terminal-disclaimer need claim by claim from the double-patenting comparison, with its common-ownership and enforceability consequences, and give your recommendation with that basis. Do not treat an RCE as a new family application.
+   chronology. Compare claims one by one to find which claims, if any, conflict with which reference patent. A terminal disclaimer cannot be limited to those claims: it is filed for the application against each named reference and binds the whole patent's term, and makes the patent enforceable only while it is commonly owned with the reference (37 CFR 1.321(b)-(c)). The alternative is to amend or cancel the conflicting claims. Give your recommendation with that basis. Do not treat an RCE as a new family application.
 
 ## Draft and deliver
 

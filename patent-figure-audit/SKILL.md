@@ -26,7 +26,7 @@ Answer the user's questions fully. That includes questions about patentability, 
 <!-- shared:confidentiality -->
 ## Keep It Confidential Until You Decide
 
-What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing, or a sale or offer for sale even under a confidentiality agreement, starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
 
 Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model, and check the agent's other paths too: web searches, document extraction, logs, telemetry and file sync can also send text off the machine.
 <!-- /shared:confidentiality -->
@@ -43,7 +43,12 @@ Read [the evidence guide](references/evidence.md).
 
 1. Identify figure labels such as FIG. 2A separately from reference characters
    such as 102a. Preserve case and suffixes. Do not infer a missing numeral from
-   neighboring labels or treat a numbering gap as an error by itself.
+   neighboring labels. Figure views must be numbered consecutively from 1, partial
+   views of one view share its number with capital-letter suffixes, and a single
+   view is not numbered (37 CFR 1.84(u)(1)), so report a gap in the figure
+   sequence or a numbered single view. A gap in reference characters is not an
+   error by itself: they need only be used consistently and match the description
+   (37 CFR 1.84(p)(4)-(5)).
 2. Build a per-sheet, per-figure label inventory. Record each observed character,
    locator, apparent component, and uncertainty. Treat illegible as unreadable.
 3. Extract figure mentions, brief drawing descriptions, and named reference

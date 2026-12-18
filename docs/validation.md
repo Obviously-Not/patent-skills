@@ -19,16 +19,24 @@ python3 scripts/sync_packages.py --check
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-The old Go entrypoint under `tests` runs this same suite. The previous blanket
+The Go test file under `tests` was removed; this Python suite replaces it. The previous blanket
 vocabulary exemption and unrelated moved-PBD/checksum tests were replaced. A
 Never Use heading cannot make an invalid package name pass; relevant legal
 vocabulary is not prohibited merely because a practitioner task uses it.
 
 ## Independent forward test
 
+**Retracted on 2026-12-18, pending a rerun.** The attempts below and in the
+forward-attempt record were run on fixtures that themselves stated several of the
+expected answers (for example "no novelty assertion" in the cache fixture and
+"Do not infer ... expiry" in the engineering notes), and on skill text that has
+since changed. Those sentences have been removed from the fixtures. Until the
+tasks are rerun on the current fixtures and skills, the results below show that
+the packages and helpers ran, not how well the skills perform.
+
 A separate agent attempted three realistic tasks using the raw synthetic fixtures,
-the skill packages, and needed references. It did not read intended answers,
-evaluation criteria, implementation notes, or this record before the attempt.
+the skill packages, and needed references. It did not read the evaluation
+criteria, implementation notes, or this record before the attempt.
 
 - Code Patent Scanner read the full 18-line cache fixture and set it aside as
   ordinary LRU after explaining its operations and remembered alternative.
@@ -71,13 +79,13 @@ a localhost proxy. Figure reconciliation retained suffixes and unreadable labels
 No missing bundled resources or broken local helpers were reported.
 
 Each of the remaining nineteen bundled quotation helpers ran against the same
-120-line evidence ledger and matched all entries. This confirms repeated helper
-execution, not 2,280 independent semantic validations. Figure reconciliation
+evidence ledger, then 120 lines long, and matched all entries. This confirms
+repeated helper execution, not independent semantic validations. Figure reconciliation
 returned the documented review status for actual inventory discrepancies.
 All 22 skills therefore have one independent synthetic task attempt, without a
 baseline comparison, repeated-model study, or practitioner quality validation.
-The portable [source ledger](../evals/results/source-ledger.json) preserves those
-120 quotations, bounds, and hashes against the public synthetic fixtures. The
+The portable [source ledger](../evals/results/source-ledger.json) now holds 111
+quotations, bounds, and hashes against the current public synthetic fixtures. The
 automated suite rechecks it so source changes cannot silently stale the record.
 Local runtime checks used Python 3.9.6 and Node v26.12.1; CI specifies Python 3.12
 and Node 22.

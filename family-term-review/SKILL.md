@@ -27,7 +27,7 @@ Answer the user's questions fully. That includes questions about patentability, 
 <!-- shared:confidentiality -->
 ## Keep It Confidential Until You Decide
 
-What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
+What this skill produces may describe an idea that is not filed yet. Keep it between you, the people working on it with you, and your patent practitioner until you have decided what to file. A public post, talk, demo or open-source release before filing, or a sale or offer for sale even under a confidentiality agreement, starts the US one-year clock. In many other countries it can end the chance of a patent (see [Rules Worth Knowing](references/rules.md)). This skill never suggests sharing its findings publicly.
 
 Your agent's model provider sees what the agent reads, as with any agent task. For material that must stay on your computer, run the agent with a local model, and check the agent's other paths too: web searches, document extraction, logs, telemetry and file sync can also send text off the machine.
 <!-- /shared:confidentiality -->
@@ -56,7 +56,7 @@ Read [the evidence guide](references/evidence.md).
    Allergan, and Ex parte Baurin (Appeals Review Panel, precedential, August 6, 2026; it binds examiners, not courts) where applicable. Check subsequent
    history and current guidance before applying a configuration-specific proposition.
 6. Highlight filing/issue/expiration ordering, unsupported links, and questions that
-   need urgent practitioner review. Assess disclaimer need claim by claim and give your recommendation with its basis, rather than one disclaimer across the family. Do not assume a remedy remains available after a particular event.
+   need urgent practitioner review. Find claim by claim which claims, if any, conflict with which reference patent; a terminal disclaimer is then filed per application against each named reference and binds that whole patent's term and its common-ownership enforceability (37 CFR 1.321(b)-(c)), so weigh it against amending or cancelling the conflicting claims, and give your recommendation with its basis rather than one disclaimer across the family. Do not assume a remedy remains available after a particular event.
 
 ## Deliver
 

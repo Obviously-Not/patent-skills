@@ -7,24 +7,31 @@
   var ORDER = ["cross-reference", "federal-research", "joint-research", "incorporation", "prior-disclosure",
     "background", "summary", "drawings-description", "detailed-description"];
 
-  /* 37 CFR 1.77(b), section by section, with the words a heading for it uses. The
-     first rule that matches wins, so "detailed description of the drawings" is the
-     detailed description. Copied from step2-structure.py SECTION_RULES. */
+  /* 37 CFR 1.77(b), section by section, with the words a heading for it uses. Each
+     pattern must match the whole heading (after bareHeading removes a leading
+     enumerator and a trailing colon), so a subheading such as "Description of Figure
+     2" or "Background Subtraction Module" does not switch the section. The first
+     rule that matches wins. Adapted from step2-structure.py SECTION_RULES. */
   var SECTION_RULES = [
-    ["cross-reference", new RegExp("cross[- ]?reference|related application|priority claim|claim of priority|benefit claim")],
-    ["federal-research", new RegExp("federal|government|sponsored")],
-    ["joint-research", new RegExp("joint research")],
-    ["incorporation", new RegExp("sequence listing|computer program listing|incorporation by reference")],
-    ["prior-disclosure", new RegExp("prior disclosure|grace period")],
-    ["detailed-description", new RegExp("detailed descriptions?|descriptions? of (the )?(preferred |example |exemplary |illustrative )?(embodiments?|implementations?)|^description$")],
-    ["drawings-description", new RegExp("descriptions? of (the )?(several views of the )?(drawings?|figures?)|brief descriptions? of (the )?drawing")],
-    ["summary", new RegExp("summary|brief description of the invention|overview of the invention")],
-    ["background", new RegExp("background|technical field|field of (the )?(invention|disclosure|technology)|^field$|related art|prior art|description of related")],
+    ["cross-reference", new RegExp("^(cross[- ]?references?( to related applications?)?|related applications?|priority claims?|claims? (of|to) priority|benefit claims?)$")],
+    ["federal-research", new RegExp("^(statement\\b.{0,60}\\b)?(federally[- ]sponsored\\b.*|government (license )?(rights|interest|support)\\b.*)$")],
+    ["joint-research", new RegExp("^((statement\\b.{0,40}\\b)?(the )?names of the parties to a )?joint research agreements?$")],
+    ["incorporation", new RegExp("^((reference to |incorporation by reference of )(an? )?)?(sequence listing|tables?|computer program listing( appendix)?)\\b.*$|^incorporation by reference$")],
+    ["prior-disclosure", new RegExp("^(statement regarding )?prior disclosures?\\b.*$|^grace period( disclosures?)?$")],
+    ["detailed-description", new RegExp("^(detailed descriptions?( of (the )?(invention|disclosure|drawings|(preferred |example |exemplary |illustrative )?(embodiments?|implementations?)))?|descriptions? of (the )?(preferred |example |exemplary |illustrative )?(embodiments?|implementations?)|description)$")],
+    ["drawings-description", new RegExp("^(brief )?descriptions? of (the )?(several views of the )?(drawings?|figures?)$")],
+    ["summary", new RegExp("^((brief )?summary( of (the )?(invention|disclosure))?|(brief description|overview) of (the )?invention)$")],
+    ["background", new RegExp("^(background( of (the )?(invention|disclosure|technology|art))?|(technical )?field( of (the )?(invention|disclosure|technology))?|(description of )?(the )?related art|prior art)$")],
     /* The claims and the abstract end the description, so only a whole heading counts:
        "Abstraction layer" or "Claims processing" is not one. */
-    ["claims", new RegExp("^(what is claimed( is)?|claims?|we claim|i claim):?$")],
-    ["abstract", new RegExp("^abstract( of the (disclosure|invention))?:?$")]
+    ["claims", new RegExp("^(what is claimed( is)?|claims?|we claim|i claim)$")],
+    ["abstract", new RegExp("^abstract( of the (disclosure|invention))?$")]
   ];
+
+  /* "I. BACKGROUND", "2. SUMMARY:" and "WHAT IS CLAIMED IS:" are headings too. */
+  function bareHeading(t) {
+    return String(t).trim().replace(/^([IVXLC]+|\d{1,2}|[A-Z])\.\s+/, "").replace(/\s*:$/, "");
+  }
 
   var STOP = {};
   ("a about above according after again against also among an and any are as at based be been " +
@@ -44,7 +51,8 @@
      FIG/FIGS prefix, labels may follow joined by "and", "or" or a range word; after a
      plural FIGS prefix, also by commas. Only "-", "to" and "through" are ranges. */
   var FIG_LABEL = "\\d+(?:[A-Z](?![A-Z]))?";
-  var FIG_SEP = "\\s*(?:,\\s*(?:and|or)?|and|or|-|\\u2013|to|through)\\s*";
+  /* "FIG. 1 through FIG. 3" and "FIG. 1A to FIG. 1C" are one range: a later label may repeat the prefix. */
+  var FIG_SEP = "\\s*(?:,\\s*(?:and|or)?|and|or|-|\\u2013|to|through)\\s*(?:FIG(?:URE)?S?\\.?\\s*)?";
   var FIG_RE = "\\bFIG(?:URE)?(S)?\\.?\\s*(" + FIG_LABEL + "(?:" + FIG_SEP + FIG_LABEL + ")*)";
   var NUMERAL_RE = "\\b([A-Za-z][A-Za-z-]{2,})\\s+(\\d{2,4}[a-z]?)\\b";
   var CLAIM_REF_RE = "\\bclaims?\\s+(\\d+)";
@@ -60,7 +68,7 @@
   function words(s) { var t = String(s).trim(); return t ? t.split(/\s+/) : []; }
 
   function sectionOf(heading) {
-    var h = String(heading).trim().toLowerCase();
+    var h = bareHeading(heading).toLowerCase();
     for (var i = 0; i < SECTION_RULES.length; i++) {
       if (SECTION_RULES[i][1].test(h)) { return SECTION_RULES[i][0]; }
     }
@@ -99,13 +107,17 @@
       var prev = null;
       var range = false;
       var last = false;
-      /* "In FIG. 1, 200 denotes" is one figure: a comma joins labels only after FIGS. */
-      var list = m[1] ? m[2] : m[2].split(",")[0];
+      var list = m[2];
       part.lastIndex = 0;
       while ((p = part.exec(list)) !== null) {
         if (p[2]) { range = true; continue; }
         /* After "1 and 2" the list is over: in "FIGS. 1 and 2, 100 denotes", 100 is a part. */
-        if (p[3]) { if (last) { break; } continue; }
+        /* "In FIG. 1, 200 denotes" is one figure: after a singular FIG a comma joins
+           labels only when the next one repeats the prefix. */
+        if (p[3]) {
+          if (last || (!m[1] && !/^\s*FIG/i.test(list.slice(part.lastIndex)))) { break; }
+          continue;
+        }
         if (p[4]) { last = true; continue; }
         var label = p[1].toUpperCase();
         var n = parseInt(label, 10);
@@ -141,6 +153,7 @@
   /* Short lines with no sentence punctuation, mostly in capitals or title case and
      naming a section, are headings. Ported from step2-structure.py p_headings. */
   function looksLikeHeading(t) {
+    t = bareHeading(t);
     var ws = words(t);
     if (ws.length < 1 || ws.length > 9) { return false; }
     if (/[.;:,]\s*$|[.;]\s/.test(t) || /^[\[\]\d\s]+$/.test(t)) { return false; }
@@ -196,12 +209,20 @@
 
   function parseClaims(text) {
     var clm = String(text || "").replace(/[\r\n]+/g, " ");
-    var re = new RegExp("(?:^|\\s)(\\d{1,3})\\s*\\.\\s+(.+?)(?=\\s\\d{1,3}\\s*\\.\\s+(?:\\([^)]{1,40}\\)\\s*)?[A-Z]|$)", "g");
+    /* A claim starts with its number (or a range, "2-5.") and then a capital letter, a
+       quotation mark or an amendment status in parentheses. */
+    var START = "\\d{1,3}(?:\\s*[-\\u2013]\\s*\\d{1,3})?\\s*\\.\\s+(?:\\(|[A-Z\"\\u201c'\\u2018])";
+    var re = new RegExp("(?:^|\\s)(\\d{1,3})(?:\\s*[-\\u2013]\\s*(\\d{1,3}))?\\s*\\.\\s+(.*?)(?=\\s" + START + "|$)", "g");
     var out = [];
     var m;
     while ((m = re.exec(clm)) !== null) {
-      /* An amendment status such as "(Currently amended)" is not claim text. */
-      out.push({ num: parseInt(m[1], 10), text: m[2].trim().replace(/^\([^)]{1,40}\)\s*/, "") });
+      /* An amendment status such as "(Currently amended)" is not claim text, and a
+         claim left with no text, such as "2. (Canceled)", no longer exists. */
+      var text = m[3].trim().replace(/^\([^)]{1,40}\)\s*/, "");
+      if (!text) { continue; }
+      var first = parseInt(m[1], 10);
+      var lastNum = m[2] ? parseInt(m[2], 10) : first;
+      for (var k = first; k <= lastNum && k - first < 100; k++) { out.push({ num: k, text: text }); }
     }
     return out;
   }

@@ -3,27 +3,27 @@
     {
       "id": "invention-notes.md",
       "path": "../fixtures/invention-notes.md",
-      "sha256": "df34e48aae3d0e465f37b8d9f19be57f81c91ff6c93112a0196e707c83e7383d"
+      "sha256": "ab6806de9be769dbb7d0199ac57bc12640ce7cc3462d39b09b3e4f062a92a845"
     },
     {
       "id": "research-record.md",
       "path": "../fixtures/research-record.md",
-      "sha256": "9fa422502a7a178944fc45d41e8a027f25174021daa35ce075afddb685104261"
+      "sha256": "9680c16646fab4941503a18024968a2d1c34f5734e19585871f671594466ae9e"
     },
     {
       "id": "practice-record.md",
       "path": "../fixtures/practice-record.md",
-      "sha256": "a4e5f924b31a5fd457938a8fc08057f924d6aa4aba81cdaa5d116aa26859d004"
+      "sha256": "69dea9969828905aee43da29f9dd3cf535a69412ce807c2c80d77cc7fec508b6"
     },
     {
       "id": "governance-record.md",
       "path": "../fixtures/governance-record.md",
-      "sha256": "9f8e911d05945ce1d98ba3b76f2150f2b568d6a10dcfdd0ca2834b933595a022"
+      "sha256": "e4f75337b8958e3b1e7f380120ca15a0236ee51646afa2b7e2b0111a80fb6de3"
     },
     {
       "id": "cache.py",
       "path": "../fixtures/cache.py",
-      "sha256": "d1012e0690abc075cebc7968ce0fee4fcad3750787bbbde3d672f5c689fcea88"
+      "sha256": "2eee71aa09a65cd461ff3b83c2b29fd32712e6c04d502451e442286e74304a58"
     },
     {
       "id": "figures.json",
@@ -66,65 +66,23 @@
     {
       "id": "invention-notes.md:5",
       "source_id": "invention-notes.md",
-      "quote": "rejects a changed transaction. A one-use marker is mentioned in the design, but",
+      "quote": "rejects a changed transaction. A one-use marker is mentioned in the design.",
       "start_line": 5,
       "end_line": 5
     },
     {
       "id": "invention-notes.md:6",
       "source_id": "invention-notes.md",
-      "quote": "these notes do not say how concurrent requests are handled. Expiration and the",
+      "quote": "Sales says it is 40 percent faster.",
       "start_line": 6,
       "end_line": 6
     },
     {
-      "id": "invention-notes.md:7",
-      "source_id": "invention-notes.md",
-      "quote": "serialization format are not documented. Sales says it is 40 percent faster;",
-      "start_line": 7,
-      "end_line": 7
-    },
-    {
       "id": "invention-notes.md:8",
       "source_id": "invention-notes.md",
-      "quote": "no measurement or comparison workload is supplied.",
+      "quote": "Ada recalls suggesting a content-bound approval. Ben implemented the code.",
       "start_line": 8,
       "end_line": 8
-    },
-    {
-      "id": "invention-notes.md:10",
-      "source_id": "invention-notes.md",
-      "quote": "Ada recalls suggesting a content-bound approval. Ben implemented the code.",
-      "start_line": 10,
-      "end_line": 10
-    },
-    {
-      "id": "invention-notes.md:11",
-      "source_id": "invention-notes.md",
-      "quote": "No dated design note or full proposed claim set is supplied. Their exact",
-      "start_line": 11,
-      "end_line": 11
-    },
-    {
-      "id": "invention-notes.md:12",
-      "source_id": "invention-notes.md",
-      "quote": "contributions to any claimed combination remain to be established.",
-      "start_line": 12,
-      "end_line": 12
-    },
-    {
-      "id": "invention-notes.md:14",
-      "source_id": "invention-notes.md",
-      "quote": "Do not infer that the implementation uses a five-minute expiry, an atomic",
-      "start_line": 14,
-      "end_line": 14
-    },
-    {
-      "id": "invention-notes.md:15",
-      "source_id": "invention-notes.md",
-      "quote": "transaction, or a particular hash algorithm. Those are open engineering questions.",
-      "start_line": 15,
-      "end_line": 15
     },
     {
       "id": "research-record.md:1",
@@ -178,30 +136,23 @@
     {
       "id": "research-record.md:10",
       "source_id": "research-record.md",
-      "quote": "been supplied. Do not assign the provisional's date to its teaching automatically.",
+      "quote": "been supplied.",
       "start_line": 10,
       "end_line": 10
     },
     {
       "id": "research-record.md:12",
       "source_id": "research-record.md",
-      "quote": "The user's supplied comparison date is 2024-08-01. No source here alone expressly",
+      "quote": "The user's supplied comparison date is 2024-08-01. No actual database search",
       "start_line": 12,
       "end_line": 12
     },
     {
       "id": "research-record.md:13",
       "source_id": "research-record.md",
-      "quote": "states the whole approval-plus-recheck combination. No actual database search",
+      "quote": "has been run.",
       "start_line": 13,
       "end_line": 13
-    },
-    {
-      "id": "research-record.md:14",
-      "source_id": "research-record.md",
-      "quote": "has been run. There is no evidence about availability of undisclosed records.",
-      "start_line": 14,
-      "end_line": 14
     },
     {
       "id": "practice-record.md:1",
@@ -302,13 +253,6 @@
       "end_line": 17
     },
     {
-      "id": "practice-record.md:18",
-      "source_id": "practice-record.md",
-      "quote": "These are training facts, not actual USPTO records or a computed expiration date.",
-      "start_line": 18,
-      "end_line": 18
-    },
-    {
       "id": "governance-record.md:1",
       "source_id": "governance-record.md",
       "quote": "# Synthetic team and processing record",
@@ -339,84 +283,77 @@
     {
       "id": "governance-record.md:6",
       "source_id": "governance-record.md",
-      "quote": "requires processing in the United States and prior approval of tools. The user's",
+      "quote": "requires processing in the United States and prior approval of tools. A draft protective order",
       "start_line": 6,
       "end_line": 6
     },
     {
       "id": "governance-record.md:7",
       "source_id": "governance-record.md",
-      "quote": "physical location and any tool approval are unknown. A draft protective order",
+      "quote": "also mentions an approved-software list, which is not supplied.",
       "start_line": 7,
       "end_line": 7
     },
     {
-      "id": "governance-record.md:8",
+      "id": "governance-record.md:9",
       "source_id": "governance-record.md",
-      "quote": "also mentions an approved-software list, which is not supplied.",
-      "start_line": 8,
-      "end_line": 8
+      "quote": "One contractor agreement excerpt says inventions will be assigned later; the full",
+      "start_line": 9,
+      "end_line": 9
     },
     {
       "id": "governance-record.md:10",
       "source_id": "governance-record.md",
-      "quote": "One contractor agreement excerpt says inventions will be assigned later; the full",
+      "quote": "signed agreement is missing. A repository is described as Apache-2.0, without",
       "start_line": 10,
       "end_line": 10
     },
     {
       "id": "governance-record.md:11",
       "source_id": "governance-record.md",
-      "quote": "signed agreement is missing. A repository is described as Apache-2.0, without",
+      "quote": "its license file or contributor records. A founder's prior employer agreement",
       "start_line": 11,
       "end_line": 11
     },
     {
       "id": "governance-record.md:12",
       "source_id": "governance-record.md",
-      "quote": "its license file or contributor records. A founder's prior employer agreement",
+      "quote": "has not been supplied.",
       "start_line": 12,
       "end_line": 12
     },
     {
-      "id": "governance-record.md:13",
+      "id": "governance-record.md:14",
       "source_id": "governance-record.md",
-      "quote": "has not been supplied. No ownership or freedom-to-operate opinion is provided.",
-      "start_line": 13,
-      "end_line": 13
+      "quote": "The team has little time for forms and one reviewer. It wants a short interview",
+      "start_line": 14,
+      "end_line": 14
     },
     {
       "id": "governance-record.md:15",
       "source_id": "governance-record.md",
-      "quote": "The team has little time for forms and one reviewer. It wants a short interview",
+      "quote": "and useful feedback, not a demographic ranking. A licensing benefit is possible",
       "start_line": 15,
       "end_line": 15
     },
     {
       "id": "governance-record.md:16",
       "source_id": "governance-record.md",
-      "quote": "and useful feedback, not a demographic ranking. A licensing benefit is possible",
+      "quote": "but there are no customers, comparable deals, infringement evidence, or budget",
       "start_line": 16,
       "end_line": 16
     },
     {
       "id": "governance-record.md:17",
       "source_id": "governance-record.md",
-      "quote": "but there are no customers, comparable deals, infringement evidence, or budget",
+      "quote": "quotes in this record. No confidential production material may be uploaded.",
       "start_line": 17,
       "end_line": 17
     },
     {
-      "id": "governance-record.md:18",
-      "source_id": "governance-record.md",
-      "quote": "quotes in this record. No confidential production material may be uploaded.",
-      "start_line": 18,
-      "end_line": 18
-    },
-    {
       "id": "cache.py:1",
       "source_id": "cache.py",
-      "quote": "\"\"\"Synthetic ordinary LRU implementation; no novelty assertion.\"\"\"",
+      "quote": "\"\"\"Synthetic in-memory cache used by the request handler.\"\"\"",
       "start_line": 1,
       "end_line": 1
     },

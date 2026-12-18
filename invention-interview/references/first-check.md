@@ -59,15 +59,15 @@ Questions 1 to 7 need an answer. If the inventor skips one, note it as missing a
 
 ### Step 3: Read the dates
 
-Do this when the inventor gave a disclosure month, or answered "Planned" or "Unsure".
+Do this when the inventor answered "Yes", "Planned" or "Unsure" to question 7, whether or not they gave a month.
 
-- **Already public.** State the US grace-period rule from [Rules Worth Knowing](rules.md). Then do the arithmetic and show it:
+- **Already public.** State the US grace-period rule from [Rules Worth Knowing](rules.md). If no date was given, state the rule and the rule for offices with no general grace period, say that the clock may already be running, and put the earliest date first in Open Questions. Otherwise do the arithmetic and show it:
   - Take the earliest disclosure they gave. If they gave only a month, use the first day of that month, because the earliest possible day is the safe reading. Say that you did this, and that the real date may be later in the month.
   - Add one year. If the exact day is known, that is the last day to file in the US and keep the inventor's own disclosure out of the prior art against them (the next business day if it falls on a weekend or federal holiday). If only the month is known, it is the earliest possible last day, and the true last day falls somewhere up to the end of that month a year later.
   - Compare it with today's date. State how many months and days are left, or that the date has passed. When only the month is known and today falls inside that month a year later, say that the deadline may have passed or may be days away, and that the exact date of the disclosure settles it.
-  - The exception covers a disclosure by the inventor, a joint inventor, or someone who got the idea from them. A sale or offer for sale, even a private one, raises a separate question; say so when one happened.
+  - The exception covers a disclosure by the inventor, a joint inventor, or someone who got the idea from them. A sale or offer for sale counts even when it was private: it starts the same one-year clock, and the USPTO applies the same exception to the inventor's own sales and offers ([Rules Worth Knowing](rules.md)).
   - State the rule for offices with no general grace period, also from [Rules Worth Knowing](rules.md).
-- **Planned.** Say that the one-year US clock starts on the day it becomes public, and that filing before it becomes public keeps the options open in offices with no general grace period.
+- **Planned.** Say that the one-year US clock starts on the day of the first public disclosure, sale or offer for sale, whichever comes first, even if the sale or offer is confidential, and that filing before then keeps the options open in offices with no general grace period.
 - **Unsure.** Ask one clear question that would settle it, such as whether a talk, post, demo, sale or release has happened, and when.
 
 Show the arithmetic in this form:
@@ -146,7 +146,7 @@ Date: [YYYY-MM-DD]
 
 ## Dates
 
-[Only when a disclosure month was given, a disclosure is planned, or the inventor is unsure.]
+[Only when something is already public, sold or offered, a disclosure is planned, or the inventor is unsure.]
 
 [The rule, stated plainly with its source.]
 

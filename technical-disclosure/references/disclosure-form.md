@@ -189,7 +189,7 @@ Wording
 
 Then ask the findings' questions one at a time, as in Step 2, and record the answers in their sections.
 
-**One consistency note.** If Current Status says "Released to users or customers" and Shared Outside Your Company? does not say "Yes", state that fact in the document under the check's findings, in those words, without saying why it matters.
+**One consistency note.** If Current Status says "Released to users or customers" and Shared Outside Your Company? does not say "Yes", state that fact in the document under the check's findings, in those words, and say why it matters: a release, sale or public use before filing is prior art in the United States (35 U.S.C. 102(a)(1)) unless the application is filed within one year of the inventor's own disclosure (35 U.S.C. 102(b)(1)(A)), and in many other countries a disclosure before filing can bar a patent outright (see [Rules Worth Knowing](rules.md)).
 
 ---
 

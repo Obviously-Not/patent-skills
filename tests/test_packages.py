@@ -56,6 +56,24 @@ class Packages(unittest.TestCase):
         with self.assertRaises(ValueError):
             validator.frontmatter(text, "patent-scanner")
 
+    def test_indented_line_outside_metadata_rejected(self):
+        text = (ROOT / "patent-scanner/SKILL.md").read_text()
+        for key in ("license: MIT-0\n", "name: patent-scanner\n"):
+            with self.assertRaises(ValueError):
+                validator.frontmatter(text.replace(key, key + "  OR proprietary\n", 1), "patent-scanner")
+        validator.frontmatter(text, "patent-scanner")
+
+    def test_symlinked_bundled_file_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            copy = Path(td) / "repo"
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            helper = copy / "patent-scanner/scripts/evidence.py"
+            helper.unlink()
+            helper.symlink_to("../../shared/evidence.py")
+            proc = subprocess.run([sys.executable, "-I", str(copy / "scripts/validate.py")], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("Symlink in standalone package", proc.stderr)
+
     def test_relevant_legal_vocabulary_allowed(self):
         validator.frontmatter((ROOT / "patent-authority-research/SKILL.md").read_text(), "patent-authority-research")
 
@@ -156,7 +174,19 @@ class Evidence(unittest.TestCase):
 
     def test_page_locator_not_silently_ignored(self):
         self.ledger["evidence"][0]["pdf_page"] = 8
+        del self.ledger["evidence"][0]["end_line"]
         self.assertEqual(self.check()["evidence"][0]["status"], "not_checked")
+
+    def test_page_note_with_line_bounds_is_still_checked(self):
+        self.ledger["evidence"][0].update(page=3, paragraph=None)
+        self.assertEqual(self.check()["evidence"][0]["status"], "matched")
+
+    def test_ledger_on_standard_input_writes_nothing(self):
+        before = sorted(p.name for p in self.base.iterdir())
+        proc = subprocess.run([sys.executable, "-I", str(ROOT / "shared/evidence.py"), "verify", "-"], input=json.dumps(self.ledger), cwd=self.base, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue(json.loads(proc.stdout)["all_matched"])
+        self.assertEqual(sorted(p.name for p in self.base.iterdir()), before)
 
     def test_manifest_hash(self):
         source = evidence.manifest([str(self.source)])["sources"][0]
@@ -166,7 +196,7 @@ class Evidence(unittest.TestCase):
         path = ROOT / "evals/results/source-ledger.json"
         result = evidence.verify(json.loads(path.read_text()), path.parent)
         self.assertTrue(result["all_matched"])
-        self.assertEqual(result["counts"]["matched"], 120)
+        self.assertEqual(result["counts"]["matched"], 111)
 
     def test_copied_helper_runs_independently(self):
         folder = self.base / "installed"
@@ -312,6 +342,29 @@ class Application(unittest.TestCase):
         self.assertEqual(result["read"]["claims"], 3)
         self.assertEqual(result["read"]["independent"], 1)
         self.assertEqual([f["data"] for f in result["findings"] if f["check"] == "M5"], [{"claim": 3, "ref": "9"}])
+
+    def test_heading_forms_with_colons_and_enumerators(self):
+        claims_text = "1. A method comprising a sprocket gearbox."
+        _, result = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget.\nWHAT IS CLAIMED IS:\n" + claims_text)
+        self.assertEqual(result["read"]["stoppedAt"], "WHAT IS CLAIMED IS:")
+        found, result = self.m4("II. BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nIII. DETAILED DESCRIPTION\nFIG. 1 shows a widget. FIG. 2 shows more.")
+        self.assertEqual(found, ["FIG. 2 is referred to but not listed"])
+        self.assertNotIn("no detailed description section", {f["finding"] for f in result["findings"]})
+
+    def test_subheadings_do_not_switch_the_section(self):
+        found, result = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 is a view.\nFIG. 2 is a flow chart.\nDETAILED DESCRIPTION\nFIG. 1 shows a widget.\nDescription of Figure 2\nFIG. 2 shows the steps.\nBackground Subtraction Module\nIt removes noise.")
+        self.assertEqual(found, [])
+        self.assertNotIn("M1", {f["check"] for f in result["findings"]})
+
+    def test_canceled_claims_are_not_merged(self):
+        result = self.run_checker(overrides={"claims": "1. A device.\n2. (Canceled)\n3-5. (Canceled)\n6. The device of claim 2."})
+        self.assertEqual(result["read"]["claims"], 2)
+        self.assertEqual([f["data"] for f in result["findings"] if f["check"] == "M5"], [{"claim": 6, "ref": "2"}])
+        self.assertFalse([f for f in result["findings"] if f["check"] == "M6" and f["data"]["word"] == "canceled"])
+
+    def test_figure_range_with_repeated_prefix(self):
+        found, _ = self.m4("BRIEF DESCRIPTION OF THE DRAWINGS\nFIGS. 1-3 are views.\nDETAILED DESCRIPTION\nFIG. 1 through FIG. 3 show the device 100. In FIG. 1, 200 denotes a part.")
+        self.assertEqual(found, [])
 
     def test_capitalized_claim_reference_is_dependent(self):
         result = self.run_checker(overrides={"claims": "1. A device. 2. The device of Claim 1, wherein a gear. 3. The device of Claim 4."})

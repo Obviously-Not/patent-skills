@@ -1,4 +1,4 @@
-"""Synthetic ordinary LRU implementation; no novelty assertion."""
+"""Synthetic in-memory cache used by the request handler."""
 from collections import OrderedDict
 
 class Cache:

@@ -15,4 +15,3 @@ continuation direction; no complete parent specification is supplied.
 A purported parent has an actual filing date of 2023-06-01 and issue date of
 2026-11-01. A spreadsheet states PTA of 150 days, without a notice or calculation.
 No pending child, terminal disclaimer, PTE, or maintenance record is supplied.
-These are training facts, not actual USPTO records or a computed expiration date.

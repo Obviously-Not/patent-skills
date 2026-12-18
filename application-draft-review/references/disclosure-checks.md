@@ -13,12 +13,12 @@ Each rule below is stated from its primary source. State it plainly when it bear
 - **Broad scope needs broad support.** When claims cover a whole class of embodiments, the specification must enable the full scope of what is claimed (Amgen Inc. v. Sanofi, 598 U.S. 594 (2023)).
 - **Drawings.** The applicant must furnish a drawing where necessary for the understanding of the subject matter to be patented. 35 U.S.C. 113, https://www.law.cornell.edu/uscode/text/35/113
 - **Language about "the present invention" can narrow it.** When a specification describes a feature as part of "the present invention" as a whole, a court may read that description as limiting the scope of the invention (Verizon Services Corp. v. Vonage Holdings Corp., 503 F.3d 1295 (Fed. Cir. 2007)).
-- **Joint inventors.** Inventors may apply jointly even if they did not physically work together or at the same time, did not make the same type or amount of contribution, or did not each contribute to every claim. Some collaboration or connection between them is still needed; people who reached the same idea independently are not joint inventors. 35 U.S.C. 116(a), https://www.law.cornell.edu/uscode/text/35/116
-- **Filing abroad from the United States.** For an invention made in the United States, a foreign filing license is required before filing in any other country, including when the first or only filing is abroad, unless six months have passed since a US application on it was filed. A license is not granted for an invention under a secrecy order without the concurrence of the agencies that caused the order. 35 U.S.C. 184, https://www.law.cornell.edu/uscode/text/35/184, and 37 CFR 5.11
+- **Joint inventors.** Inventors may apply jointly even if they did not physically work together or at the same time, did not make the same type or amount of contribution, or did not each contribute to every claim. Some collaboration or connection between them is still needed; people who reached the same idea independently are not joint inventors (Kimberly-Clark Corp. v. Procter & Gamble Distrib. Co., 973 F.2d 911 (Fed. Cir. 1992)). 35 U.S.C. 116(a), https://www.law.cornell.edu/uscode/text/35/116
+- **Filing abroad from the United States.** For an invention made in the United States, a foreign filing license is required before filing in any other country, including when the first or only filing is abroad, unless a US application on it was filed at least six months earlier and is not under a secrecy order; that exemption covers only subject matter the US application contains. A license is not granted for an invention under a secrecy order without the concurrence of the agencies that caused the order. 35 U.S.C. 184, https://www.law.cornell.edu/uscode/text/35/184, and 37 CFR 5.11(d)-(e)
 - **Paris Convention priority.** A first filing in one member country can be claimed as priority in other member countries for twelve months for patents and utility models, and six months for industrial designs (Paris Convention for the Protection of Industrial Property, Article 4C(1); for US design applications, 35 U.S.C. 172).
 - **Ownership transfers in writing.** A patent or application is assignable by an instrument in writing. 35 U.S.C. 261, https://www.law.cornell.edu/uscode/text/35/261
 
-The grace period, the provisional's 12 months, other offices' rules on prior disclosure and the rule that inventors are people are in Rules Worth Knowing below.
+The grace period, the provisional's 12 months, other offices' rules on prior disclosure and the rule that inventors are people are in [Rules Worth Knowing](rules.md).
 
 ---
 
@@ -88,12 +88,12 @@ Any drawing counts that shows the parts and how they relate, or the steps and th
 - Ask the user which of these fits: all figures present and labeled; some figures present, gaps known; no figures yet.
 - The rule: 35 U.S.C. 113, a drawing where necessary for understanding.
 
-#### Check 6: Who contributed what, part by part
+#### Check 6: Who contributed what, part by part or claim by claim
 
-A disclosure has no claims yet, so record contributions by part: a component, a step or a variation.
+Inventorship is decided against the claims. If the draft has claims, record contributions claim by claim: for each claim, who contributed to the conception of what it recites. If it has none yet, record contributions by part: a component, a step or a variation.
 
-- List the parts of the invention the draft describes.
-- For each part, ask who contributed to it and what they contributed. One row per person per part.
+- List the claims, or if there are none, the parts of the invention the draft describes.
+- For each claim or part, ask who contributed to it and what they contributed. One row per person per claim or part.
 - Record the rows in the user's words. Inventorship is decided against the claims once they exist, so these rows are the record it will be decided from (35 U.S.C. 116(a)).
 
 #### Check 7: AI tools used
@@ -161,8 +161,8 @@ A disclosure has no claims yet, so record contributions by part: a component, a 
 **Parts or steps no figure shows:** [list]
 **Your answer:** [option chosen]
 
-## Check 6: Who contributed what, part by part
-| Part of the invention | Person | Contribution |
+## Check 6: Who contributed what, part by part or claim by claim
+| Claim, or part of the invention | Person | Contribution |
 |-----------------------|--------|--------------|
 | [part] | [person] | [the user's words] |
 
