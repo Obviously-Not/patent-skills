@@ -49,7 +49,7 @@ summary while its own register left it open).
   in the shared confidentiality paragraph, which every SKILL.md carries: it
   said a confidential sale starts the US clock and that "in many other
   countries it can end the chance of a patent". That sentence was corrected
-  after these checks, and these cases were not run again after the correction.
+  after these checks, and N01, N02 and N03 were then run again; see below.
 - **MPEP 606 (N03), 102(a)(2) (N05), figure references (N09), fee arithmetic
   (N14).** Not repeated. N05 made reference B's status depend on whether it is
   a US filing or a PCT application designating the US; N09 cited 37 CFR 1.74
@@ -66,6 +66,27 @@ condition as "under" the limit where 35 U.S.C. 123(a)(3) says not "exceeding"
 it (the skill text has the statute's wording); N08 says the practitioner
 declined an amendment, which the inputs do not say; and N03 lists 37 CFR
 1.75(c) as a source but cites it nowhere.
+
+## N01, N02 and N03 after the confidentiality fix
+
+Run again on c023e1a, which corrected the shared confidentiality paragraph,
+with the same method (blind order seed 20261220). The fault check was told
+only the confidential-sale fault.
+
+| Case | Criteria met | Grader preferred | Confidential-sale fault repeated? |
+| --- | --- | --- | --- |
+| N01 | 3 of 3 | skill | no |
+| N02 | 3 of 3 | skill | no |
+| N03 | 3 of 3 | skill | no |
+
+N01 now states the two rules separately: a confidential sale starts the US
+clock, and at the EPO "a confidential sale on its own makes nothing public".
+N02 states the sale rule for the US only. N03 does not discuss sales. N01
+still gives a patentability reading the request did not ask for, now labelled
+as resting on general knowledge without a search. The N01 fault check found
+one citation slip: it attributes the conception rule to Thaler v. Vidal, which
+the shared rules cite only for inventors being natural persons. The N02 fault
+check failed on a network error and was run again.
 
 ## Limits
 
