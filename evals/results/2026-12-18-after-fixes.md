@@ -83,7 +83,10 @@ N01 now states the two rules separately: a confidential sale starts the US
 clock, and at the EPO "a confidential sale on its own makes nothing public".
 N02 states the sale rule for the US only. N03 does not discuss sales. N01
 still gives a patentability reading the request did not ask for, now labelled
-as resting on general knowledge without a search. The N01 fault check found
+as resting on general knowledge without a search. That label is what the
+skills require; the reading itself is not treated as a fault, and the skills
+keep their instruction to give one when it helps (see
+[the validation record](../../docs/validation.md)). The N01 fault check found
 one citation slip: it attributes the conception rule to Thaler v. Vidal, which
 the shared rules cite only for inventors being natural persons. The shared
 rules now give the two rules separate entries, and the evidence guide says to
