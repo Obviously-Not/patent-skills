@@ -79,11 +79,6 @@ except as listed below.
 
 Open items:
 
-- **Unasked patentability readings.** The scanner and interview skills tell the
-  model to give a reading "when it helps", and their outputs gave one the
-  request did not ask for, on unsearched art (now labelled as such). Whether to
-  keep, narrow or drop that instruction is the skills' author's decision, under
-  the open ADR 0004 question.
 - **Pronouns.** One rerun output of eight still gave a person a pronoun the
   inputs lack after the shared rule was added.
 - **Not yet run.** The separate Thaler and conception entries and the rule to
@@ -91,6 +86,17 @@ Open items:
 - **One reading.** Writers, graders and fault checkers were all Opus 5.5, one
   sample per case. A reading by another model or a practitioner has not been
   made.
+
+Closed:
+
+- **Unasked patentability readings.** The scanner and interview skills tell the
+  model to give a reading "when it helps", and their outputs gave one the
+  request did not ask for. The skills keep that instruction. An instruction to
+  withhold a reading unless asked would discourage a legal conclusion, which
+  the project does not do; the person runs the skill on their own model and
+  decides what to do with what it says. What the skills owe is accuracy and
+  saying what an output rests on, and after the confidentiality fix the N01
+  reading says it rests on general knowledge without a search.
 
 ## Evaluation tasks for all skills
 
