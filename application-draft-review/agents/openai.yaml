@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Draft Review"
+  short_description: "Find draft issues and mechanical inconsistencies"
+  default_prompt: "Use $application-draft-review to review this application draft and produce a source-located issue list."

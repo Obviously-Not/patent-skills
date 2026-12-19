@@ -1,0 +1,7 @@
+{
+  "kind": "N",
+  "title": "Synthetic cache draft",
+  "abstract": "A cache assigns entries to frequency buckets.",
+  "claims": "1. A method comprising assigning a credential to a frequency bucket.\n2. The method of claim 9, wherein entries are evicted.",
+  "description": "BACKGROUND\nCaches store entries.\nDETAILED DESCRIPTION\nFIG. 1 shows cache 100. FIG. 3 shows an eviction step. The cache 100 stores entries in buckets 102.\nBRIEF DESCRIPTION OF THE DRAWINGS\nFIG. 1 shows a cache.\nFIG. 2 shows an eviction step."
+}

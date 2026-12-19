@@ -1,0 +1,42 @@
+{
+  "drawing_figures": [
+    {
+      "value": "2A",
+      "locator": "sheet 1"
+    }
+  ],
+  "text_figures": [
+    {
+      "value": "2A",
+      "locator": "paragraph 4"
+    },
+    {
+      "value": "3",
+      "locator": "paragraph 5"
+    }
+  ],
+  "drawing_characters": [
+    {
+      "value": "102",
+      "locator": "sheet 1",
+      "name": "cache"
+    },
+    {
+      "value": "102a",
+      "locator": "sheet 1",
+      "name": "index"
+    }
+  ],
+  "text_characters": [
+    {
+      "value": "102",
+      "locator": "paragraph 4",
+      "name": "caches"
+    }
+  ],
+  "unreadable": [
+    {
+      "locator": "sheet 2, bottom right"
+    }
+  ]
+}

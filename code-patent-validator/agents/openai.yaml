@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Patent Validator"
+  short_description: "Prepare research queries from code findings"
+  default_prompt: "Use $code-patent-validator to turn these code findings into an executable search plan and evidence checklist."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Disclosure and Priority Timeline"
+  short_description: "Separate disclosure events, dates, and support"
+  default_prompt: "Use $disclosure-priority-timeline to build a sourced timeline of disclosures, filings, and support questions."

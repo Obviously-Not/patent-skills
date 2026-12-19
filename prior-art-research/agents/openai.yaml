@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prior-Art Research"
+  short_description: "Research references with reproducible search logs"
+  default_prompt: "Use $prior-art-research to research this mechanism and produce a documented reference comparison."

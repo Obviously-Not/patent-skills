@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inclusive Invention Intake"
+  short_description: "Make engineering invention intake easier to use"
+  default_prompt: "Use $inclusive-invention-intake to design a low-friction invention intake process for this engineering team."

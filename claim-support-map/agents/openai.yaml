@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claim Support Map"
+  short_description: "Connect claim limitations to disclosure passages"
+  default_prompt: "Use $claim-support-map to map these claim limitations to the supplied disclosure and drawings."

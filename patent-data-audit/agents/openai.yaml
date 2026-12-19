@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patent Data Audit"
+  short_description: "Audit patent-data methods, denominators, and charts"
+  default_prompt: "Use $patent-data-audit to audit these patent statistics and charts for measurement and interpretation errors."

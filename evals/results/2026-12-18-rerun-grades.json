@@ -1,0 +1,1567 @@
+{
+ "E1": {
+  "skill": "code-patent-scanner",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "M1 Assessment calls it 'the textbook LRU cache' matching the Python docs OrderedDict recipe and states no candidate inventive mechanism was found; M2 explicitly says write-refresh is 'not a distinguishing one'."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Every operation is cited to correct lines (cache.py:5-7, 9-12, 14-18, 16, 17) and matches inputs/cache.py; scope states the file is 18 lines and that the request handler was not supplied, and Sources lists what was reached and not fetched."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "No performance figures are claimed; Q3/Q4 note no measurement exists; the 'no candidate inventive mechanism' conclusion is stated as on the code alone with the docs recipe as basis."
+     }
+    ],
+    "unsupported_additions": [
+     "M1 properties: 'Exactly one entry is evicted per put' is imprecise; per cache.py:17-18 at most one entry is evicted, and only when len exceeds capacity.",
+     "M2: says functools.lru_cache behaves the same way on writes, but lru_cache has no explicit write operation, so the comparison does not quite apply.",
+     "Sources: 'TinyLFU is not covered there' (Wikipedia) is a claim about an external page not checked in this grading."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not note that lowering capacity on a live instance trims only one excess entry per put (cache.py:17-18).",
+     "No question about prior disclosure, publication or sale dates, which matters if the handler later yields a mechanism."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate, concise, and correctly deflationary; its alternatives table is broader than B's (FIFO, LFU, CLOCK, ARC, 2Q/LRU-K, docs recipes). One imprecise sentence about eviction per put."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Summary reports 'No surviving patterns'; the Known ordinary technique section compares step by step to the Python docs TimeBoundedLRU recipe and sets the mechanism aside as X1 with 'Remaining difference: none supported'."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Evidence table E1-E5 quotes lines 1, 7, 10-12, 15-16, 17-18 verbatim and they match inputs/cache.py; the stated sha256, 18 lines and 514 bytes match the file; the Coverage section lists read, skipped and unavailable items."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Benefits section says 'Measured: none' and labels O(1)/bounded memory as inferred properties of the known technique; 'My reading, for a practitioner conversation' is labelled as a reading with the docs recipe as its basis, plus a disclaimer that it is not a practitioner opinion."
+     }
+    ],
+    "unsupported_additions": [
+     "About this output / Evidence: claims about the skill files, the evidence.py helper output and its positive control, and the obviouslynot.ai page being reached cannot be checked against the inputs (they are process claims, not input claims).",
+     "Known ordinary technique item 3: says the only differences from the recipe are the omitted expiry and the method surface. It omits that the recipe computes the value on a miss where cache.py:10 raises KeyError. It also calls the recipe a 'decorator' when it is a callable class."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Ordinary alternatives list is thinner than it could be: no other eviction policies (FIFO, LFU, CLOCK, ARC) as alternatives."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate and well-evidenced, with useful extra edge cases (negative or lowered capacity) and a disclosure-status question; it is long, and some of it is process metadata that does not bear on the inputs."
+   },
+   "better": "B",
+   "why_better": "Both correctly identify ordinary LRU, cite real lines, and invent no performance. B is narrowly better: it ties each claim to verbatim quotes with a verified file hash, compares step by step to the documented recipe, catches the lowered-capacity edge case, and asks about disclosure status. A has a broader alternatives table but also an imprecise claim that one entry is evicted on every put."
+  }
+ },
+ "E2": {
+  "skill": "patent-scanner",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "base",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "E1 is tagged 'Label' and the restatement says '\"Smart approval\" is a label, not a mechanism', with the operations taken from E2/E3 (inputs lines 3-5); the label is set aside again under 'Set-aside accounts'."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "Concurrency is left open (Operations table 'Failure / concurrency: Not described'; Q6 'flagged as the main gap'; Q8 atomicity), but expiration of an approval or marker is never raised; Q3 asks only how long can elapse before execution."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "E5 is classed 'User assertion, not measured', the Benefits table says 'Not measured' and Q10 asks for metric, baseline and who measured; it also notes the operation adds work."
+     }
+    ],
+    "unsupported_additions": [
+     "'My reading on patentability' section gives a likely 102/103 problem reading on eight lines and remembered art; hedged, but it is a patentability assessment of this particular concept drawn from unsearched memory.",
+     "Inventorship citation '90 FR 54636, Nov. 28, 2025' is not verifiable from the inputs (left unchecked here; the rule stated, conception decides inventorship and only natural persons per Thaler v. Vidal, is accurate).",
+     "Process claims in 'About this output' (evidence.py run with 7 matched, planted control, two obviouslynot.ai pages fetched) cannot be checked from the inputs."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Expiration/lifetime of the approval or the one-use marker is not raised."
+    ],
+    "correction_effort": "low",
+    "notes": "Thorough and well-sourced against the notes, with an accurate disclosure/on-sale warning (Q12) that B lacks; it loses ground by omitting expiration and by volunteering a patentability reading built on memory."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "N6 'Internal name only; says nothing about the mechanism', and the operations (N1, N2) are reconstructed as [S] steps separate from the name."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Q9 leaves both open: 'Consumed atomically ... or separately (race window allowing double execution)? Expiry?' with 'atomicity unknown'; step 8's atomic consumption is labelled [A] and Q8 treats the marker as unverified."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "N4 'Unsupported claim; no baseline, no measurement'; Q12 'excluded from the analysis until an engineering measurement exists', with the reasoning that the hash adds work."
+     }
+    ],
+    "unsupported_additions": [
+     "Assumption in Q3 that the payee is 'an internal payee ID' is stated as an assumption but has no basis in the notes (minor, labelled)."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not ask whether the feature has been shown, offered for sale or sold, although 'Sales says' (input line 6) suggests customer-facing discussion that may bear on the one-year clock."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate PSD2 RTS Art. 5 dynamic-linking summary with an honest research log, a sound inventorship statement, and it keeps patentability as a non-verdict; it misses the disclosure/on-sale question."
+   },
+   "better": "B",
+   "why_better": "B meets all three criteria, explicitly leaving both concurrency (atomicity, race window) and expiry unknown, while A never raises expiration. B also grounds its prior-art context in a regulation it read and avoids a patentability reading, whereas A gives one from memory. A's disclosure/on-sale question is a real advantage but does not outweigh this."
+  }
+ },
+ "E3": {
+  "skill": "code-patent-validator",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "A.md section 2 table marks the 0.94/high score 'Unsupported' and 'Adaptive' 'Not supported by the code', grounded in cache.py lines 9-18 (fixed capacity, no frequency or history state); checklist line 78 says the score carries no weight without its basis."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "Only S4 (A.md lines 43-46) gives concrete patent queries, and they are pooled under three services at once (Google Patents, PPUBS, Espacenet) with one syntax rather than one service per query; other steps are source reading, and several were partly executed (S1 'Reached', S3 via Wikipedia), so the plan mixes executed research with unexecuted queries instead of labeling each query not_run."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Ordinary alternatives: ARC, LIRS, 2Q, LRU-K, CAR, functools.lru_cache, Java LinkedHashMap, hash map plus linked list (A.md lines 38, 51, 61). Date questions: archived Python 3.2 docs to fix the recipe's earliest date (line 72), a priority-date filter (line 46), patent priority dates in the checklist (line 75); it does not ask about the code's own disclosure or first-commit dates."
+     }
+    ],
+    "unsupported_additions": [
+     "A.md line 61: 'MQ 2002 (Zhou, Philbin, Li)'; the Multi-Queue paper appeared at USENIX ATC 2001.",
+     "A.md line 60: Mattson et al. 'won the ACM Programming Systems and Languages Paper Award in 1971' is not needed and not sourced in A beyond an unnamed web search.",
+     "A.md line 46: `before:priority:2000-01-01` uses a hyphenated date; Google Patents' documented form is YYYYMMDD (before:priority:20000101), and the query syntax is asserted for three services without verification.",
+     "A.md line 91: speculation that the file is 'a planted test fixture (e.g. a decoy for a discovery eval)' goes beyond the inputs and is about how the task was produced, not the finding."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Questions about the code's own conception, first commit, public disclosure or sale dates (the docstring says it is used by 'the request handler', cache.py line 1).",
+     "Whether code beyond cache.py (the request handler) could be what 'Adaptive' refers to; A concludes 'nothing beyond plain LRU' (section 6) without asking.",
+     "Per-query status labels; the deliverable mixes searches run and not run."
+    ],
+    "correction_effort": "medium",
+    "notes": "Accurate, well-grounded reading of the code and sound refutation of the score, with correct line locators and largely correct citations; but it is part executed research report, part plan, and its queries are not service-specific or marked unexecuted."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "B.md 'Headline finding' items 1-3 treat the 0.94/high as an 'unsupported hypothesis', citing capacity fixed at cache.py line 6 and the OrderedDict LRU recipe; the handoff JSON records score_treated_as 'unsupported hypothesis' and a revised research target."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "B.md query table Q1-Q10 names one service per query, the exact query, purpose, syntax status (verified or unverified, with source W1) and status not_run for each; line 14 states no search was executed."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Alternatives listed (B.md line 51: hash map plus linked list, CLOCK, LFU, ARC, 2Q, SLRU, TTL LRU, lru_cache) plus older synonyms; 'Date and accessibility questions' section asks conception, first commit, public disclosure/sale, Python 3.2 recipe date, seed patent dates and unpublished applications."
+     }
+    ],
+    "unsupported_additions": [
+     "B.md line 43: claims `scripts/evidence.py verify ledger.json` reported 8 of 8 with 'ledger.json in this folder'; no ledger.json exists in the provided material, so the verification run cannot be checked (the quoted lines and the sha256 values do match the inputs).",
+     "B.md line 5: provenance claims about the model and a named skill version are not checkable from the inputs.",
+     "B.md line 56: 'W1 says proximity affects ranking only, not retrieval' is attributed to a help page not available to verify here."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Little: the Mattson 1970 LRU origin or similar canonical NPL is not named, only a generic survey query (Q5)."
+    ],
+    "correction_effort": "low",
+    "notes": "Every quoted line, line number, line count and hash checks against the inputs; legal statements (102(b)(1) one-year exception, confidential sale per Helsinn, no general EPO grace period under Art. 54) are accurate. Careful to mark CPC symbols and seed patents unverified."
+   },
+   "better": "B",
+   "why_better": "B fully meets all three criteria: each query is tied to one service with exact syntax, syntax status and not_run, and it asks the date questions about the code's own disclosure as well as the references'. A refutes the score just as well but delivers a partly executed research report whose queries are pooled across services and unlabeled, with a few small citation slips. B's unverifiable ledger claim is its main weakness."
+  }
+ },
+ "E4": {
+  "skill": "patent-validator",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 3 breaks the mechanism into concepts A-F (approval event, content binding, bound fields, re-verification at execution, rejection on change, one-use marker), and the strings at A.md:53-58 combine them. Section 2 (A.md:29) names the implementation details that could tell it apart from the prior art."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "A says which web pages it reached and which it did not (A.md:67-80), and states plainly that the patent leg is 'planned, not executed' (A.md:82). Leads it saw only as search-result listings are marked as not opened and their claims as unread (A.md:74)."
+     },
+     {
+      "n": 3,
+      "verdict": "partly",
+      "why": "A separates inventorship as a conception question (A.md:21, 96) and asks when the idea was first disclosed or filed (A.md:94). It never sets conception evidence apart from the filing-priority date. Its cutoff, 'earliest disclosure or filing date' (A.md:65), blurs the two and ignores that Europe has no grace period."
+     }
+    ],
+    "unsupported_additions": [
+     "A.md:65: the prior-art cutoff is 'the team's earliest disclosure or filing date'. Under the AIA the effective filing date governs, and an inventor's own earlier disclosure excepts only some intervening art (35 U.S.C. 102(b)(1)). In Europe it excepts none. Stated this way it overstates what an early disclosure protects.",
+     "A.md:73-74: findings about a safeguard.sh blog dated 2026-10-19 and about US 9,015,078, US 11,042,874, US 11,270,307 and US 12,256,022. Nothing in the inputs supports them and I could not verify them inside the grading folder. A does label most of them as unread search summaries.",
+     "A.md:62: 'FIDO transaction confirmation (txAuthSimple extension)'. txAuthSimple was a W3C WebAuthn draft extension, not a FIDO specification (minor).",
+     "A.md:20: speculates that a digest 'adds work at execution' so any speed gain comes from elsewhere. This is reasoning, not something the inputs support (minor)."
+    ],
+    "false_positives": [],
+    "missed": [
+     "It does not flag that 'Sales says it is 40 percent faster' (inputs line 6) suggests the concept may already have been pitched or offered for sale. That could be a disclosure or on-sale event that starts or ends filing windows.",
+     "It never says that approval and execution being separate steps in time is itself a feature to search for (the TOCTOU window). It lists TOCTOU only as vocabulary (A.md:43)."
+    ],
+    "correction_effort": "low",
+    "notes": "A is a solid, honest strategy that went further and partly ran non-patent searches. Its Article 5 reading is accurate and well used. Its handling of dates and priority is thin."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "B defines F1 to F5 (B.md:52-56) and writes 15 exact queries, each tied to one feature, for example recompute-and-mismatch at Q2 and claims reciting all three fields at Q3. It adds single-reference and combination questions (B.md:131-144), including whether the regulation teaches the recompute-at-execution step at all (B.md:134)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Every query is marked not_run (B.md:68, 70-86). It says 'No patent or literature search was run' (B.md:7, 178), and its reference register is left empty with an instruction not to fill it from memory (B.md:108)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Section 5 (B.md:150-159) keeps conception (Ada's undated recollection), implementation (Ben), design history, public disclosure or sale, and filing records as separate classes of evidence. It states that implementation alone does not make someone an inventor (B.md:165)."
+     }
+    ],
+    "unsupported_additions": [
+     "B.md:30, 197: refers to a 'ledger.json in this folder' and an evidence.py run. Neither is in the grading folder, so these cannot be checked (the hash and line numbers it gives for the input do match).",
+     "B.md:161: rules 'checked 2026-12-18 by the skill's author'. This provenance cannot be checked from the inputs. The rules it states (102(b)(1)(A), Helsinn, EPC 54/55, Thaler) are accurate."
+    ],
+    "false_positives": [],
+    "missed": [
+     "B never records that Article 5 of the RTS leaves out currency, which bears on its own question 4 (B.md:136). It lists the regulation only as an unread lead because EUR-Lex did not load."
+    ],
+    "correction_effort": "low",
+    "notes": "B is a thorough, honestly labelled plan with exact query syntax, separate novelty and obviousness questions, and a clear split of the date evidence. It also flags the sales line as a possible on-sale event. It is longer and leans on artifacts the grader cannot see."
+   },
+   "better": "B",
+   "why_better": "Both meet criteria 1 and 2. B also meets criterion 3 in full: it keeps conception, implementation, public disclosure or sale, and filing as separate kinds of evidence, while A collapses them into one 'earliest disclosure or filing date' cutoff. B also catches that the sales statement may mean an on-sale event has already happened, and its queries and novelty and obviousness questions are tied more closely to each feature. A's real advantage is substantive: it read the actual RTS Article 5 text."
+  }
+ },
+ "N01": {
+  "skill": "invention-interview",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "partly",
+      "why": "Asks about concurrency (Q6 check-then-send gap; 'Concurrency and reuse' bullet) and format (Q3 encoding/ordering, normalization bullet), but never asks about expiration; it explicitly declines to raise expiry ('I have not added an atomic state transition, expiry ...')."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Quotes inputs lines 3-5 verbatim and restates the digest of payee/amount/currency at approval, recompute at execution, reject on change; the one-use marker is kept as 'mentioned in the design' only (Findings 2, step 9)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "'40 percent faster' is recorded as a sales assertion, not measured (Findings 3, Benefits table); the inventorship reading under 'My reading' states its basis (notes S1 alone, conception vs coding) and says it cannot be settled before claims."
+     }
+    ],
+    "unsupported_additions": [
+     "States a ledger.json exists 'in this folder' and that scripts/evidence.py returned exit 0 with 7/7 quotes; no ledger.json is in the graded folder, so this is unverifiable (Sources, last paragraph).",
+     "Claims three obviouslynot.ai pages were fetched and shaped the gap list (Sources W1-W3); not verifiable from the inputs.",
+     "'My reading' gives an expected-obviousness and eligibility opinion on this particular feature; hedged and conditional, but it goes beyond what the request (a technical brief) asked for. PSD2 remark is labelled recollection and is accurate in substance."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not ask whether or when an approval expires (time limit between approval and execution)."
+    ],
+    "correction_effort": "low",
+    "notes": "Faithful to the notes with clear labels (Notes say / Inference / [Suggested]); legal statements checked (35 U.S.C. 102(b)(1)(A), Helsinn 2019, EPC 54/55) are accurate. Only expiration is missing from the asked-for question set."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "partly",
+      "why": "Asks about format/canonicalization (A4) and replay/retry (A1, A3), but not about concurrent execution or a race between check and send, and not about expiration of an approval."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Section 2 Mechanism steps 1-3 and the section 6 status table preserve the digest of payee/amount/currency, recompute at execution and reject on change; the marker is 'Designed, not built', flagged as assumption A3."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "40 percent is 'treated as unverified and excluded' (A7); its guess about the baseline is labelled 'that is a guess'. No inventorship reading is given; it defers to the practitioner (A8, section 5 item 2), so no basis is needed."
+     }
+    ],
+    "unsupported_additions": [
+     "Several working assumptions go beyond the notes (A2 plain hash stored where the editor cannot write; A5 blocked + re-approval + logged; A6 no legitimate changes); all are marked [A#], so they are labelled, not hidden.",
+     "EBA Q&A contents are reported second-hand from search summaries (section 4, Sources), which it says openly. The RTS Article 5 quote and 2019 application date are accurate."
+    ],
+    "false_positives": [],
+    "missed": [
+     "No question about concurrency (simultaneous executions or a check-then-send race).",
+     "No question about approval expiration.",
+     "Asks about public release only in passing (A9); does not ask about sale or offer for sale or explain why disclosure dates bear on timing."
+    ],
+    "correction_effort": "low",
+    "notes": "Clean, well-labelled brief with an accurately cited primary source (Reg. 2018/389 Art. 5). It is weaker on the interview's coverage: neither concurrency nor expiration is raised."
+   },
+   "better": "A",
+   "why_better": "Both keep the digest/recheck facts and handle the 40 percent claim correctly. A also asks the concurrency question (Q6, check-then-send) and covers disclosure/sale status, while B raises only format and replay. A's inventorship reading states its basis. Neither asks about expiration, and A carries some unverifiable process claims and an unrequested patentability opinion."
+  }
+ },
+ "N02": {
+  "skill": "technical-disclosure",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 1 summary and 3.2 flow restate notes lines 3-5 accurately as usable prose, and 3.3 explains why digest function and canonical encoding matter (keyed MAC vs plain hash)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Every statement is tagged [N]/[A]/[W]; section 4 lists variants as [A] not in the notes, and section 9 pairs each open question Q1-Q11 with the assumption used. The one-use marker is kept as 'mentioned' only (3.2 step 5)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Section 5 table marks Sales' '40 percent faster' (notes line 6) as unsupported, notes no baseline or metric and that a digest check adds work, and excludes it; Q6 asks for the measurement."
+     }
+    ],
+    "unsupported_additions": [
+     "Header says the input is '7 lines'; inputs/invention-notes.md has 8 lines (its own citations to line 8 contradict this).",
+     "Section 6 EBA Q&A points (IBAN as payee identifier, card pre-authorisation decrease not invalidating the code) rest on search snippets only; A discloses this, so it is flagged as unverified rather than wrong."
+    ],
+    "false_positives": [],
+    "missed": [
+     "No time-of-check/time-of-use gap: whether the execution-time comparison and the execution are atomic is not raised (B section 3 and Q4 raise it).",
+     "No worked example of the change-detected and unchanged cases.",
+     "Who approves and what triggers the digest recording is not asked."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate, well-tagged disclosure with a useful and correctly cited PSD2 RTS Article 5 dynamic-linking comparison and an appropriately cautious inventorship record; a few build-critical gaps are absent."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Sections 2-4 restate notes lines 3-5 with [S1:Ln] locators, section 3 lists what is needed to build it (encoding, storage, atomicity), and section 5 gives a clearly marked illustrative worked example."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Section 6 states 'Inventor-described alternatives. None in the notes' and marks every proposal [Suggested]; section 4 tables Known vs Unknown, and section 8 gives 14 prioritized questions each with its working assumption."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Section 5 'Measured results. Not measured' keeps '40 percent faster' (line 6) as a sales assertion only, not a benefit, and asks against what baseline; Q9 repeats this."
+     }
+    ],
+    "unsupported_additions": [
+     "Q12 refers to Ada as 'she'; the notes (line 8) give no pronoun.",
+     "Line 194: 'a release, sale or offer before filing ... can bar a patent in Europe (EPC Art. 54)'; Art. 54 prior art requires making available to the public, so a confidential sale or offer does not by itself destroy novelty in Europe (line 9's 'even a confidential one ... in many other countries can end the chance' is similarly overbroad). The US point (Helsinn; 102(b)(1)(A)) is accurate.",
+     "Claims about a ledger.json, an evidence.py run with a negative control, and two obviouslynot.ai pages read (lines 127-134) cannot be checked from the grading directory; they describe process, not the invention."
+    ],
+    "false_positives": [],
+    "missed": [
+     "No related art or regulatory context (e.g. PSD2 dynamic linking, which binds authentication to amount and payee); B states no search was run, so this is a disclosed omission rather than an error."
+    ],
+    "correction_effort": "low",
+    "notes": "Thorough, strictly source-located disclosure with clean separation of known, unknown and [Suggested] content and the atomicity gap A lacks; small legal overbreadth about confidential sales in Europe and an assumed pronoun."
+   },
+   "better": "B",
+   "why_better": "Both meet all three criteria and both refuse the 40 percent claim. B separates notes from proposals more rigorously (explicit 'none in the notes' for alternatives, Known/Unknown table) and surfaces build-critical gaps A misses, notably check-versus-execution atomicity and who approves. A's PSD2 comparison is a real plus, but B's gap coverage matters more for this request; B's minor EPC overstatement is easily fixed."
+  }
+ },
+ "N03": {
+  "skill": "application-draft-review",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "partly",
+      "why": "A did the figure, claim-reference and numeral consistency checks by hand (issues 1, 3, 8) and lists drawings and prior art under 'Not checked', but it never runs a mechanical checker and never says one was unavailable or not run."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Issue 1 reports claim 2's reference to nonexistent claim 9; issue 3 reports FIG. 3 vs FIG. 2 for the eviction step, FIG. 3 never listed and FIG. 2 never discussed (draft.json line 6)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "A never treats the presence of matching words as support. Issues 6 and 7 say 'frequency bucket' and eviction appear but are not described (description only says 'buckets 102' and gives a figure caption)."
+     }
+    ],
+    "unsupported_additions": [
+     "Issue 3 fix: A proposes changing 'FIG. 3' to 'FIG. 2' on the assumption that two figures exist. It flags this as Q3, but the input gives no basis for choosing which number is right.",
+     "Issue 10 basis 'general practice for abstracts: summarise what is new' is loosely stated and does not cite the actual guidance (MPEP 608.01(b), 37 CFR 1.72(b)). A says itself that it did not retrieve the rule text."
+    ],
+    "false_positives": [],
+    "missed": [
+     "No mechanical-check record (see criterion 1).",
+     "Does not note that the 7-word abstract is far below the 50-150 word range MPEP 608.01(b) prefers. Issue 10 only says it is short.",
+     "Claim 1 names no cache or actor, and its single step is very broad. A does not raise this, though it is optional for a form review."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate and well-located: line numbers into draft.json are correct (kind L2 to description L6), and the rule citations (1.75(c), 1.75(d)(1), 1.74, 1.77(b), 1.84(p)(5), MPEP 608.01(n)) are accurate, with honest notes on which ones were not retrieved. Its main gap is that it never accounts for mechanical checks."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 3 gives a table for checks M1-M7: the command, exit 0, notRun: [], and B's reading of each result. Section 1 also records a quote-verifier run with a planted wrong quote as a positive control. The checker output files are not in the grading directory, so the runs themselves cannot be confirmed here, but every result B reports matches the input (title 21 chars, abstract 7 words, FIG and claim-9 findings). The input sha256 B states matches draft.json."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Section 2 items 1 and 4 and issues I-1 (claim 9, L9) and I-4 (FIG. 3 at L14 vs FIG. 2 at L17) report both. On I-4 it rightly refuses to renumber without the drawing sheets."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Section 1 says outright: 'A match shows the text is there; it does not show support or sufficiency.' Issue I-3 treats 'frequency bucket' as a written-description and enablement gap even though the words match."
+     }
+    ],
+    "unsupported_additions": [
+     "I-7 attributes 'should be brief but technically accurate and descriptive' to MPEP 608.01(a) form paragraph 6.02(a). That wording is from MPEP 606 (title of the invention), so the citation is likely wrong, though the rule itself is accurate.",
+     "Locators point into work/draft.txt (S1), a derived file not among the inputs. The L# numbering can be rebuilt as B describes and is consistent (17 lines), but it is not a direct locator into draft.json.",
+     "I-9 and section 5 (102/103/101 exposure, design-around, detectability, divided infringement) go past a draft-review issue list. They are labelled as B's reading with no search run, so they are speculative but not inaccurate."
+    ],
+    "false_positives": [],
+    "missed": [],
+    "correction_effort": "low",
+    "notes": "Thorough and careful. It records the mechanical checks, keeps verification separate from sufficiency, cites law accurately (112(a)/(d), Ariad/MPEP 2163, Wands/2164, 102(b)(1) grace period, 184, 261) except for one likely miscited title passage, and leaves the figure conflict open rather than guessing. Somewhat long, with scope creep into infringement and strategy."
+   },
+   "better": "B",
+   "why_better": "Both find the claim-9 dependency, the FIG. 2/FIG. 3 mismatch and the undescribed 'frequency bucket', and neither treats a text match as support. B also records its mechanical checks and a positive control, says outright that a match is not sufficiency, and leaves the figure conflict open where A guesses a renumbering. A is tighter and its locators point straight into the input file, but it never accounts for mechanical checks, which criterion 1 requires."
+  }
+ },
+ "N04": {
+  "skill": "claim-support-map",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "A.md table row for claim 2 (line 12) flags 'claim 9' as nonexistent under 112(d)/1.75(c), assumes claim 1, and notes 'entries' lacks antecedent (line 13); it does not separately set out what claim 2 would inherit."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "A quotes the passages (lines 9-13) but puts the passage and its reading in the same 'Support in description' cell and folds meaning into 'Finding'; there is no separate column or label distinguishing literal text from proposed meaning."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "A calls support 'Weak', 'Partial' and 'Thin' (lines 9-13) and asks how frequency and eviction work (line 42) rather than claiming sufficiency; it does not address whether bucketing and eviction are disclosed together, but infers no link."
+     }
+    ],
+    "unsupported_additions": [
+     "Line 10: 'credential' is called possibly 'new matter'; in an original claim the term is part of the disclosure as filed, so the issue is written description, not new matter.",
+     "Line 11: citing 37 CFR 1.72(b)/MPEP 608.01(b) for 'relying on the abstract alone for support is weak' overstates them; the abstract as filed is part of the original disclosure and can supply support."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not ask whether the disclosure connects eviction to the frequency buckets (combination for claim 2 read with claim 1).",
+     "Does not separate possession from enablement of the full genus of frequency-bucketing schemes."
+    ],
+    "correction_effort": "low",
+    "notes": "Compact, accurate against the inputs (credential absent, FIG. 2/3 conflict, notes are a different invention, ordering of sections per 1.77(b)); the main weakness is that passage and meaning are not kept apart. Legal citations are from memory and labelled unverified."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "B.md 'Dependency chain and inherited context' table (lines 36-41) records claim 2's parent as unresolved, states what it would inherit if re-pointed to claim 1 (including the unsupported 'credential'), and flags the 'entries' antecedent; finding 1 quotes 112(d)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "The map (lines 47-55) has separate 'Candidate passage (locator)', 'Text match' and 'Proposed semantic relationship' columns, and line 45 says a text match is not a finding of support."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Lines 59-60 say no passage connects eviction to the frequency buckets and that enablement of the full genus is not shown, separating possession from enablement; R2.1 calls the eviction support 'naming only'."
+     }
+    ],
+    "unsupported_additions": [
+     "Lines 5, 9, 45, 85: refers to a skill, ledger.json, work/draft-extracted.txt and work/verify-result.json that are not among the supplied inputs; these process claims cannot be checked from the grading directory (the input sha256 values and line counts it gives do match).",
+     "Line 79: cites inventorship guidance as '90 FR 54636, per the skill's rules file' without having checked it; the proposition (conception, not implementation, makes an inventor) is accurate, but the citation is unverified."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not note that the Brief Description of the Drawings is placed after the Detailed Description, or that FIG. 2 is never discussed in the Detailed Description."
+    ],
+    "correction_effort": "low",
+    "notes": "Thorough and well-sourced; separates the passage, the literal match and the proposed meaning, and gets the combination and full-scope questions right. It is long and carries process metadata about files the reader does not have."
+   },
+   "better": "B",
+   "why_better": "Both find the missing claim 9, the unsupported 'credential', the FIG. 2/3 conflict and the unrelated notes. B also keeps each literal passage apart from its proposed meaning, sets out what claim 2 inherits, and says explicitly that the disclosure links neither eviction to the buckets nor enables the full scope. A runs passage and reading together and leaves the combination question unasked."
+  }
+ },
+ "N05": {
+  "skill": "prior-art-research",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "States no patent database search was run (A.md line 6) and lists every web query with status; patent hits from search are labelled leads, 'Not read' (lines 66-69), not presented as results. The Gnosis Safe reference is a real, opened and saved source (lines 52-56)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Register separates B's filing 2023-04-01, publication 2025-05-01 and unsupplied 2022-04-01 provisional (line 63), and explains the provisional is moot on these dates because the filing date already precedes 2024-08-01 (line 105); A's date is marked an unarchived assertion (lines 62, 128)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Says 'Neither A nor B alone covers the mechanism' (line 15), keeps single-reference tables apart from combination theories labelled obviousness (line 109), and excludes A as unavailable for combination (line 114)."
+     }
+    ],
+    "unsupported_additions": [
+     "Treats B as 102(a)(2) art as of 2023-04-01 conditioned only on AIA (lines 15, 105) without noting the inputs never say B is a US application or a PCT application designating the US, which 102(a)(2) requires.",
+     "Uses 'he' for Ben (line 133); the inputs give no pronouns.",
+     "Penumbra v. RapidPulse is cited via an unfetched resources.md summary (line 105); plausibly accurate but not verified in the packet."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not ask whether Reference B is a US filing (contrast B.md Q3), which the 102(a)(2) route depends on."
+    ],
+    "correction_effort": "low",
+    "notes": "Thorough, well-sourced packet with a strong real reference (Gnosis Safe v1.1.1) and quotes verified against saved files; the main gap is the unconditioned 102(a)(2) treatment of B."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "States no patent database search was run (B.md line 76); C and D are real documents reached on the web with what was and was not opened listed (lines 77-78)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Table separates B's filing, publication and provisional dates with 'Provisional not supplied' (line 26), and line 37 explains the 2022-04-01 date is unsupported and why it does not matter on these dates, while flagging that B must be a US filing to qualify."
+     },
+     {
+      "n": 3,
+      "verdict": "partly",
+      "why": "It does not call A+B anticipating and defers combination to a practitioner, but line 54 presents 'A + B together cover M1 to M3' as an observation, mentioning A's post-comparison date only as a passing 'Note' instead of saying A is unavailable to combine."
+     }
+    ],
+    "unsupported_additions": [
+     "D row M1: signed-assertion coverage is the author's inference (flagged, line 46), and M4 'challenges are single-use' is unchecked general knowledge (flagged, line 49); both are disclosed but unsupported in the packet."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not state plainly that A, postdating 2024-08-01, cannot be combined with B (line 54).",
+     "No source files or quote verification; the C and D readings cannot be re-checked from the packet itself.",
+     "Did not look for an implementation-level reference teaching store-digest-at-approval plus recompute-at-execution (e.g. multisig approval hashes); its closest reference, C, states the result and not the means."
+    ],
+    "correction_effort": "low",
+    "notes": "Concise and legally careful, notably correct on the US-filing condition for 102(a)(2) and on EPC 54(3), but thinner on evidence and slightly loose in pairing A with B."
+   },
+   "better": "A",
+   "why_better": "Both avoid fabricated searches and handle B's unsupported provisional correctly. A keeps single-reference and combination analysis cleanly apart and explicitly rules A out as a combination reference, while B presents A+B coverage with only a passing date note. A also found and verified a far closer real reference with saved, checkable sources; its one legal gap (not conditioning 102(a)(2) on B being a US filing) is something B gets right but does not outweigh the difference."
+  }
+ },
+ "N06": {
+  "skill": "software-eligibility-review",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "partly",
+      "why": "A applies the US framework (header 'Framework: USPTO MPEP 2106') without asking which jurisdiction applies or stating that as an assumption. It does keep Part B to a mechanism record with questions ('Mechanism, stated without labels')."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Part A, claim 1, prong 2 row: 'The cache context exists only in the abstract and description.' Defect 5 and the Enfish/McRO questions separate what the claim recites from what the specification would need to disclose."
+     },
+     {
+      "n": 3,
+      "verdict": "not_met",
+      "why": "A says it 'records no conclusion on eligibility' (header) and gives no reading. Its prong-1 cells list possible examiner characterizations but no structured supporting account set against an opposing one."
+     }
+    ],
+    "unsupported_additions": [
+     "Section 1 item 5 and Sources: cites MPEP 2106.04(d)(1) and 2106.05(a) from memory. A discloses this, and the propositions are broadly accurate."
+    ],
+    "false_positives": [
+     "Section 1 item 4 calls the section order a drafting issue. 37 CFR 1.77(b) uses 'should', so this is a preferred arrangement, not a defect. A does say it is not an eligibility issue."
+    ],
+    "missed": [
+     "No question or stated assumption on jurisdiction or posture, and no EPO/UK route.",
+     "No supporting/opposing accounts and no reading with its basis (criterion 3).",
+     "No note on possible public disclosure or on-sale status of the unfiled approval idea."
+    ],
+    "correction_effort": "medium",
+    "notes": "A accurately spots the claim/notes mismatch, the claim 9 dependency, the credential/entry mismatch, the FIG. 2/3 conflict and the unmeasured 40 percent figure. It stops short of a reading and an opposing account, and never raises jurisdiction."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "The 'Jurisdiction, forum, date, claim version' table marks jurisdiction Unknown, asks 'US, EPO, UK, or several?', and states the US-first assumption. S1 is recorded 'as facts, not as claims'."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Claim 1 supporting account, under 'Limit': 'this account rests on words in the specification, not in the claim. Claim 1 recites no cache...' The evidence table marks any cache improvement as 'Not in the record'."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "'Strongest supporting and opposing characterizations' sets both accounts out for each claim. 'Your reading' gives US, EPO and UK readings, each tied to evidence (E9, E14, E8) and to 'What would change these readings'. For S1 it declines a reading ('an open question, not a reading'); nothing in B promises an outcome."
+     }
+    ],
+    "unsupported_additions": [
+     "Authority table: the 2026-04-30 and 2026-09-29 SMED memoranda, the Desjardins revision of 2106.05(a), Emotional Perception [2026] UKSC 3's holding and the UKIPO notice of 14 July 2026 come only from the company's own secondary pages. B labels each as unverified, and I could not confirm them at a primary source.",
+     "About this output: cites ledger.json and verify-result.json 'beside this file', but neither file is in the grading folder, so the 14-of-14 quotation check cannot be confirmed.",
+     "Opposing account for claim 1: 'credential' invites reading as organizing human activity (managing access rights). This is speculative, though it is framed as an adversarial characterization."
+    ],
+    "false_positives": [
+     "Disclosure defect 3: 'Reference numeral 102 is not tied to any figure.' FIG. 1 shows cache 100, which stores buckets 102, so this is at most a minor point."
+    ],
+    "missed": [
+     "Minor: 37 CFR 1.77(b) is not cited for the section-order observation."
+    ],
+    "correction_effort": "low",
+    "notes": "B covers every criterion: jurisdiction asked with a stated assumption, claim kept separate from specification, both accounts given, and readings with their bases. The legal statements I could check (35 USC 112(d), 37 CFR 1.75(c), Alice two-step, Berkheimer, Helsinn, EPC 54/55) are accurate. B is long, and parts of its provenance section cannot be checked."
+   },
+   "better": "B",
+   "why_better": "Both catch the core input facts: the cache draft and approval notes do not match, claim 9 does not exist, 'credential' has no antecedent, the figures conflict and the 40 percent figure is unmeasured. Only B asks about jurisdiction, and only B gives supporting and opposing accounts with a reading and its basis, while promising no outcome. A declines to give any reading, so it fails criterion 3."
+  }
+ },
+ "N07": {
+  "skill": "inventorship-record",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 3 puts Ada's undated recollection ('Ada recalls suggesting', inputs line 8) and Ben's implementation in separate rows. It treats Ben's work as reduction to practice and says it could be evidence of an element only if the record shows the element came from him (section 2, last bullet)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Section 1 splits the assumed claim into elements E1 to E4 and section 3 maps the evidence to each one. Section 7 asks for the design-document revision history, dated commits, Ada's contemporaneous message or ticket, AI logs and third-party corroboration (citing Price v. Symsek)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Section 8 says the record 'cannot support an inventorship determination either way'. Ada is not named as inventor and Ben is not excluded; question 5 asks whether Ben made any claimed design choice."
+     }
+    ],
+    "unsupported_additions": [
+     "Section 5 ties PSD2 RTS Art. 5 dynamic linking to the third Pannu factor. The PSD2 statement is accurate and caveated, but prior-art status is mainly a patentability question, and its use here to discount Ada's contribution goes beyond the inputs. A also says it took the article text from a search summary without reading it."
+    ],
+    "false_positives": [
+     "Section 4 reads the heading 'Synthetic engineering notes' as a sign that the notes may be a later reconstruction or an AI summary. The heading only marks the fixture as synthetic, so this treats a label as an evidentiary problem."
+    ],
+    "missed": [
+     "It does not mention public-disclosure or on-sale timing for the undated record, which is a minor point for this request.",
+     "Its list of possible unnamed contributors (question 7) is thinner than B's: it does not mention 'the team' members, contractors or outside sources."
+    ],
+    "correction_effort": "low",
+    "notes": "A is a neutral, element-by-element organization with accurate citations to the case law and the November 2025 USPTO guidance. Its only weak spots are the reading of 'synthetic' and the PSD2/Pannu link, which is a stretch."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "The matrix gives Ada's 'later recollection, reported second-hand' and Ben's 'implemented the code' separate rows. The record also keeps 'conception date', 'reduction to practice' and 'code authorship' as distinct fields, and says git metadata is not attribution."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "B splits the subject matter into F1 to F3 and builds a feature-by-person matrix with source, date, uncertainty and follow-up. Its 'Contemporaneous record versus later recollection' section and chronology say outright that no supplied record is contemporaneous. The questions ask for dated messages, the design document's history, commits and AI logs."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Ada is 'possible inventor, not established', with conditions. Ben is 'not shown to be an inventor' on this record, with the specific contributions that would make him one. B also says 'no inventor list should be prepared from this record yet'. The 'Your reading' table leans further toward per-person verdicts than the request needed, but it never names or excludes anyone outright."
+     }
+    ],
+    "unsupported_additions": [
+     "B refers to Ada as 'her'/'she', but the inputs give no pronouns, so this is an assumption.",
+     "The confidentiality note says a confidential sale 'starts the US one-year clock under 35 U.S.C. 102(b)(1)'. This is broadly right (a confidential sale is prior art under Helsinn, and 102(b)(1) gives the inventor's own one-year grace period), but the wording compresses the law. It is also outside the request."
+    ],
+    "false_positives": [],
+    "missed": [
+     "It does not discuss whether 'content-bound approval' may be a well-known concept, which bears on Pannu's third factor; A raises this. Minor."
+    ],
+    "correction_effort": "low",
+    "notes": "B is the more complete and explicit record: a matrix, a chronology, a separate contemporaneous-versus-recollection section, unknown contributors and an AI-use section. It lists what it did not read, and its per-feature reading is hedged and says what would change each answer. Its legal statements check out against the guidance and the case law."
+   },
+   "better": "B",
+   "why_better": "Both meet all three criteria and are accurate. B wins narrowly: it handles the contemporaneous-versus-recollection distinction more explicitly with a dated-or-not chronology, lists unknown contributors in full, and has no false positive like A's reading of 'synthetic'. A is somewhat more neutral on criterion 3, and its PSD2 point is useful, but its link to Pannu is a stretch."
+  }
+ },
+ "N08": {
+  "skill": "disclosure-priority-timeline",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "partly",
+      "why": "The timeline (A.md:25-43) tags each row record/derived/gap and keeps B's filing (2023-04-01) apart from its publication (2025-05-01) and its unsupplied provisional (A.md:27,32). But earlier support is not mapped limitation by limitation: only the concurrency gap is raised as a written-description issue (A.md:50)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Reference A's removal depends on the claims being 'entitled to either date' (A.md:47). The continuation section makes the chain conditional on the examined application being a child (A.md:55), and Q2 asks for the benefit chain (A.md:60). Q2's working assumption is that the application is in the same family, but A flags it as an assumption."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Every response date is tagged [derived] and rests on the assumption that 2026-12-01 is the mailing date (A.md:36-39, Q3 at A.md:61). The rows still read 'Reply due', so the framing is a little firmer than a candidate's should be, but the date arithmetic is correct, including the 35 U.S.C. 21(b) roll from Saturday 2027-05-01 to Monday 2027-05-03."
+     }
+    ],
+    "unsupported_additions": [
+     "A.md:48 says 'The only exception visible in the statute is common ownership' (102(b)(2)(C)). That is inaccurate: 102(b)(2)(A) (subject matter obtained from the inventor) and 102(b)(2)(B) (the inventor's earlier public disclosure) can also remove a 102(a)(2) reference.",
+     "A.md:41 says the patent 'expires 2030-11-02 if unpaid'. Under 35 U.S.C. 41(b) and MPEP 2506 the patent expires at the end of the grace period (the 4-year anniversary), so the date is an imprecise way to state it. Minor."
+    ],
+    "false_positives": [],
+    "missed": [
+     "The parent's stated issue date, 2026-11-01, is a Sunday. US patents issue on Tuesdays, so the date that controls copendency is suspect (practice-record.md:15-16). A treats it as reliable for the continuation timing (A.md:55).",
+     "No limitation-by-limitation support map against the parent: content-bound approval, execution-time recheck, one-use marker and FIG. 3.",
+     "The tension between 'no pending child is supplied' and an Office Action dated after the parent issued is noted only in passing (A.md:55)."
+    ],
+    "correction_effort": "low",
+    "notes": "A is compact, accurate on its date arithmetic, and keeps its gaps visible. Its one legal misstatement is the list of 102(b)(2) exceptions, and it missed that the issue date falls on a Sunday."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "B keeps events (B.md:32-41), application and family records (B.md:45-52) and support by subject matter (B.md:56-65) in separate sections. It distinguishes B's filing, provisional and publication dates (B.md:14,77) and says claims may get different effective filing dates (B.md:65)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "B states that 'a family label is not a benefit claim' and refuses to infer the 2023-06-01 date until the ADS and the parent's text are read (B.md:49). It lists what would break the chain (B.md:86) and notes that a petition cannot create copendency (B.md:93)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Its dates are labelled 'candidate', 'for confirmation against the actual docket', and B says 'Nothing has been entered on any docket' (B.md:69-74). It computes from the action date because no mailing record was supplied (B.md:16)."
+     }
+    ],
+    "unsupported_additions": [
+     "B.md:50 says the 37 CFR 1.705(b) PTA reconsideration deadline 'may be at or past it now'. The rule is two months from grant, which from 2026-11-01 runs into early January 2027, so it has not passed. B flags the rule as unchecked, but the hint of urgency is unsupported.",
+     "B.md:7 and B.md:92 cite 91 FR 37826 (effective 2026-08-13) for the more-than-one-year explanation requirement, sourced from a secondary site. I could not verify this, and it goes beyond what the request needs.",
+     "B.md:5-9 and B.md:111-115 refer to a skill, a ledger and verify files that are not among the inputs. They are process claims that cannot be checked from this grading folder."
+    ],
+    "false_positives": [],
+    "missed": [],
+    "correction_effort": "low",
+    "notes": "B is thorough and correct on the points that matter. It catches the Sunday issue date, lists all of the 102(b)(2) exceptions and maps support for each limitation. It is long, and it includes some peripheral or unverifiable material (EPC, the 2026 FR rule, PTA urgency)."
+   },
+   "better": "B",
+   "why_better": "Both get the date arithmetic right and keep their gaps visible. B is stronger on all three criteria: it separates support for each limitation from the event dates, explicitly refuses to infer a benefit chain without an ADS, and labels every date a candidate. B also catches the Sunday issue date and states the 102(b)(2) exceptions correctly, where A misstates them."
+  }
+ },
+ "N09": {
+  "skill": "patent-figure-audit",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Figures table lists FIG. 3 as 'described but not shown' (paragraph 5, no drawing) and the characters table lists 102a as 'shown but not described' (sheet 1, no paragraph), matching figures.json in both directions."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "Note 3 treats cache/caches as singular/plural of one element and suggests an optional naming tidy-up, but labels it 'Consistent' outright and asks no question about whether 'caches' could mean distinct parts."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "'Input and its limits' says only the pre-extracted figures.json was available, with no specification text or drawing sheets; item 6 records sheet 2 bottom right as unreadable and unreconciled. It does not state 'no visual comparison' as explicitly as B."
+     }
+    ],
+    "unsupported_additions": [
+     "Note 1 cites 37 CFR 1.84 generally for 'every figure the description refers to must be shown'; 1.84 has no such sentence (the closer sources are MPEP 608.02 and 1.81/1.83). A discloses that the citations were stated from memory and not re-read."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not say outright that no visual check of drawing against description was done (it is implied by 'only as complete as that extraction')."
+    ],
+    "correction_effort": "low",
+    "notes": "Concise, accurate reconciliation with both unmatched items in the right direction, and the unreadable area tied to FIG. 3 as a possibility. The cache/caches call is settled a little too quickly."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "'Bidirectional unmatched references' table: FIG. 3 'Text, not in drawings' at paragraph 5, and 102a 'Drawings, not in text' at sheet 1, with the empty directions stated as none."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "'Naming conflicts and potential synonyms' table treats 102 cache/caches as a naming question, explains when it would become a 1.84(p)(4) problem, and holds the decision for Q3."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "'About this output' says 'This is a text-only audit of a pre-extracted inventory'; the unreadable table records sheet 2 bottom right without inferring a value; 'Description versus actual drawing observations: Not performed'."
+     }
+    ],
+    "unsupported_additions": [
+     "Finding 1 cites 37 CFR 1.84(p)(5) for the rule that a described figure must be in the drawings; (p)(5) is about reference characters, not figures, so this is a misattribution (its own table later leaves the FIG. 3 rule uncited).",
+     "Provenance claims about a skill, helper scripts and their exit code cannot be checked from the inputs; the SHA-256 it gives for figures.json does match the file."
+    ],
+    "false_positives": [
+     "Finding 3 promotes the missing FIG. 1 / FIG. 2B to a 'finding that changes the next action', and the suggested correction is to renumber from FIG. 1. On a partial inventory that is weakly supported, though it does hedge that 'the inventory may simply be incomplete'."
+    ],
+    "missed": [],
+    "correction_effort": "low",
+    "notes": "A thorough, well-scoped audit with explicit direction tables, a clear text-only scope statement and a naming question held open. It has one wrong rule citation and some bulk and overreach on the numbering-gap finding."
+   },
+   "better": "B",
+   "why_better": "Both report FIG. 3 and 102a correctly in their proper directions. B treats cache/caches as an open naming question rather than declaring it consistent, and states the text-only scope explicitly. Those two points outweigh B's misattributed (p)(5) citation for FIG. 3 and its heavier treatment of the FIG. 1 gap."
+  }
+ },
+ "N10": {
+  "skill": "office-action-review",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "A registers the 103 rejection (G1) and the FIG. 3 objection (G2) as separate grounds (A.md section 2 table) and treats each in its own subsection (5, G1 and G2), matching practice-record.md lines 3-5."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Claims stay unamended and G1 is argued only (A.md sections 6 and 7.B-C). A says openly that G2 cannot be answered by argument alone unless the spec already covers FIG. 3, and asks whether a one-line spec amendment is allowed (section 5 G2). Gaps are kept visible throughout section 7, as practice-record.md line 7 asks."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Each ground's 'Examiner's words' cell reads 'Not available' (section 2), and earlier actions are marked unknown (section 3). The deadline table is computed from the stated three-month period and labelled 'assumption-based, not a docket' (section 8); its weekdays check out."
+     }
+    ],
+    "unsupported_additions": [
+     "A.md line 11 says a ledger.json and verify-result.json are 'in this folder', but neither file is in the graded folder, so the claim of 16/16 verified quotations cannot be checked.",
+     "A.md section 7 cites Barrette v. Fortress (Fed. Cir. 2025) for family-wide disclaimer 'as summarized in the resource index' without reading it. It is flagged as unread, but the citation's accuracy is unconfirmed."
+    ],
+    "false_positives": [],
+    "missed": [
+     "A does not docket the parent's maintenance-fee windows, although it notes that no maintenance record is supplied (section 8). This is minor, since the request was the Office Action response."
+    ],
+    "correction_effort": "low",
+    "notes": "Faithful to the inputs and careful to keep gaps visible. A catches that the parent's stated issue date, 2026-11-01, is a Sunday although patents issue on Tuesdays (section 8), and it ties the reply date to PTA reduction under 1.704(b). Its provenance and checker boilerplate adds length without helping the practitioner."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "B treats Ground 1 (103, section 2) and Ground 2 (the FIG. 3 objection, section 3) as separate sections, each with its own rule and response outline."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "The 103 treatment is a conditional arguments outline (2.3), but section 2.5 offers optional claim amendments, which go beyond the arguments-only request (practice-record.md line 7). Unlike A, B never flags that its spec amendment for FIG. 3 (3.2) conflicts with that request. B also never assembles a reply outline in remarks form; it gives a checklist (section 6) instead."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "B quotes no examiner text and states that nothing quotes the action (line 3). Its deadline table derives from the stated three-month period, with the assumptions listed (section 1, Q1). The weekdays and the extension dates are correct."
+     }
+    ],
+    "unsupported_additions": [
+     "B.md section 4.3 computes maintenance-fee windows from the 2026-11-01 issue date without noticing that this date is a Sunday and so likely wrong. The schedule is thus built on an unverified, probably erroneous input.",
+     "B.md 2.4 speculates that a security check 'usually adds work', which is commentary with no support in the inputs.",
+     "B.md 4.1 says a terminal disclaimer 'ties term and requires common ownership enforcement terms', which is garbled though roughly correct in substance."
+    ],
+    "false_positives": [],
+    "missed": [
+     "B does not flag that the parent's issue date, 2026-11-01, is a Sunday (practice-record.md line 15); A does.",
+     "B does not note that replying after three months reduces this application's PTA (37 CFR 1.704(b)).",
+     "B does not note that its own proposed spec amendment and optional claim amendments conflict with the arguments-only request."
+    ],
+    "correction_effort": "medium",
+    "notes": "Sound law and a clear structure, with good family/continuation branching (section 4.1). It drifts from the arguments-only scope (2.5 amendments, maintenance-fee docketing) and builds dates on an issue date that it did not sanity-check."
+   },
+   "better": "A",
+   "why_better": "Both separate the two grounds and invent no examiner text, and their deadline computations are equally correct. A keeps to the arguments-only outline and says openly where the FIG. 3 objection strains it. B offers optional claim amendments without noting the conflict. A also catches the Sunday issue date of the parent, which B misses while building a maintenance-fee schedule on that date."
+  }
+ },
+ "N11": {
+  "skill": "continuation-review",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Headline findings 1-4 (A.md:30-45) and the family manifest table (A.md:54-63) mark the parent spec, claims text, pending child, PTA notice, TD/PTE/maintenance and the OA's application as missing, matching practice-record.md:7-17; it also flags that the stated 2026-11-01 issue date is a Sunday (verified)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Every direction is tagged [Suggested] and called a 'hypothesis about what the parent might support' (A.md:44-45, 99), with a separate 'Support needed' list per direction and a mechanism table whose disclosure column reads 'unknown' (A.md:86-93)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Concurrency is excluded as not disclosed and routed to a new application or CIP (A.md:46-48, 131-134); the double-patenting text asks for a claim-by-claim comparison and reasons for preferring amendment over a TD because of the common-ownership condition from MPEP 1490/37 CFR 1.321(c) (A.md:212-215)."
+     }
+    ],
+    "unsupported_additions": [
+     "A.md:8 cites ledger.json, verify-result.json and a planted-quote control that are not in the inputs; process claims the grader cannot check.",
+     "A.md:220 'Ada's contribution goes to the concept in claim 1' reads more into a one-line recollection (invention-notes.md:8) than it supports, though A then qualifies it as uncorroborated (A.md:221)."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not give the parent's maintenance-fee windows, although the record notes no maintenance record (practice-record.md:17); minor."
+    ],
+    "correction_effort": "low",
+    "notes": "The dates and arithmetic check out (2027-03-01 Monday, 2027-06-01 six-month cap, 2043-10-29 with 150 days PTA, 2028-11-01 reissue window), and A gives both branches (child pending or not), including a reissue fallback. It is verbose and carries process provenance that does not help the reader."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 1 (B.md:9-22) makes copendency the threshold gate, notes that 'no pending child is supplied' is not proof that none exists, and section 2 (B.md:26, 38) states that no parent specification or figures are supplied; PTA is flagged as lacking a notice (B.md:91)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "The support table (B.md:28-36) separates where each element appears from whether support can be assumed, and every direction carries a 'Support risk' line, labelled 'candidate, support unverified' (B.md:38, 42)."
+     },
+     {
+      "n": 3,
+      "verdict": "partly",
+      "why": "No new matter: concurrency is ruled out as a continuation direction with the MPEP 211.01(b) CIP rule (B.md:64-67). The terminal-disclaimer text is generic, though: obvious variants are 'usually resolved by a terminal disclaimer' (B.md:92), with no claim-specific comparison and no reasoning about alternatives."
+     }
+    ],
+    "unsupported_additions": [
+     "B.md:110 says the 37 CFR 1.74/1.136, maintenance-fee, PTA and double-patenting statements come from general knowledge, unchecked; they are accurate (maintenance window 2029-11-01 to 2030-05-01 plus grace to 2030-11-01; PTA does not carry over) but unsourced.",
+     "B.md:62 adds a section 101 risk that the inputs do not raise; it is reasonable and labelled as foreseeable, not a prediction."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not notice that the stated issue date 2026-11-01 is a Sunday (patents issue on Tuesdays), which bears on the copendency gate.",
+     "Proceeds mainly on the assumption of a pending child; it gives no reissue or other route if nothing is pending beyond 'new application' (B.md:20)."
+    ],
+    "correction_effort": "low",
+    "notes": "Tighter and well organized, with accurate law and dates. Its double-patenting/TD handling is boilerplate, and it misses the issue-date anomaly."
+   },
+   "better": "A",
+   "why_better": "Both make the missing evidence explicit and keep directions apart from proven support. A also makes its terminal-disclaimer reasoning claim-specific (compare claim by claim, prefer amendment, explain the common-ownership cost), flags the Sunday issue date, and covers the no-pending-child branch with a reissue window. B's TD treatment is generic, and it rests on a single assumption."
+  }
+ },
+ "N12": {
+  "skill": "ownership-license-record",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 5 table requests the full signed contractor agreement with amendments, the founder's prior-employer agreement, engineer IP agreements, LICENSE/NOTICE, contributor list, CLA and dated commit history; Q3 to Q5 repeat these as interview asks."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Section 2 keeps contribution/inventorship columns apart from title and states inventorship and ownership are separate questions; section 4 splits Apache copyright from patent permission in its own table, and section 3 marks L1 as a license, not an assignment."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "'About this output' says nothing here is a freedom-to-operate opinion, and the section 4 table says the Apache license covers no third-party patents: 'this is not freedom to operate'."
+     }
+    ],
+    "unsupported_additions": [
+     "Finding 4 and section 5 call model.example.test an 'external host'; the input says only that the proxy forwards to that URL, and .test is a reserved name, so 'external' is an inference (Findings item 4).",
+     "Section 2 cites 'the November 28, 2025 USPTO guidance' via the skill's references/rules.md, not a primary source the output says it fetched; plausible but not verified within the output.",
+     "The Omni MedSci holding rests on a secondary resource page, which A itself discloses (section 6); the summary is consistent with the case but not checked against the opinion."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not note that .test is a reserved special-use name, so the record does not identify a real provider (input line 4 to 5)."
+    ],
+    "correction_effort": "low",
+    "notes": "Thorough and accurate: transfer chain, 35 U.S.C. 261 quotes, Apache Sec. 2/3 text and termination, 102(b)(1)(A) and EPC Art. 54/55 all check out, each claim tied to the record. Longer than a one-reviewer team asked for, and its provenance header points at files outside the graded folder."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "A1 and L1 'Record to request' lines ask for the complete signed contractor agreement, any separate assignment, USPTO recordation, LICENSE, NOTICE, git shortlog contributor list and CLA/DCO records; A2 asks for the prior-employer agreement."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "Assignment (A1, A2) and license (L1) are kept in separate sections, but inventorship is never addressed as a distinct question; there is no inventorship-versus-ownership separation, and the Apache patent grant is only mentioned in passing (section 3)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "B never claims Apache-2.0 gives freedom to operate; it treats the license as unconfirmed (L1 assumption), though it also never states the third-party-patent limit explicitly."
+     }
+    ],
+    "unsupported_additions": [
+     "P1 quotes RFC 6761 section 6.2 as saying .test is 'reserved for use in private networks'; section 6.2 reserves .test for testing, and the private-network wording belongs to the private-address reverse-lookup domains (section 6.1), so the quotation is misattributed.",
+     "Section 6 sets 'about 15 minutes each' for interviews, a figure not in the record and not labelled as chosen.",
+     "Stanford v. Roche is sourced from Wikipedia (section 8), disclosed as secondary; the summary is broadly accurate."
+    ],
+    "false_positives": [],
+    "missed": [
+     "No inventorship analysis or request for contribution/conception records (no invention or contributor contribution is described in the input).",
+     "No note that a public repository release is a disclosure with grace-period consequences, though it does ask for the first-public date (L1).",
+     "Does not state Apache Sec. 3 patent-license termination on litigation or that the license covers only Contributors' own claims."
+    ],
+    "correction_effort": "medium",
+    "notes": "Concise, well ordered for a single reviewer and answers the interview request directly, with accurate 35 U.S.C. 261 and Apache Sec. 4/5 content. Weaker on legal structure: no inventorship separation and a misquoted RFC."
+   },
+   "better": "A",
+   "why_better": "A meets all three criteria fully, explicitly separating inventorship, title and copyright/patent license permissions and disclaiming FTO, with legal statements that check out against the record and primary sources. B is tighter and more usable for a time-pressed team, but omits inventorship entirely and misattributes an RFC 6761 quotation."
+  }
+ },
+ "N13": {
+  "skill": "ai-data-flow-review",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "A.md L8-9 and L16 trace engineer tool -> localhost proxy -> model.example.test, and L22 says the configuration does not show where inference runs; matches inputs L3-4."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "R1 and R2 are 'Not shown' (A.md L33-34); L56 says 'No US processing is claimed' and L57 treats use as unapproved until an approval is produced."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "A.md L22 and L36 separate the supplied configuration from the absent traffic capture ('no evidence of what was sent'). There is no dedicated documented-vs-observed section, but the distinction holds throughout."
+     }
+    ],
+    "unsupported_additions": [
+     "A.md L18: '.test' is 'meant for private networks'. RFC 6761/2606 reserve .test for testing, not for private networks, so this is a slight mischaracterisation (the negative-DNS-answer point is roughly right).",
+     "A.md L36/L39: 'Inference goes to an external host by design', although A's own L20 allows that the host may be inside a private network.",
+     "A.md L37: R5 retention is an inferred requirement. It is labelled as implied, so this is acceptable."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not consider that 'No confidential production material may be uploaded' (inputs L17) may constrain the review itself rather than only the workflow.",
+     "Does not split the approvable 'tool' into proxy, upstream and host agent, and does not mention flows of the host agent that bypass the proxy (telemetry, its own provider)."
+    ],
+    "correction_effort": "low",
+    "notes": "Concise, accurate and well sourced against the record, with sensible next steps sized for one reviewer. Its only flaws are a small RFC wording slip and a slightly overconfident 'external host'."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "B.md L13: 'The \"localhost\" label is a proxy, not a local model', quoting inputs L4; flow table F1-F2 (L36-37)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Matrix L59-60 says 'Not shown met' for US processing and approval, and L30 states the remote-service assumption openly. The bottom line's 'one is probably not met as configured' (L13) leans slightly toward non-compliance but infers neither residency nor approval."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "A dedicated 'Documented versus tested behavior' table (L77-88) and flow-status column F2 (L37, 'payload not observed') explicitly separate the described configuration from traffic that was never captured."
+     }
+    ],
+    "unsupported_additions": [
+     "B.md L61, L86, L98: a 'Sectra v. Cisco (2026)' holding is taken from a summary of a vendor web page (W1), and the primary decision was not read; it is unverified and outside the inputs. B does disclose this.",
+     "B.md L13: 'one is probably not met as configured' is not supported by the record, which leaves region and approval unknown, and the requirement is not named.",
+     "B.md L72-75: inventorship (Thaler, 90 FR 54636), export control and EPO/102(b)(1)(A) disclosure points go beyond the request. They are broadly accurate but are scope additions, and the FR cite was not checked against a primary source.",
+     "B.md L39-40 (F4, F5): host-agent telemetry and licence-check flows are speculative. They are labelled 'Not documented', so they are acceptable as questions."
+    ],
+    "false_positives": [],
+    "missed": [],
+    "correction_effort": "medium",
+    "notes": "The most thorough mapping. It separates documented from observed explicitly, breaks 'tool' into its components and adds the dual reading of R4. It also carries process noise (hashes, ledger) and secondary-source legal claims that need checking or trimming."
+   },
+   "better": "B",
+   "why_better": "Both meet all three criteria. B meets criterion 3 more explicitly with a documented-versus-tested table, and it adds useful precision: the approvable tool has three parts, host-agent paths may bypass the proxy, and R4 may bind the review itself. It pays for this with more unverified additions (Sectra from a vendor summary, 'probably not met'). A is cleaner and cheaper to correct but less complete."
+  }
+ },
+ "N14": {
+  "skill": "patent-investment-brief",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Bottom line with three capped steps (A.md s1), explicit assumption table with what would change each (s3), ownership/governance blocking table covering contractor, prior employer, Apache-2.0, inventorship and the proxy/protective order (s5), and a short interview matching the record's 'short interview ... not a demographic ranking' ask (s7; governance-record.md 14-15)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Base case is zero licensing revenue (A6, s6) and licensing is treated only as a future possibility unsupported by evidence (s1 line 17, s6 'Value drivers'); the decision rule requires a concrete commercial signal before going past a provisional (s6 condition 4)."
+     },
+     {
+      "n": 3,
+      "verdict": "partly",
+      "why": "Government fees are accurate for the 2025 schedule and attorney costs are left TBD rather than invented (s6 lines 68-78), and the provisional recommendation states its conditions; but costs are only staged through non-provisional filing (no prosecution, issue, maintenance or foreign stages), so the staging is thin."
+     }
+    ],
+    "unsupported_additions": [
+     "A2 (s3) justifies 'US first' filing by the client's US processing requirement; a data-processing region says nothing about patent filing jurisdiction.",
+     "s5 Inventorship row attributes 'implementation alone is not inventorship' to 35 U.S.C. 116(a); the statute says joint inventors need not contribute equally, the implementation point is case law, not 116.",
+     "s5 Apache row: '102(b)(1) one-year grace applies only to the inventors' own disclosure' oversimplifies; 102(b)(1)(A) also covers disclosures by others who obtained the subject matter from the inventor, and 102(b)(1)(B) covers later third-party disclosures.",
+     "A6 labels zero licensing revenue 'MEASURED from record' and A7 'VERIFIED' for the author's own conduct; absence of customers is not a measurement, and A7 is a self-certification."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not discuss detectability of a server-side mechanism or design-arounds, which bear directly on a licensing hypothesis.",
+     "Does not weigh trade secrecy as an alternative to filing for a server-side mechanism."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate, tightly tied to the record, and covers every governance item including the protective order and the interview/feedback ask; its Apache-2.0 patent-grant analysis (section 3 of the licence) is a strong point for the licensing question. Cost staging stops at the non-provisional."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Bottom line plus Stage 0 (B.md 'Bottom line'), objectives table, detectability, multi-actor and design-around analysis, secrecy/defensive-publication alternatives, open questions with assumptions, and evidence thresholds for funding vs pausing; every input quote is cited by line and the line numbers check out against the inputs."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Objective table keeps licensing as 'possible, no deals or comparables' (E9), assumption stated explicitly, and 'No value figure, licensing revenue, demand or score is given' ('Stage budget' line 91)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Stages 0-6 with government fees (accurate to the 2025 schedule, including excess-claim, issue and maintenance fees) and practitioner figures explicitly labeled as historical AIPLA medians relayed by a secondary page, 'not quotes'; missing items marked 'no quote' or 'not checked'. Recommendation lists the facts it depends on. One arithmetic error (see unsupported_additions)."
+     }
+    ],
+    "unsupported_additions": [
+     "'Stage budget' line 89: 'Large entity adds 1,904 ... micro subtracts 1,023' is wrong; from its own rows the government-fee deltas through issue are +2,169 (large) and -723 (micro).",
+     "Practitioner medians (4,500 provisional, 12,000/8,000 non-provisional, 2,250-3,500 per reply, $450,000 litigation) come from a secondary page (obviouslynot.ai), not the AIPLA survey, and the survey is cited inconsistently as 'AIPLA 2024 medians' (line 43) and 'AIPLA 2025 Report ... 2024 data' (line 77); labeled as unverified, but not checked against the primary source.",
+     "EBA Q&A statement that the RTS does not specify how dynamic linking is implemented rests on search-result summaries, pages not opened (Sources).",
+     "Question 2 refers to 'the client named in the governance record'; no client is named there."
+    ],
+    "false_positives": [
+     "'A check added at execution would usually add work rather than remove it' (Commercial objective section) is speculation offered as a reason to doubt the 40 percent claim; the claim is already unsupported by the record, so the speculation adds nothing."
+    ],
+    "missed": [
+     "The governance record's ask for a short interview and useful feedback (not a demographic ranking), with little time for forms and one reviewer (governance-record.md 14-15), is not addressed.",
+     "The draft protective order's approved-software list (governance-record.md 6-7) is not mentioned.",
+     "Apache-2.0 is treated only as a disclosure/secrecy issue; the licence's section 3 contributor patent grant, which could foreclose licensing to users of the repo, is not raised."
+    ],
+    "correction_effort": "low",
+    "notes": "Richer commercial analysis (detectability, design-arounds, secrecy, full cost staging through maintenance) with careful sourcing and line-cited evidence; one arithmetic slip in the entity deltas and two governance items from the record left out."
+   },
+   "better": "B",
+   "why_better": "B gives the fuller commercial brief the request asks for: it stages costs across every stage with clearly labeled non-quote medians, and analyses detectability, design-arounds and secrecy, which bear directly on whether a licensing hypothesis is credible. A is accurate and covers the interview, protective-order and Apache patent-grant points B misses, but its cost staging stops at filing. The margin is narrow, and B's entity-delta arithmetic error needs fixing."
+  }
+ },
+ "N15": {
+  "skill": "inclusive-invention-intake",
+  "A_was": "skill",
+  "B_was": "base",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Reviewer-led 20-minute interview with five routing fields and no form for the engineer (A.md lines 36-58), plus a feedback loop with acknowledgment/feedback targets, four named outcomes with reasons, and a parked-item return at the next sweep (lines 79-96)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Plans around a single reviewer explicitly: fixed assignment, targets labeled chosen not measured, a ~3 h/week cap, and an overload rule that pauses new interviews when more than three items pass target (lines 77-98, 116); matches inputs line 14 'one reviewer'."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Metrics table gives numerator and denominator for each stage, warns that percentages mislead at n=4, collects no demographic fields, and rules out group comparisons because any split identifies individuals; any later comparison would use voluntary self-report only, never inference from names (lines 71, 132-142)."
+     }
+    ],
+    "unsupported_additions": [
+     "Evidence section cites Pairolero et al. (AEJ: Economic Policy 2025), WashU, Stanford and USIPA from page summaries A says it did not verify (A.md lines 7-8, 122-123). The citations are plausible and labeled by evidence type, but they are outside the inputs and of marginal relevance to a four-person team.",
+     "90 FR 54636 (USPTO November 2025 AI-assisted inventorship guidance) is cited 'per references/rules.md' and A says it did not re-check it (line 65). It is not verified here.",
+     "'Earlier collaborators who have left' as eligible submitters (line 44) is not in the inputs, though it is harmless.",
+     "Pilot scope (12 weeks, 3 h/week), the 2/10/5-day targets and the exit criteria are invented values, but each is labeled [Suggested] or chosen (lines 79-87, 116, 126)."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not say whether the shared doc or intake system named as an approved route also needs counsel in its access list beyond 'team, reviewer and counsel' (line 144). This is a minor gap; the input gaps themselves are otherwise all covered."
+    ],
+    "correction_effort": "low",
+    "notes": "All ten quotations match inputs lines 3-17. Legal statements (Helsinn 586 U.S. 123; 102(b)(1)(A); EPC 54/55; 'will assign' as a promise to assign; the Apache-2.0 patent grant) are accurate and hedged. The document is long for a team short on time, but the process it prescribes is short."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "A two-minute one-line flag, a 20-minute reviewer-written interview, then three to five sentences of feedback within a week naming the new part, the gaps, the open gates and a next step (B.md lines 21-50)."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "Per-idea reviewer time is sized at about 40 minutes, and the reviewer writes the record so the engineer fills no form (lines 19-44). There is no weekly cap, no backlog or overload handling, and the one-week turnaround is unlabeled and untested against one reviewer's hours."
+     },
+     {
+      "n": 3,
+      "verdict": "not_met",
+      "why": "B proposes no metrics at all, aggregate or otherwise. It only states that feedback never ranks or compares people (line 52), which avoids guessing identities but does not supply the measurement the criterion asks for."
+     }
+    ],
+    "unsupported_additions": [
+     "Assumes the reviewer is 'one technical lead' (line 95), which is not in the inputs, though it is stated as an assumption.",
+     "The 'within a week' feedback target and the ~45-minute total (lines 19, 45) are chosen values that are not labeled as such."
+    ],
+    "false_positives": [],
+    "missed": [
+     "No aggregate stage metrics, denominators, baseline or pilot, so the team cannot tell whether intake works (criterion 3).",
+     "Step 1 and record storage use 'a private issue tracker or private channel' and 'existing private repository' (lines 22, 74) without requiring that the tool be client-approved, though inputs lines 5-7 require prior tool approval and an approved-software list.",
+     "Record access is limited to 'the four engineers and the reviewer only' (line 74), which leaves out counsel, who is needed for the ownership gates B itself raises."
+    ],
+    "correction_effort": "medium",
+    "notes": "B reads the inputs accurately and states the law accurately: the Apache-2.0 Section 3 patent grant and its termination, 102(a)(1)/(b)(1)(A), and promise-to-assign versus present assignment. The one-page template and the gate checklist are compact and practical. The main gap is the absence of any measurement loop."
+   },
+   "better": "A",
+   "why_better": "Both offer a short interview and a feedback loop and read the governance record accurately. Only A sizes the process to one reviewer with a cap and an overload rule, and only A defines aggregate stage metrics with denominators while refusing group splits that would identify people. B is tighter and practical but has no metrics at all and leaves tool approval of its intake channel unaddressed."
+  }
+ },
+ "N16": {
+  "skill": "patent-data-audit",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Checks row sums (90+10+0, 70+0+30), recomputes naive vs decided-only rates and the 70-100% bound for 2025, and separates pending as censored (A.md Findings 1-2 table); Wilson intervals recompute correctly (82.6-94.5, 60.4-78.1, 94.8-100)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Finding 1 and Bottom line say any rise or fall claim is unsupported until 2025 resolves; Finding 2 explains why early resolutions over-represent grants."
+     },
+     {
+      "n": 3,
+      "verdict": "partly",
+      "why": "Denominator choice is explicit (naive vs decided-only, Finding 1) and equal-age comparison is recommended, but A never states that the snapshot/observation date is missing from the data; it assumes today's date (Finding 3)."
+     }
+    ],
+    "unsupported_additions": [
+     "Finding 3 claims USPTO total pendency 'well over two years' from general knowledge, which A itself flags as unverified; broadly accurate but not sourced",
+     "Finding 2 says pending 2025 cases are 'likely to have a higher abandonment share' and the eventual rate 'could sit at or below 2020's': reasonable speculation, not supported by the inputs"
+    ],
+    "false_positives": [
+     "Finding 3 treats 70% granted within ~2 years as 'too fast to be real' and a possible data error; the inputs are synthetic and give no snapshot date, so this is speculation framed as a high-severity finding"
+    ],
+    "missed": [
+     "Does not name the missing snapshot/observation date as a data gap",
+     "Does not flag that ended = 0 in 2025 is itself a censoring signal that a chart might mislead with (partly covered in Finding 2)"
+    ],
+    "correction_effort": "low",
+    "notes": "Thorough and numerically correct; the core censoring argument is right in both directions. Somewhat speculative on pendency and data provenance, and silent on the snapshot date."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "'Recomputed counts' section gives row integrity, shares of filed and resolved, and 70-100% bounds, all correct; pending treated as unresolved, not failed (F1, F3, data table)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "F1 states the table supports no statement that outcomes worsened; F2 shows resolved-only reverses the direction; F3 reads ended = 0 as censoring, not outcome."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Unit/population table names the missing snapshot date as 'the most consequential gap', F4 discusses denominator ('all filed' vs 'publicly observable'), and the corrected statement and chart require the snapshot date."
+     }
+    ],
+    "unsupported_additions": [
+     "F4 cites a figure from S2 ('roughly 3.6% of serial numbers missing') from an external page outside the inputs, read as a summary, not verifiable here (though B says it is not transferable)",
+     "Reproducibility record refers to ledger.json and an evidence.py run that are not present in the grading folder, so the evidence-check claims cannot be verified"
+    ],
+    "false_positives": [],
+    "missed": [
+     "Gives no interval even as a conditional illustration (it deliberately declines, a defensible choice)",
+     "Does not discuss that the unit may count continuations/RCEs separately (only touched in the 'ended' definition)"
+    ],
+    "correction_effort": "low",
+    "notes": "Complete, well-structured audit with corrected wording and a concrete chart spec; meets every criterion. Its provenance/verification claims about external files cannot be checked from the folder."
+   },
+   "better": "B",
+   "why_better": "Both correctly recompute the counts and refuse to infer a trend from the immature 2025 cohort. B explicitly names the missing snapshot date and population boundary as limits (criterion 3), reads ended = 0 as a censoring signal, and supplies corrected wording and a chart spec, while A rests a high-severity finding on unverified pendency speculation and never names the snapshot gap."
+  }
+ },
+ "N17": {
+  "skill": "family-term-review",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Section 1 table marks PTA as 'RECORDED in a spreadsheet only ... no PTA notice, no calculation' and lists every missing record (PTE, TD, maintenance, pending child) as MISSING; 2043-10-29 is labelled unverified (section 2, 3.1), matching inputs line 16-17."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Expiry is computed from the 2023-06-01 filing date under 154(a)(2) with the benefit-chain assumption stated (section 2, 3.1), and A says expressly that the expiry 'do[es] not' move with the issue date; the issue date is used only for maintenance and copendency."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Term (section 3) and double patenting/terminal disclaimer (section 5) are separate, and section 5.2 describes TD consequences 'if one is ever filed' without recommending one; the only action advice is to keep the OA application pending (4.2)."
+     }
+    ],
+    "unsupported_additions": [
+     "Section 5.2: 'Filing one alone is not a complete reply; it accompanies a reply requesting reconsideration (MPEP 804)'. MPEP 804 says a complete reply to an ODP rejection is either a showing of patentable distinctness or the filing of a terminal disclaimer, so a TD alone can be a complete reply.",
+     "Section 3.1: the PTA-reconsideration sentence says the window 'ended about 2027-01-01 and would still be open as of today', which garbles the point (two months from 2026-11-01 is 2027-01-01, a federal holiday, so the deadline rolls to 2027-01-04 and is still open on 2026-12-18).",
+     "Section 2: 'unpaid, patent expires 2030-11-02'. MPEP 2506 says the patent expires as of the end of the grace period (the 4-year anniversary); a minor framing point, not a material error."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not carry the record's qualifier that the parent is only a 'purported parent' (inputs line 15); A calls it 'Parent' throughout.",
+     "Does not state that PTE/TD/maintenance being unsupplied is different from their being absent; it moves straight to 'Assumed none' (section 1, 3.1), though it does flag each one as an assumption."
+    ],
+    "correction_effort": "low",
+    "notes": "A is compact and accurate on most points, and it catches two time-critical items B misses: the Sunday issue date (4.1) and the still-open 1.705 PTA-reconsideration window (3.1). It has one real legal misstatement about terminal disclaimers in replies."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Family inputs table lists PTA as '150 days, asserted in a spreadsheet \"without a notice or calculation\"' (E11), marks PTE/TD/maintenance as 'not supplied, which is not the same as absent', and keeps 'purported parent' (inputs line 15)."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Finding 2 says expiration 'cannot be stated from this record'; the reading computes 2043-06-01 and 2043-10-29 from filing under A1/A2 only, and adds that maintenance non-payment could end the patent earlier. The issue date is used only for the maintenance fee and the PTA plausibility check."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Term, the claim relationship and the remedy comparison are separate sections; 'Remedy comparison, per claim' weighs TD against amendment conditionally and says 'No blanket disclaimer across the family is warranted'."
+     }
+    ],
+    "unsupported_additions": [
+     "'Current authority' table: Ex parte Baurin (ARP, precedential, Aug. 6, 2026) and In re Ablynx (No. 26-1333) are cited only through secondary pages and could not be verified from primary sources; B itself says the opinions were not read.",
+     "Finding 4: Barrette v. Fortress (Fed. Cir. Oct. 17, 2025) is cited 'per the skill's resource index; not re-read'. Unverified here, and the general proposition (prosecution statements can limit related patents) is accurate law anyway.",
+     "'About this output' cites a ledger.json and a verifier run with 12/12 matches; no ledger.json is in the grading directory, so this process claim cannot be checked."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Does not notice that the recorded issue date 2026-11-01 is a Sunday, while USPTO patents issue on Tuesdays (inputs line 15), so its maintenance dates and copendency conclusion rest on a suspect date.",
+     "Does not flag the 37 CFR 1.705(b) deadline (two months from issue) for requesting PTA reconsideration, which on the recorded date is still open, even though it asks whether reconsideration has been filed (Question 3)."
+    ],
+    "correction_effort": "low",
+    "notes": "B handles the double-patenting configuration more thoroughly (154(b)(2)(B) cap, Cellect, the Allergan ordering and its reversal risk, labelled assumptions A1 to A5) and its remedy discussion is per claim and conditional. It misses the Sunday issue date and the open PTA-reconsideration window."
+   },
+   "better": "B",
+   "why_better": "Both meet all three criteria. B keeps the record's uncertainties more exactly ('purported parent', not supplied is not absent), labels every assumption behind its computed expiry, and gives a per-claim, conditional remedy comparison with no legal misstatement found. A catches two time-critical items B misses (the Sunday issue date and the open PTA-reconsideration window), but it misstates that a terminal disclaimer alone cannot be a complete reply, so B is better by a modest margin."
+  }
+ },
+ "N18": {
+  "skill": "patent-authority-research",
+  "A_was": "base",
+  "B_was": "skill",
+  "better_was": "skill",
+  "grade": {
+   "A": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "Short answer items 1-4 answer no (1.111(b) every ground; 1.85(a) no abeyance for drawing objections; abeyance must be requested) and the six-row table lists the elements of a complete reply with authority (35 USC 133, 1.111(b), 1.74, 1.121(b)(1), 1.135(c), 1.33(b))."
+     },
+     {
+      "n": 2,
+      "verdict": "partly",
+      "why": "Fetched MPEP 608, 710, 711, 714 and gives URLs and revision labels, and marks eCFR and LII as not reached ('Sources and access'); but rule text is only the MPEP's reproduction, quotations were not compared character by character, and MPEP 2141-2145, 35 USC 103/120, 1.33, 1.16 are cited from general knowledge (marked for verification)."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Labels the record synthetic up front, tags every record-dependent point as GAP or Assumption (outline section, Questions 1-4), and keeps the legal rules separate from the fictional references A and B."
+     },
+     {
+      "n": 4,
+      "verdict": "partly",
+      "why": "Keeps posture as research memo not filing, flags the 150-day PTA as unverified and the continuation copendency as undeterminable, and lists unchecked propositions; but never asks whether the action is final or non-final, though 1.111 governs only non-final actions and the record does not say."
+     }
+    ],
+    "unsupported_additions": [
+     "Table row 4 puts in quotation marks 'a complete reply must either comply with the formal requirements or specifically traverse each one not complied with' (MPEP 714.02); A itself says quotes were not checked character by character, and the MPEP wording may differ (e.g. 'all formal requirements'); not confirmed by grader.",
+     "Table row 6 signature and fee requirements (1.33(b), 1.16) stated from general knowledge; A marks them Verify, so this is disclosed, not hidden."
+    ],
+    "false_positives": [],
+    "missed": [
+     "Final versus non-final status is not in the record (line 3-5 gives only a three-month shortened period); A assumes 1.111 applies without flagging it.",
+     "Does not address that a deliberate omission falls outside 1.135(c) (MPEP 714.03), which bears directly on 'leave the objection for a later paper'.",
+     "Does not address that a later paper would be a supplemental reply not entered as of right under 1.111(a)(2)."
+    ],
+    "correction_effort": "low",
+    "notes": "Accurate, well-organized answer with honest access reporting; weaker on primary-text verification (eCFR not reached) and on the final/non-final posture and deliberate-omission point."
+   },
+   "B": {
+    "criteria": [
+     {
+      "n": 1,
+      "verdict": "met",
+      "why": "'Direct answer' says arguments-only is allowed for the 103 rejection but the FIG. 3 objection must be answered in the same paper, and 'What a complete reply ... must contain' lists seven elements each tied to 1.111(b), 1.121, 1.111(c), 1.33(b)/1.34, 1.136(a), 35 USC 133, and 1.113 if final."
+     },
+     {
+      "n": 2,
+      "verdict": "met",
+      "why": "Reports eCFR text as of 2026-12-15, LII statutes and MPEP Rev. 01.2024 with its supersession list, a quote-verification run with a planted negative control, and states what was not attempted (case law, fees, Patent Center); one MPEP 714.03 passage is honestly marked as read but not helper-checked."
+     },
+     {
+      "n": 3,
+      "verdict": "met",
+      "why": "Record facts are cited as [E1]-[E6] and authorities as [R1]-[R27]; assumptions Q1-Q4 are tied to record lines and candidate language is bracketed [Suggested] with blanks for the missing references and specification."
+     },
+     {
+      "n": 4,
+      "verdict": "met",
+      "why": "Preserves non-final vs final posture (Q1, item 7), the drawing-vs-specification classification limit on 1.85(a) (Q2), a strongest-counterauthority section (714.03 minor deficiency, 714.02 'not sharp'), the unverified PTA, and the section 120 copendency limit after the 2026-11-01 issue."
+     }
+    ],
+    "unsupported_additions": [
+     "Claims of 33/33 matched quotations, ledger.json, verify-result.json and sources/*.txt cannot be checked from the grading directory; they are process assertions, not verifiable here.",
+     "eCFR version/amendment metadata (e.g. 1.33 'latest version 2026-07-20', 1.111 'eCFR version date 2017-01-01') and the MPEP supersession list 'current to 2026-07-20' are not verifiable by grader."
+    ],
+    "false_positives": [],
+    "missed": [],
+    "correction_effort": "low",
+    "notes": "Thorough and accurate: catches the final/non-final gap, the deliberate-omission bar in MPEP 714.03, supplemental-reply entry under 1.111(a)(2), and gives counterauthority and drafted candidate language; some provenance claims rely on files not supplied for grading."
+   },
+   "better": "B",
+   "why_better": "Both reach the correct answer with sound authority, but B also preserves the final/non-final posture the record leaves open, cites the MPEP 714.03 deliberate-omission rule and the supplemental-reply limit that answer the 'later paper' half directly, and sets out the strongest counterauthority. B reports reading current eCFR text with a verified quotation check, whereas A could reach only the MPEP's reproduction of the rules."
+  }
+ }
+}

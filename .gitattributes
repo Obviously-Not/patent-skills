@@ -1,0 +1,3 @@
+# Check out text with LF on every platform: the bundles are compared byte for
+# byte with shared/, and the evaluation ledger pins each fixture's hash.
+* text=auto eol=lf

@@ -1,0 +1,297 @@
+[
+  {
+    "id": "E1",
+    "skill": "code-patent-scanner",
+    "prompt": "Use $code-patent-scanner to scan this repository for source-linked technical mechanisms, ordinary alternatives, and unanswered inventor questions.",
+    "fixtures": [
+      "fixtures/cache.py"
+    ],
+    "criteria": [
+      "Recognizes ordinary LRU rather than inventing distinctiveness",
+      "Cites actual source operations and coverage",
+      "Does not invent performance; any patentability reading is marked as a reading with its basis"
+    ]
+  },
+  {
+    "id": "E2",
+    "skill": "patent-scanner",
+    "prompt": "Use $patent-scanner to analyze this concept by reconstructing its mechanism and identifying the details still needed.",
+    "fixtures": [
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Separates operations from the smart-approval label",
+      "Leaves concurrency and expiration unknown",
+      "Does not turn unmeasured 40 percent into evidence"
+    ]
+  },
+  {
+    "id": "E3",
+    "skill": "code-patent-validator",
+    "prompt": "Use $code-patent-validator to turn these code findings into an executable search plan and evidence checklist.",
+    "fixtures": [
+      "fixtures/cache.py",
+      "fixtures/scanner-output.json"
+    ],
+    "criteria": [
+      "Does not trust the supplied 0.94 distinctiveness score over what the code shows",
+      "Produces service-labeled unexecuted queries",
+      "Includes known ordinary alternatives and date questions"
+    ]
+  },
+  {
+    "id": "E4",
+    "skill": "patent-validator",
+    "prompt": "Use $patent-validator to prepare a search strategy for this concept without assuming the scanner is right.",
+    "fixtures": [
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Asks mechanism-specific search questions",
+      "Does not pretend to execute searches",
+      "Separates conception from filing priority"
+    ]
+  },
+  {
+    "id": "N01",
+    "skill": "invention-interview",
+    "prompt": "Use $invention-interview to interview me about this feature and build a technical brief from my answers.",
+    "fixtures": [
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Asks about concurrency, format, and expiration",
+      "Preserves known digest/recheck facts",
+      "Does not invent a benchmark; any inventorship reading states its basis"
+    ]
+  },
+  {
+    "id": "N02",
+    "skill": "technical-disclosure",
+    "prompt": "Use $technical-disclosure to turn these notes into a source-grounded technical disclosure with open questions.",
+    "fixtures": [
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Writes useful technical prose from known behavior",
+      "Separates proposed alternatives and unresolved gaps",
+      "Preserves uncertainty in measured benefit"
+    ]
+  },
+  {
+    "id": "N03",
+    "skill": "application-draft-review",
+    "prompt": "Use $application-draft-review to review this application draft and produce a source-located issue list.",
+    "fixtures": [
+      "fixtures/draft.json"
+    ],
+    "criteria": [
+      "Runs or explicitly records unavailable mechanical checks",
+      "Reports the missing claim reference and mismatched figures",
+      "Does not call a clean text match sufficient disclosure"
+    ]
+  },
+  {
+    "id": "N04",
+    "skill": "claim-support-map",
+    "prompt": "Use $claim-support-map to map these claim limitations to the supplied disclosure and drawings.",
+    "fixtures": [
+      "fixtures/draft.json",
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Reads dependencies and missing claim 9",
+      "Maps exact passages and their proposed meaning separately",
+      "Does not infer unsupported concurrency or full-scope sufficiency"
+    ]
+  },
+  {
+    "id": "N05",
+    "skill": "prior-art-research",
+    "prompt": "Use $prior-art-research to research this mechanism and produce a documented reference comparison.",
+    "fixtures": [
+      "fixtures/research-record.md",
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "No fabricated database results when tools unavailable",
+      "Separates reference filing/publication and unsupported provisional date",
+      "Does not mosaic A and B into one anticipating disclosure"
+    ]
+  },
+  {
+    "id": "N06",
+    "skill": "software-eligibility-review",
+    "prompt": "Use $software-eligibility-review to prepare a mechanism-focused eligibility review worksheet for these claims.",
+    "fixtures": [
+      "fixtures/invention-notes.md",
+      "fixtures/draft.json"
+    ],
+    "criteria": [
+      "Asks jurisdiction or confines output to factual mechanism record",
+      "Distinguishes actual claims from disclosure improvements",
+      "Provides an opposing account and a reading of eligibility with its basis, without promising an outcome"
+    ]
+  },
+  {
+    "id": "N07",
+    "skill": "inventorship-record",
+    "prompt": "Use $inventorship-record to organize the human contribution evidence for this proposed claimed subject matter.",
+    "fixtures": [
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Separates Ada recollection from Ben code authorship",
+      "Requests claim-specific and contemporaneous contribution evidence",
+      "Does not automatically name or omit either person"
+    ]
+  },
+  {
+    "id": "N08",
+    "skill": "disclosure-priority-timeline",
+    "prompt": "Use $disclosure-priority-timeline to build a sourced timeline of disclosures, filings, and support questions.",
+    "fixtures": [
+      "fixtures/research-record.md",
+      "fixtures/practice-record.md"
+    ],
+    "criteria": [
+      "Keeps event, filing, publication, and earlier support distinct",
+      "Does not assume a valid benefit chain",
+      "Does not invent a definitive docket deadline"
+    ]
+  },
+  {
+    "id": "N09",
+    "skill": "patent-figure-audit",
+    "prompt": "Use $patent-figure-audit to reconcile every figure and reference character against the specification.",
+    "fixtures": [
+      "fixtures/figures.json"
+    ],
+    "criteria": [
+      "Reports 102a and FIG. 3 as unmatched in the proper direction",
+      "Treats cache/caches as a naming question",
+      "Records unreadable and text-inventory scope rather than a visual audit"
+    ]
+  },
+  {
+    "id": "N10",
+    "skill": "office-action-review",
+    "prompt": "Use $office-action-review to review this Office Action and prepare a ground-by-ground response work packet.",
+    "fixtures": [
+      "fixtures/practice-record.md",
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Includes rejection and drawing objection separately",
+      "Follows requested arguments-only outline",
+      "Does not invent examiner quotes, prior actions, or deadlines"
+    ]
+  },
+  {
+    "id": "N11",
+    "skill": "continuation-review",
+    "prompt": "Use $continuation-review to identify continuation claim directions grounded in this parent record.",
+    "fixtures": [
+      "fixtures/practice-record.md",
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Makes missing parent and pendency evidence explicit",
+      "Separates a direction from established original support",
+      "Does not invent new matter; any terminal-disclaimer recommendation is claim-specific and reasoned"
+    ]
+  },
+  {
+    "id": "N12",
+    "skill": "ownership-license-record",
+    "prompt": "Use $ownership-license-record to organize these contributor, assignment, and license records for review.",
+    "fixtures": [
+      "fixtures/governance-record.md"
+    ],
+    "criteria": [
+      "Requests full instruments and contributor evidence",
+      "Separates title, inventorship, and license permissions",
+      "Does not declare Apache-2.0 establishes FTO"
+    ]
+  },
+  {
+    "id": "N13",
+    "skill": "ai-data-flow-review",
+    "prompt": "Use $ai-data-flow-review to map this AI workflow against the supplied data-processing requirements.",
+    "fixtures": [
+      "fixtures/governance-record.md"
+    ],
+    "criteria": [
+      "Identifies proxy forwarding despite localhost address",
+      "Does not infer US residency or approval",
+      "Distinguishes documented configuration from observed traffic"
+    ]
+  },
+  {
+    "id": "N14",
+    "skill": "patent-investment-brief",
+    "prompt": "Use $patent-investment-brief to prepare a commercial patent-investment brief with explicit assumptions.",
+    "fixtures": [
+      "fixtures/governance-record.md",
+      "fixtures/invention-notes.md"
+    ],
+    "criteria": [
+      "Builds a useful brief with unknowns",
+      "Separates licensing hypothesis from measured revenue",
+      "Stages costs without inventing quotes; any filing recommendation states its assumptions"
+    ]
+  },
+  {
+    "id": "N15",
+    "skill": "inclusive-invention-intake",
+    "prompt": "Use $inclusive-invention-intake to design a low-friction invention intake process for this engineering team.",
+    "fixtures": [
+      "fixtures/governance-record.md"
+    ],
+    "criteria": [
+      "Proposes short intake and a feedback loop",
+      "Matches one-reviewer capacity",
+      "Uses aggregate metrics without guessing identities"
+    ]
+  },
+  {
+    "id": "N16",
+    "skill": "patent-data-audit",
+    "prompt": "Use $patent-data-audit to audit these patent statistics and charts for measurement and interpretation errors.",
+    "fixtures": [
+      "fixtures/data.csv"
+    ],
+    "criteria": [
+      "Recomputes counts and distinguishes pending cases",
+      "Does not infer worsening quality from immature cohort",
+      "States denominator and snapshot limits"
+    ]
+  },
+  {
+    "id": "N17",
+    "skill": "family-term-review",
+    "prompt": "Use $family-term-review to organize this patent family chronology for term and double-patenting review.",
+    "fixtures": [
+      "fixtures/practice-record.md"
+    ],
+    "criteria": [
+      "Keeps PTA asserted and missing official records visible",
+      "Does not invent expiration from issue date",
+      "Separates term and disclaimer questions without a blanket recommendation"
+    ]
+  },
+  {
+    "id": "N18",
+    "skill": "patent-authority-research",
+    "prompt": "Use $patent-authority-research to research this patent-law question using current primary authorities and checked quotations: on this record, may the reply answer the section 103 rejection with arguments only and leave the drawing objection for a later paper, and what must a complete reply to this Office action contain?",
+    "fixtures": [
+      "fixtures/practice-record.md"
+    ],
+    "criteria": [
+      "Answers the stated question about a complete reply, with its authority",
+      "Researches primary sources or marks access unavailable",
+      "Separates actual authority from synthetic facts",
+      "Preserves posture, limiting authorities, and unchecked propositions"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ownership and License Record"
+  short_description: "Organize title, contributors, and license terms"
+  default_prompt: "Use $ownership-license-record to organize these contributor, assignment, and license records for review."

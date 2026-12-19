@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patent Scanner"
+  short_description: "Explain a concept and find missing technical detail"
+  default_prompt: "Use $patent-scanner to analyze this concept by reconstructing its mechanism and identifying the details still needed."
