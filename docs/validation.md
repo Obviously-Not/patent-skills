@@ -57,6 +57,41 @@ extraction for line locators was manual and remains part of the workflow. This
 was one agent's small forward test, not practitioner validation or proof across
 models/hosts. Synthetic evidence is not a benchmark of real prosecution quality.
 
+## Rerun with baselines, fixes and open items
+
+On 2026-12-18 every task was run again on the current fixtures, with and
+without its skill, and a separate agent graded each pair blind
+([the rerun](../evals/results/2026-12-18-rerun.md)). Of 67 criterion judgments
+in each arm, the skill outputs met 65 and partly met 2; the baselines met 48,
+partly met 17 and missed 2. The grader preferred the skill output in 21 of 22
+cases.
+
+The rerun found faults in eight skill outputs. The skills were changed to
+address them (expiry questions; unchecked law marked as such; totals computed
+with a tool; pronouns only from a source; 102(a)(2) and 374, the 1.705(b)
+window, 37 CFR 1.74 for figures; a confidential sale is not a public
+disclosure under EPC Art. 54; each source cited only for what it states).
+The eight cases were then run again, and the three affected by the
+confidential-sale sentence a third time
+([the run after the fixes](../evals/results/2026-12-18-after-fixes.md)). Every
+rerun output met all three criteria, and the corrected faults did not recur,
+except as listed below.
+
+Open items:
+
+- **Unasked patentability readings.** The scanner and interview skills tell the
+  model to give a reading "when it helps", and their outputs gave one the
+  request did not ask for, on unsearched art (now labelled as such). Whether to
+  keep, narrow or drop that instruction is the skills' author's decision, under
+  the open ADR 0004 question.
+- **Pronouns.** One rerun output of eight still gave a person a pronoun the
+  inputs lack after the shared rule was added.
+- **Not yet run.** The separate Thaler and conception entries and the rule to
+  cite each source only for what it states were added after the last run.
+- **One reading.** Writers, graders and fault checkers were all Opus 5.5, one
+  sample per case. A reading by another model or a practitioner has not been
+  made.
+
 ## Evaluation tasks for all skills
 
 `evals/cases.json` provides 22 raw-input tasks with reviewer criteria. Inputs are
@@ -85,8 +120,7 @@ Each of the remaining nineteen bundled quotation helpers ran against the same
 evidence ledger, then 120 lines long, and matched all entries. This confirms
 repeated helper execution, not independent semantic validations. Figure reconciliation
 returned the documented review status for actual inventory discrepancies.
-All 22 skills therefore have one independent synthetic task attempt, without a
-baseline comparison, repeated-model study, or practitioner quality validation.
+Those attempts had no baseline comparison; the rerun below adds one.
 The portable [source ledger](../evals/results/source-ledger.json) now holds 111
 quotations, bounds, and hashes against the current public synthetic fixtures. The
 automated suite rechecks it so source changes cannot silently stale the record.
