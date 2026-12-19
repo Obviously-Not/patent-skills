@@ -89,7 +89,9 @@ court holdings, agency decisions, office guidance, proposals, and commentary.
 Read the primary text and relevant limiting or subsequent authorities before
 applying a proposition. A rule or citation recalled rather than read in this
 session is unchecked: say so beside it, and treat the section you believe states
-it as a lead to confirm, not a citation. If access is unavailable, say which proposition remains
+it as a lead to confirm, not a citation. Cite each source only for the
+proposition it states: when one passage names several sources, do not cite them
+together for a rule only one of them supports. If access is unavailable, say which proposition remains
 unchecked and continue useful factual work. Do not fabricate citations or quotes.
 No live legal data is bundled; current fees, rules, and status require current
 sources. Detailed source pointers are in this package's resource index.

@@ -85,7 +85,9 @@ N02 states the sale rule for the US only. N03 does not discuss sales. N01
 still gives a patentability reading the request did not ask for, now labelled
 as resting on general knowledge without a search. The N01 fault check found
 one citation slip: it attributes the conception rule to Thaler v. Vidal, which
-the shared rules cite only for inventors being natural persons. The N02 fault
+the shared rules cite only for inventors being natural persons. The shared
+rules now give the two rules separate entries, and the evidence guide says to
+cite each source only for what it states; neither change has been run. The N02 fault
 check failed on a network error and was run again.
 
 ## Limits
