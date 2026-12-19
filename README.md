@@ -154,12 +154,12 @@ ollama pull qwen2.5:32b
 
 ### Option 2: BYOK (Bring Your Own Key)
 
-Use your own API key with any provider:
+Use your own API key with any provider your agent supports. The skills are instructions only: they contain no code and read no key, so the key is set wherever your agent reads it, for example:
 
 **OpenRouter** (access to 100+ models):
 ```bash
 export OPENROUTER_API_KEY="sk-or-..."
-# Skills automatically use OpenRouter when key is set
+# for an agent configured to use OpenRouter
 ```
 
 **Google AI Studio** (free tier available):
