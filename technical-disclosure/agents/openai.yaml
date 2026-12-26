@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Disclosure"
+  short_description: "Write source-grounded technical disclosures"
+  default_prompt: "Use $technical-disclosure to turn these notes into a source-grounded technical disclosure with open questions."

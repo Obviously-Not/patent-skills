@@ -1,0 +1,4 @@
+interface:
+  display_name: "Office Action Review"
+  short_description: "Build a ground-by-ground prosecution work packet"
+  default_prompt: "Use $office-action-review to review this Office Action and prepare a ground-by-ground response work packet."

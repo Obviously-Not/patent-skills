@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Eligibility Review"
+  short_description: "Organize software eligibility evidence for review"
+  default_prompt: "Use $software-eligibility-review to prepare a mechanism-focused eligibility review worksheet for these claims."

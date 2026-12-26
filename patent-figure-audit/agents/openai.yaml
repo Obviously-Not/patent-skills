@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patent Figure Audit"
+  short_description: "Reconcile drawings, figures, and reference labels"
+  default_prompt: "Use $patent-figure-audit to reconcile every figure and reference character against the specification."

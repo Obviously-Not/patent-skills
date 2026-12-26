@@ -1,0 +1,4 @@
+interface:
+  display_name: "Family Term Review"
+  short_description: "Map family chronology, term, and disclaimer facts"
+  default_prompt: "Use $family-term-review to organize this patent family chronology for term and double-patenting review."

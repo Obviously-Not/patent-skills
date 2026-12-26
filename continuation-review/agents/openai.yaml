@@ -1,0 +1,4 @@
+interface:
+  display_name: "Continuation Review"
+  short_description: "Explore claim directions against the parent record"
+  default_prompt: "Use $continuation-review to identify continuation claim directions grounded in this parent record."

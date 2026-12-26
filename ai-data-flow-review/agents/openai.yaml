@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Data-Flow Review"
+  short_description: "Match actual AI data flows to supplied requirements"
+  default_prompt: "Use $ai-data-flow-review to map this AI workflow against the supplied data-processing requirements."

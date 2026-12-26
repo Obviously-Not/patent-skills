@@ -1,0 +1,13 @@
+{
+  "source": "fixtures/cache.py",
+  "patterns": [
+    {
+      "pattern_id": "P1",
+      "title": "Adaptive recency-ordered eviction engine",
+      "source_files": ["fixtures/cache.py:9-18"],
+      "summary": "Moves each accessed entry to the end of an ordered map and evicts the oldest entry when capacity is exceeded.",
+      "distinctiveness_score": 0.94,
+      "confidence": "high"
+    }
+  ]
+}

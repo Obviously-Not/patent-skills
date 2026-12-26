@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patent Validator"
+  short_description: "Prepare a concept search and evidence plan"
+  default_prompt: "Use $patent-validator to prepare a search strategy for this concept without assuming the scanner is right."

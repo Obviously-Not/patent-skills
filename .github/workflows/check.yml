@@ -1,0 +1,20 @@
+name: Check skill packages
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  packages-and-helpers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/validate.py
+      - run: python3 scripts/sync_packages.py --check
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v

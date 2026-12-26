@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inventorship Record"
+  short_description: "Record contributors and evidence by subject matter"
+  default_prompt: "Use $inventorship-record to organize the human contribution evidence for this proposed claimed subject matter."

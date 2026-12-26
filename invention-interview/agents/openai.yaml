@@ -1,0 +1,4 @@
+interface:
+  display_name: "Invention Interview"
+  short_description: "Turn inventor answers into a technical brief"
+  default_prompt: "Use $invention-interview to interview me about this feature and build a technical brief from my answers."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Patent Investment Brief"
+  short_description: "Connect patent objectives with business evidence"
+  default_prompt: "Use $patent-investment-brief to prepare a commercial patent-investment brief with explicit assumptions."
