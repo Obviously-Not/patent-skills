@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
@@ -24,7 +25,7 @@ def load(name, path):
 
 evidence = load("evidence", ROOT / "shared/evidence.py")
 validator = load("validator", ROOT / "scripts/validate.py")
-figures = load("figures", ROOT / "patent-figure-audit/scripts/reconcile_figures.py")
+figures = load("figures", ROOT / "skills/patent-figure-audit/scripts/reconcile_figures.py")
 
 
 class Packages(unittest.TestCase):
@@ -37,28 +38,52 @@ class Packages(unittest.TestCase):
         proc = subprocess.run([sys.executable, "scripts/sync_packages.py", "--check"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_every_manifest_carries_the_listing(self):
+        source = json.loads((ROOT / "plugin.source.json").read_text(encoding="utf-8"))
+        for name in (".claude-plugin/plugin.json", "plugin.json", "gemini-extension.json"):
+            manifest = json.loads((ROOT / name).read_text(encoding="utf-8"))
+            for key in ("name", "version", "description"):
+                self.assertEqual(manifest[key], source[key], name)
+
+    def test_plugin_zip_holds_the_skills_and_no_development_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            copy = Path(td) / "repo"
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "dist"))
+            build = lambda: subprocess.run([sys.executable, "-I", str(copy / "scripts/build_plugin_zip.py")], check=True, capture_output=True)
+            build()
+            path = copy / "dist/obviously-not-patent-skills.zip"
+            first = path.read_bytes()
+            with zipfile.ZipFile(path) as archive:
+                names = archive.namelist()
+                interface = json.loads(archive.read("plugin.json"))["extensions"]["com.openai"]["interface"]
+            self.assertEqual(sum(n.endswith("/SKILL.md") for n in names), 22)
+            self.assertEqual({n.split("/")[0] for n in names}, {"LICENSE", "README.md", "assets", "plugin.json", "skills"})
+            self.assertIn(interface["logo"].removeprefix("./"), names)
+            build()
+            self.assertEqual(path.read_bytes(), first)
+
     def test_shared_block_drift_is_seen(self):
         sync = load("sync", ROOT / "scripts/sync_packages.py")
-        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8")
+        text = (ROOT / "skills/patent-scanner/SKILL.md").read_text(encoding="utf-8")
         drifted = text.replace("One notice, once", "One notice, twice", 1)
         self.assertNotEqual(drifted, text)
         self.assertEqual(sync.with_blocks(drifted, "patent-scanner"), text)
-        with self.assertRaisesRegex(ValueError, "patent-scanner/SKILL.md needs exactly one pair of notice block markers"):
+        with self.assertRaisesRegex(ValueError, "skills/patent-scanner/SKILL.md needs exactly one pair of notice block markers"):
             sync.with_blocks(text.replace("<!-- /shared:notice -->", ""), "patent-scanner")
 
     def test_bad_name_not_excused_by_never_use_heading(self):
-        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8")
+        text = (ROOT / "skills/patent-scanner/SKILL.md").read_text(encoding="utf-8")
         text = text.replace("name: patent-scanner", "name: Patent Scanner") + "\n## Never Use\n"
         with self.assertRaises(ValueError):
             validator.frontmatter(text, "patent-scanner")
 
     def test_unknown_keys_rejected(self):
-        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8").replace("license: MIT-0", "license: MIT-0\nmade-up: yes")
+        text = (ROOT / "skills/patent-scanner/SKILL.md").read_text(encoding="utf-8").replace("license: MIT-0", "license: MIT-0\nmade-up: yes")
         with self.assertRaises(ValueError):
             validator.frontmatter(text, "patent-scanner")
 
     def test_indented_line_outside_metadata_rejected(self):
-        text = (ROOT / "patent-scanner/SKILL.md").read_text(encoding="utf-8")
+        text = (ROOT / "skills/patent-scanner/SKILL.md").read_text(encoding="utf-8")
         for key in ("license: MIT-0\n", "name: patent-scanner\n"):
             with self.assertRaises(ValueError):
                 validator.frontmatter(text.replace(key, key + "  OR proprietary\n", 1), "patent-scanner")
@@ -106,11 +131,14 @@ class Packages(unittest.TestCase):
 
     def test_broken_packages_are_rejected(self):
         cases = {
-            "workflow deleted": ("family-term-review/SKILL.md", lambda s: s[:s.index("## Inventory the family")]),
-            "empty report": ("family-term-review/assets/report.md", lambda s: ""),
-            "second block": ("family-term-review/SKILL.md", lambda s: s + "\n<!-- shared:notice -->\nstale\n<!-- /shared:notice -->\n"),
+            "workflow deleted": ("skills/family-term-review/SKILL.md", lambda s: s[:s.index("## Inventory the family")]),
+            "empty report": ("skills/family-term-review/assets/report.md", lambda s: ""),
+            "second block": ("skills/family-term-review/SKILL.md", lambda s: s + "\n<!-- shared:notice -->\nstale\n<!-- /shared:notice -->\n"),
             "empty rules": ("shared/rules.md", lambda s: "", True),
             "duplicate case": ("evals/cases.json", lambda s: s.replace('"id": "N07"', '"id": "N06"')),
+            "listing count": ("plugin.source.json", lambda s: s.replace('"22 skills for patent work"', '"21 skills for patent work"'), True),
+            "listing name too long": ("plugin.source.json", lambda s: s.replace("Patent Skills by Obviously Not", "Patent Skills by Obviously Not!"), True),
+            "manifest edited by hand": ("plugin.json", lambda s: s.replace("2.0.0", "2.0.1", 1)),
             "duplicate resource": ("docs/resource-map.csv", lambda s: s.replace("1,Protecting Creativity", "2,Protecting Creativity", 1)),
         }
         for label, (name, transform, *regenerate) in cases.items():
@@ -118,7 +146,7 @@ class Packages(unittest.TestCase):
                 self.assertNotEqual(self.broken_copy(name, transform, *regenerate), (0, 0), label)
 
     def test_figure_command_line(self):
-        script = ROOT / "patent-figure-audit/scripts/reconcile_figures.py"
+        script = ROOT / "skills/patent-figure-audit/scripts/reconcile_figures.py"
         entry = {"value": "1", "locator": "sheet 1"}
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "inventory.json"
@@ -141,15 +169,15 @@ class Packages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             copy = Path(td) / "repo"
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-            helper = copy / "patent-scanner/scripts/evidence.py"
+            helper = copy / "skills/patent-scanner/scripts/evidence.py"
             helper.unlink()
-            helper.symlink_to("../../shared/evidence.py")
+            helper.symlink_to("../../../shared/evidence.py")
             proc = subprocess.run([sys.executable, "-I", str(copy / "scripts/validate.py")], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 1)
             self.assertIn("Symlink in standalone package", proc.stderr)
 
     def test_relevant_legal_vocabulary_allowed(self):
-        validator.frontmatter((ROOT / "patent-authority-research/SKILL.md").read_text(encoding="utf-8"), "patent-authority-research")
+        validator.frontmatter((ROOT / "skills/patent-authority-research/SKILL.md").read_text(encoding="utf-8"), "patent-authority-research")
 
     def test_all_skills_have_evaluation_cases(self):
         cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
@@ -324,7 +352,7 @@ class Evidence(unittest.TestCase):
 
     def test_copied_helper_runs_independently(self):
         folder = self.base / "installed"
-        shutil.copytree(ROOT / "claim-support-map", folder)
+        shutil.copytree(ROOT / "skills/claim-support-map", folder)
         ledger = self.base / "ledger.json"
         ledger.write_text(json.dumps(self.ledger), encoding="utf-8")
         proc = subprocess.run([sys.executable, str(folder / "scripts/evidence.py"), "verify", str(ledger)], cwd=self.base, capture_output=True, text=True)
@@ -392,7 +420,7 @@ class Application(unittest.TestCase):
         data = json.loads((ROOT / "evals/fixtures/draft.json").read_text(encoding="utf-8"))
         data["kind"] = kind
         data.update(overrides or {})
-        proc = subprocess.run(["node", str(ROOT / "application-draft-review/scripts/application_check.cjs")], input=json.dumps(data), capture_output=True, text=True)
+        proc = subprocess.run(["node", str(ROOT / "skills/application-draft-review/scripts/application_check.cjs")], input=json.dumps(data), capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
@@ -406,7 +434,7 @@ class Application(unittest.TestCase):
         self.assertFalse({"M1", "M2", "M3"} & {f["check"] for f in result["findings"]})
 
     def test_invalid_kind_not_silently_nonprovisional(self):
-        proc = subprocess.run(["node", str(ROOT / "application-draft-review/scripts/application_check.cjs")], input='{"kind":"unknown"}', capture_output=True, text=True)
+        proc = subprocess.run(["node", str(ROOT / "skills/application-draft-review/scripts/application_check.cjs")], input='{"kind":"unknown"}', capture_output=True, text=True)
         self.assertEqual(proc.returncode, 2)
         self.assertIn("error", json.loads(proc.stderr))
 
@@ -549,7 +577,7 @@ class Application(unittest.TestCase):
     def test_copied_package_is_independent(self):
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td) / "installed"
-            shutil.copytree(ROOT / "application-draft-review", folder)
+            shutil.copytree(ROOT / "skills/application-draft-review", folder)
             proc = subprocess.run(["node", str(folder / "scripts/application_check.cjs")], input=(ROOT / "evals/fixtures/draft.json").read_text(encoding="utf-8"), cwd=td, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertIn("findings", json.loads(proc.stdout))

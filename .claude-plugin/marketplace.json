@@ -1,0 +1,17 @@
+{
+  "name": "obviously-not",
+  "owner": {
+    "name": "Obviously Not, Inc.",
+    "url": "https://obviouslynot.ai"
+  },
+  "metadata": {
+    "description": "22 skills for patent work: find inventions in code, interview inventors, search prior art, check drafts and work through Office actions."
+  },
+  "plugins": [
+    {
+      "name": "obviously-not-patent-skills",
+      "source": "./",
+      "description": "22 skills for patent work: find inventions in code, interview inventors, search prior art, check drafts and work through Office actions."
+    }
+  ]
+}

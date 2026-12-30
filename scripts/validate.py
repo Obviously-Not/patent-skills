@@ -8,6 +8,7 @@ import sys
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "skills"
 
 
 def frontmatter(text, folder):
@@ -55,16 +56,53 @@ def frontmatter(text, folder):
     return fields, body
 
 
+def plugin(count):
+    """Check the listing text and the files against the plugin directories' published limits."""
+    p = json.loads((ROOT / "plugin.source.json").read_text(encoding="utf-8"))
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", p["name"]) or len(p["name"]) > 64:
+        raise ValueError("Plugin name must be lowercase words joined by hyphens")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", p["version"]):
+        raise ValueError("Plugin version must be a semantic version")
+    limits = {"displayName": 30, "shortDescription": 30, "description": 4000, "longDescription": 4000}
+    for key, most in limits.items():
+        if not 0 < len(p[key]) <= most:
+            raise ValueError(f"Plugin {key} must be 1 to {most} characters")
+    for key in ("shortDescription", "description", "longDescription"):
+        if not p[key].startswith(f"{count} skills "):
+            raise ValueError(f"Plugin {key} must open with the catalog's number of skills")
+    if len(p["prompts"]) != 3 or any(not 0 < len(x) <= 128 for x in p["prompts"]):
+        raise ValueError("Plugin needs three prompts of at most 128 characters")
+    if len(p["keywords"]) > 25:
+        raise ValueError("Plugin has more than 25 keywords")
+    if any(not p[k].startswith("https://") for k in ("homepage", "repository", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl")):
+        raise ValueError("Plugin links must be https")
+    # PNG header: signature, then the IHDR chunk's width and height.
+    icon = (ROOT / p["icon"]).read_bytes()
+    width, height = int.from_bytes(icon[16:20], "big"), int.from_bytes(icon[20:24], "big")
+    if not icon.startswith(b"\x89PNG\r\n\x1a\n") or width != height or not 512 <= width <= 2048 or len(icon) >= 2_000_000:
+        raise ValueError("Plugin icon must be a square PNG, 512 to 2048 pixels, under 2 MB")
+    skip = {".git", "__pycache__", "dist", ".DS_Store"}
+    files = [f for f in ROOT.rglob("*") if f.is_file() and not skip & set(f.relative_to(ROOT).parts)]
+    if len(files) > 512:
+        raise ValueError(f"Plugin has {len(files)} files; the directory holds one above 512 for review")
+    for f in files:
+        if f == (ROOT / p["icon"]).resolve():
+            continue
+        data = f.read_bytes()
+        if len(data) >= 256 * 1024 or b"\0" in data:
+            raise ValueError(f"Plugin file must be text under 256 KiB: {f.relative_to(ROOT)}")
+
+
 def validate():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     names = [r["name"] for r in catalog]
     if len(names) != len(set(names)) or len({r["id"] for r in catalog}) != len(names):
         raise ValueError("Duplicate catalog identity")
-    actual = {p.parent.name for p in ROOT.glob("*/SKILL.md")}
+    actual = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
     if actual != set(names):
         raise ValueError("Catalog and skill folders differ")
     for row in catalog:
-        folder = ROOT / row["name"]
+        folder = SKILLS / row["name"]
         # A symlink passes every check here and breaks when the folder is copied alone.
         links = [p for p in [folder, *folder.rglob("*")] if p.is_symlink()]
         if links:
@@ -120,6 +158,7 @@ def validate():
             raise ValueError(f"Evaluation case {case['id']} names an unknown skill")
         if any(not (ROOT / "evals" / f).is_file() for f in case.get("fixtures", [])):
             raise ValueError(f"Evaluation case {case['id']} names a missing fixture")
+    plugin(len(names))
     return len(names), len(resources)
 
 

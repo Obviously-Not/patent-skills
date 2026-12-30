@@ -1,0 +1,28 @@
+{
+  "name": "obviously-not-patent-skills",
+  "version": "2.0.0",
+  "description": "22 skills for patent work: find inventions in code, interview inventors, search prior art, check drafts and work through Office actions.",
+  "author": {
+    "name": "Obviously Not, Inc.",
+    "url": "https://obviouslynot.ai"
+  },
+  "homepage": "https://obviouslynot.ai/patent-skills",
+  "repository": "https://github.com/Obviously-Not/patent-skills",
+  "license": "MIT-0",
+  "keywords": [
+    "patents",
+    "inventions",
+    "prior-art",
+    "office-actions",
+    "patent-claims",
+    "invention-disclosure",
+    "intellectual-property",
+    "agent-skills"
+  ],
+  "displayName": "Patent Skills by Obviously Not",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://obviouslynot.ai/patent-skills",
+  "supportUrl": "https://obviouslynot.ai/contact",
+  "privacyPolicyUrl": "https://obviouslynot.ai/privacy",
+  "termsOfServiceUrl": "https://obviouslynot.ai/terms"
+}
