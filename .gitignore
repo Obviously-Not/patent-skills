@@ -4,6 +4,9 @@
 # OS files
 .DS_Store
 
+# The ZIP scripts/build_plugin_zip.py writes
+dist/
+
 # Python caches
 __pycache__/
 *.pyc

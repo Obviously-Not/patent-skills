@@ -1,6 +1,6 @@
 # Mechanical application-text checks
 
-The bundled `application-draft-review/scripts/self_check.js` contains the
+The bundled `skills/application-draft-review/scripts/self_check.js` contains the
 non-browser core of Obviously Not's publicly served application self-check.
 Source website commit: `01336c92518a572cd576c2a55393656cbdd96f67`.
 Upstream file SHA-256:
@@ -33,7 +33,7 @@ interface was omitted, and the parsing was changed:
 No website checkout is needed to run the bundled helper.
 
 ```sh
-node application-draft-review/scripts/application_check.cjs input.json
+node skills/application-draft-review/scripts/application_check.cjs input.json
 ```
 
 The JSON input requires `kind` (`N` or `P`) and string fields `title`, `abstract`,

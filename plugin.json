@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "obviously-not-patent-skills",
+  "version": "2.0.0",
+  "description": "22 skills for patent work: find inventions in code, interview inventors, search prior art, check drafts and work through Office actions.",
+  "author": {
+    "name": "Obviously Not, Inc.",
+    "url": "https://obviouslynot.ai"
+  },
+  "homepage": "https://obviouslynot.ai/patent-skills",
+  "repository": "https://github.com/Obviously-Not/patent-skills",
+  "license": "MIT-0",
+  "keywords": [
+    "patents",
+    "inventions",
+    "prior-art",
+    "office-actions",
+    "patent-claims",
+    "invention-disclosure",
+    "intellectual-property",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Patent Skills by Obviously Not",
+        "shortDescription": "22 skills for patent work",
+        "longDescription": "22 skills for inventors, engineering teams and patent practitioners.\n\nInventors and engineers can scan code or a description for technical mechanisms, answer interview questions about how something works, and turn the answers into a technical disclosure. Practitioners can check a draft application, map claims to the supporting passages, compare figures with the text, work through an Office action ground by ground, and compare a parent's claims with what it discloses. Both can plan or run prior art searches and keep records of contributors, disclosures and ownership.\n\nEach output says what produced it, which files or passages were read, and what was not checked. It is a model's analysis, not the opinion of a registered patent practitioner. The skills do not file or sign anything. Searches need an agent with search tools; without them a skill works from the material you give it.",
+        "developerName": "Obviously Not, Inc.",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://obviouslynot.ai/patent-skills",
+        "supportURL": "https://obviouslynot.ai/contact",
+        "privacyPolicyURL": "https://obviouslynot.ai/privacy",
+        "termsOfServiceURL": "https://obviouslynot.ai/terms",
+        "defaultPrompt": [
+          "Interview me about this feature and turn my answers into a technical brief.",
+          "Review this draft application and list what to fix, most important first.",
+          "Read this Office action and explain each rejection."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

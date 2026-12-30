@@ -1,0 +1,20 @@
+{
+  "name": "obviously-not",
+  "interface": {
+    "displayName": "Obviously Not, Inc."
+  },
+  "plugins": [
+    {
+      "name": "obviously-not-patent-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

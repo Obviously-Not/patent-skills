@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle maintained common resources into standalone skill folders. MIT-0."""
+"""Bundle common resources into the skill folders and write each host's plugin manifest. MIT-0."""
 import argparse
 import csv
 import json
@@ -7,10 +7,11 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "skills"
 
 
 # Blocks every SKILL.md carries verbatim, between <!-- shared:NAME --> markers.
-BLOCKS = ("notice", "confidentiality")
+BLOCKS = ("notice", "confidentiality", "source")
 
 
 def with_blocks(text, skill):
@@ -19,12 +20,12 @@ def with_blocks(text, skill):
         start, end = f"<!-- shared:{name} -->\n", f"<!-- /shared:{name} -->"
         # Exactly one pair: a second, stale copy would be left as it is.
         if text.count(start) != 1 or text.count(end) != 1:
-            raise ValueError(f"{skill}/SKILL.md needs exactly one pair of {name} block markers")
+            raise ValueError(f"skills/{skill}/SKILL.md needs exactly one pair of {name} block markers")
         i = text.find(start)
         j = text.find(end, i + len(start))
         if j < 0:
-            raise ValueError(f"{skill}/SKILL.md lacks the {name} block markers")
-        body = shared(f"{name}.md").decode("utf-8")
+            raise ValueError(f"skills/{skill}/SKILL.md lacks the {name} block markers")
+        body = shared(f"{name}.md").decode("utf-8").replace("{skill}", skill)
         text = text[:i + len(start)] + body + text[j:]
     return text
 
@@ -37,13 +38,46 @@ def shared(name):
     return data
 
 
+def manifests():
+    """Return every host's manifest, all written from plugin.source.json."""
+    p = json.loads((ROOT / "plugin.source.json").read_text(encoding="utf-8"))
+    package = {k: p[k] for k in ("name", "version", "description", "author", "homepage",
+                                 "repository", "license", "keywords")}
+    return {
+        ".claude-plugin/plugin.json": {
+            **package, "displayName": p["displayName"], "icon": p["icon"],
+            "documentationUrl": p["homepage"], "supportUrl": p["supportUrl"],
+            "privacyPolicyUrl": p["privacyPolicyUrl"], "termsOfServiceUrl": p["termsOfServiceUrl"]},
+        ".claude-plugin/marketplace.json": {
+            "name": p["marketplace"], "owner": p["author"],
+            "metadata": {"description": p["description"]},
+            "plugins": [{"name": p["name"], "source": "./", "description": p["description"]}]},
+        # The Agent Plugins format: OpenAI reads its listing from the extension.
+        "plugin.json": {
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", **package,
+            "extensions": {"com.openai": {"interface": {
+                "displayName": p["displayName"], "shortDescription": p["shortDescription"],
+                "longDescription": p["longDescription"], "developerName": p["author"]["name"],
+                "category": p["category"], "capabilities": [], "websiteURL": p["homepage"],
+                "supportURL": p["supportUrl"], "privacyPolicyURL": p["privacyPolicyUrl"],
+                "termsOfServiceURL": p["termsOfServiceUrl"], "defaultPrompt": p["prompts"],
+                "logo": p["icon"], "composerIcon": p["icon"]}}}},
+        ".agents/plugins/marketplace.json": {
+            "name": p["marketplace"], "interface": {"displayName": p["author"]["name"]},
+            "plugins": [{"name": p["name"], "source": {"source": "local", "path": "./"},
+                         "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+                         "category": p["category"]}]},
+        "gemini-extension.json": {k: p[k] for k in ("name", "version", "description")},
+    }
+
+
 def expected_files():
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     with (ROOT / "docs/resource-map.csv").open(newline="", encoding="utf-8") as stream:
         resources = list(csv.DictReader(stream))
     files = {}
     for skill in catalog:
-        folder = ROOT / skill["name"]
+        folder = SKILLS / skill["name"]
         files[folder / "references/evidence.md"] = shared("evidence.md")
         files[folder / "scripts/evidence.py"] = shared("evidence.py")
         files[folder / "LICENSE"] = (ROOT / "LICENSE").read_bytes()
@@ -64,6 +98,8 @@ def expected_files():
               f'  short_description: {json.dumps(skill["short_description"])}\n'
               f'  default_prompt: {json.dumps(skill["prompt"])}\n')
         files[folder / "agents/openai.yaml"] = ui.encode()
+    for name, manifest in manifests().items():
+        files[ROOT / name] = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode()
     return files
 
 
